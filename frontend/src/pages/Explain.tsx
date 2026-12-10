@@ -11,7 +11,7 @@ export default function Explain() {
   const [cls, setCls] = useState<string>('')
   return (
     <div>
-      <PageHeader eyebrow="/explain" title="What the network" emphasis="pays attention to.">
+      <PageHeader eyebrow="Explainability" title="Explain">
         Integrated Gradients averaged over test tumours, checked against SHAP and permutation importance.
       </PageHeader>
       <QueryState query={q} label="Loading explanations">

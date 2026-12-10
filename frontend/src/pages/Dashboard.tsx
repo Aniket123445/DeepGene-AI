@@ -12,7 +12,7 @@ export default function Dashboard() {
   const data = useDatasetInfo()
   return (
     <div>
-      <PageHeader eyebrow="/dashboard" title="The project" emphasis="at a glance.">
+      <PageHeader eyebrow="Overview" title="Dashboard">
         Every number on this page comes from the recorded evaluation of the trained model.
       </PageHeader>
       <QueryState query={perf} label="Loading results">

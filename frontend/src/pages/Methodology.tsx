@@ -22,7 +22,7 @@ const LIMITS = [
 export default function Methodology() {
   return (
     <div>
-      <PageHeader eyebrow="/method" title="How it was" emphasis="built and tested." />
+      <PageHeader eyebrow="How it was built" title="Methodology" />
       <ol className="space-y-3">
         {STEPS.map(([t, d], i) => (
           <li key={t} className="grid gap-2 border border-line bg-surface p-5 sm:grid-cols-[60px_160px_1fr]">

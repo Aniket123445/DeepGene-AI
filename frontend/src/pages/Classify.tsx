@@ -29,7 +29,7 @@ export default function Classify() {
 
   return (
     <div>
-      <PageHeader eyebrow="/classify" title="Classify a" emphasis="held-out tumour.">
+      <PageHeader eyebrow="Prediction" title="Classify">
         Pick a test-set tumour the model never trained on, then see its prediction and the genes behind it.
         {API_MODE === 'fixtures' && ' Demo mode replays responses recorded from the real model.'}
       </PageHeader>

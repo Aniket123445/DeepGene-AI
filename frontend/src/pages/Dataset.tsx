@@ -10,7 +10,7 @@ export default function Dataset() {
   const q = useDatasetInfo()
   return (
     <div>
-      <PageHeader eyebrow="/dataset" title="TCGA Pan-Cancer," emphasis="one tumour per patient.">
+      <PageHeader eyebrow="TCGA Pan-Cancer" title="Dataset">
         RNA-seq gene expression from The Cancer Genome Atlas, downloaded from UCSC Xena.
       </PageHeader>
       <QueryState query={q} label="Loading dataset">

@@ -11,7 +11,7 @@ export default function Performance() {
   const q = usePerformance()
   return (
     <div>
-      <PageHeader eyebrow="/performance" title="Evidence," emphasis="not claims.">
+      <PageHeader eyebrow="Test-set evaluation" title="Performance">
         One-time evaluation on 1,482 held-out tumours, with bootstrap confidence intervals and an honest baseline.
       </PageHeader>
       <QueryState query={q} label="Loading performance">

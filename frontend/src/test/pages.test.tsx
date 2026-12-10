@@ -49,13 +49,13 @@ describe('pages render real recorded data', () => {
     renderAt('/dashboard')
     await screen.findByRole('heading', { level: 1 })
     await userEvent.click(screen.getByRole('link', { name: 'Dataset' }))
-    expect(await screen.findByText(/one tumour per patient/i)).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Dataset' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Dataset' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
   })
 
   it('unknown routes show 404', async () => {
     renderAt('/nope')
-    expect(await screen.findByText(/no specimen/i)).toBeInTheDocument()
+    expect(await screen.findByText(/page not found/i)).toBeInTheDocument()
   })
 })

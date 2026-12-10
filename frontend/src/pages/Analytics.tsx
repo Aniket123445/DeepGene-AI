@@ -10,7 +10,7 @@ export default function Analytics() {
   const data = useDatasetInfo()
   return (
     <div>
-      <PageHeader eyebrow="/analytics" title="Results" emphasis="by cancer type.">
+      <PageHeader eyebrow="Per-class results" title="Analytics">
         How well each of the 33 classes is recognised on the held-out test set.
       </PageHeader>
       <QueryState query={perf} label="Loading per-class metrics">
