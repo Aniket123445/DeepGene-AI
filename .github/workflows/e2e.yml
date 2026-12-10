@@ -1,0 +1,63 @@
+# Phase 11: end-to-end tests. Real model in the production Docker image + production
+# frontend build in live mode, driven by Playwright in Chromium (desktop and mobile).
+name: E2E
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_run_id:
+        description: "Run ID of the 'API bundle' run whose model to serve"
+        default: "48503183160"
+  push:
+    branches: [main]
+    paths: ["frontend/**", "backend/app/**", ".github/workflows/e2e.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BUNDLE_RUN_ID: ${{ inputs.bundle_run_id || '48503183160' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch real model bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: api-bundle
+          path: backend/artifacts
+          run-id: ${{ env.BUNDLE_RUN_ID }}
+          github-token: ${{ github.token }}
+      - name: Start API container (real model)
+        run: |
+          docker build -f backend/Dockerfile -t deepgene-api .
+          docker run -d --name api -p 8000:8000 deepgene-api
+          for i in $(seq 1 90); do
+            curl -sf http://localhost:8000/api/v1/health | grep -q '"status":"ok"' && break; sleep 2
+          done
+          curl -sf http://localhost:8000/api/v1/health
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend and browser
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run Playwright
+        working-directory: frontend
+        run: npx playwright test
+      - name: API logs
+        if: always()
+        run: docker logs api 2>&1 | tail -80
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+          retention-days: 14

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { API_MODE } from '../api/client'
 import { useExample, useExamples, useExplain, usePredict } from '../api/hooks'
 import { Barcode } from '../components/Barcode'
+import { BatchUpload } from '../components/BatchUpload'
 import { Button } from '../components/Button'
 import { AttributionBars } from '../components/charts/AttributionBars'
 import { ProbabilityBars } from '../components/charts/ProbabilityBars'
@@ -99,6 +100,7 @@ export default function Classify() {
           )}
         </div>
       </div>
+      <div className="mt-10"><BatchUpload /></div>
     </div>
   )
 }
