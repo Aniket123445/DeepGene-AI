@@ -8,11 +8,13 @@ This script turns the Keras model + sklearn preprocessor into two files:
 
 BatchNorm is FOLDED into the preceding Dense layer. In inference mode BN is an affine
 map per unit, so  BN(W x) = (gamma / sqrt(var + eps)) * (W x - mean) + beta
-                          = W' x + b'   with  W' = W * s,  b' = beta - mean * s,  s = gamma / sqrt(var + eps).
+                          = W' x + b'
+with  s = gamma / sqrt(var + eps),  W' = W * s,  b' = beta - mean * s.
 The result is mathematically identical; this script proves it numerically before
 writing anything, for predictions AND Integrated Gradients.
 
-Usage (needs the trained artifacts):  python scripts/export_web_model.py --out ../frontend/public/model
+Usage (needs the trained artifacts):
+    python scripts/export_web_model.py --out ../frontend/public/model
 """
 
 from __future__ import annotations

@@ -1,12 +1,13 @@
 /**
  * API client with two modes:
  *
- *  - "fixtures" (default in Phase 10): responses come from JSON files recorded from the
- *    REAL API running on the REAL model (backend/scripts/smoke_test_api.py --record).
- *    Nothing is invented; requests that were not recorded fail with a clear message.
- *  - "live": requests go to the FastAPI backend (VITE_API_BASE, default same origin,
- *    proxied to localhost:8000 in development).
+ *  - "browser" (default, used on GitHub Pages): the trained network runs in the page
+ *    (src/model/engine.ts, weights exported from the real Keras model). Reports
+ *    (dataset, metrics, global explanations) are JSON recorded from the real API.
+ *  - "live": every request goes to the FastAPI backend (VITE_API_BASE, default same
+ *    origin, proxied to localhost:8000 in development). Used by the end-to-end tests.
  */
+import { explainSample, loadModel, MAX_UPLOAD_BYTES, ModelError, nextFrame, parseCsv, predictSample } from '../model/engine'
 import type {
   ApiErrorBody,
   DatasetInfo,
@@ -21,8 +22,7 @@ import type {
   Prediction,
 } from './types'
 
-export const API_MODE: 'fixtures' | 'live' =
-  import.meta.env.VITE_API_MODE === 'live' ? 'live' : 'fixtures'
+export const API_MODE: 'browser' | 'live' = import.meta.env.VITE_API_MODE === 'live' ? 'live' : 'browser'
 const API_BASE = (import.meta.env.VITE_API_BASE ?? '') + '/api/v1'
 
 export class ApiError extends Error {
@@ -98,7 +98,8 @@ const post = (body: unknown): RequestInit => ({
 const live = API_MODE === 'live'
 
 export const api = {
-  health: () => (live ? request<Health>('/health') : fixture<Health>('health')),
+  health: async (): Promise<Health> =>
+    live ? request<Health>('/health') : { status: 'ok', model_loaded: true, api_version: 'browser' },
   modelInfo: () => (live ? getOrRecorded<ModelInfo>('/model/info', 'model_info') : fixture<ModelInfo>('model_info')),
   modelGenes: () => (live ? getOrRecorded<GeneList>('/model/genes', 'model_genes') : fixture<GeneList>('model_genes')),
   datasetInfo: () => (live ? getOrRecorded<DatasetInfo>('/dataset/info', 'dataset_info') : fixture<DatasetInfo>('dataset_info')),
@@ -110,26 +111,43 @@ export const api = {
   example: (id: string) =>
     live ? getOrRecorded<Example>(`/examples/${encodeURIComponent(id)}`, `example_${id}`) : fixture<Example>(`example_${id}`),
 
-  /** `exampleId` lets demo mode return the recorded prediction for a known example. */
-  predict: (expression: Record<string, number>, exampleId?: string) =>
-    live
-      ? request<Prediction>('/predict', post({ expression, top_k: 5 }))
-      : fixture<Prediction>(`predict_${exampleId ?? '__custom__'}`),
+  predict: (expression: Record<string, number>) =>
+    live ? request<Prediction>('/predict', post({ expression, top_k: 5 })) : inBrowser(async (m) => predictSample(m, expression)),
 
-  explain: (expression: Record<string, number>, exampleId?: string, targetClass?: string) =>
+  explain: (expression: Record<string, number>, targetClass?: string) =>
     live
       ? request<Explanation>('/explain', post({ expression, top_k: 15, target_class: targetClass }))
-      : fixture<Explanation>(`explain_${exampleId ?? '__custom__'}`),
+      : inBrowser(async (m) => explainSample(m, expression, 15, targetClass)),
 
   predictBatch: async (file: File) => {
-    if (!live) {
-      throw new ApiError(404, 'NOT_RECORDED', 'CSV upload needs the live API (connected in Phase 11).')
+    if (live) {
+      const form = new FormData()
+      form.append('file', file)
+      return request<{ sample_id: string; result: Prediction }[]>('/predict/batch', { method: 'POST', body: form })
     }
-    const form = new FormData()
-    form.append('file', file)
-    return request<{ sample_id: string; result: Prediction }[]>('/predict/batch', {
-      method: 'POST',
-      body: form,
+    if (file.size > MAX_UPLOAD_BYTES) throw new ApiError(413, 'FILE_TOO_LARGE', 'CSV must be at most 20 MB.')
+    const text = await file.text()
+    return inBrowser(async (m) => {
+      const rows = parseCsv(text)
+      const out: { sample_id: string; result: Prediction }[] = []
+      for (const [i, r] of rows.entries()) {
+        out.push({ sample_id: r.id, result: predictSample(m, r.expression, 5, i) })
+        if (i % 10 === 9) await nextFrame()
+      }
+      return out
     })
   },
+}
+
+/** Run a computation with the in-browser model, converting model errors to ApiError. */
+async function inBrowser<T>(fn: (m: Awaited<ReturnType<typeof loadModel>>) => Promise<T>): Promise<T> {
+  try {
+    const model = await loadModel()
+    await nextFrame()
+    return await fn(model)
+  } catch (e) {
+    if (e instanceof ModelError) throw new ApiError(e.status, e.code, e.message)
+    throw e
+  }
+
 }

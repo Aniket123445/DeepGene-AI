@@ -18,12 +18,10 @@ export const useExample = (id: string | null) =>
 
 export const usePredict = () =>
   useMutation({
-    mutationFn: ({ expression, exampleId }: { expression: Record<string, number>; exampleId?: string }) =>
-      api.predict(expression, exampleId),
+    mutationFn: ({ expression }: { expression: Record<string, number>; exampleId?: string }) => api.predict(expression),
   })
 
 export const useExplain = () =>
   useMutation({
-    mutationFn: ({ expression, exampleId }: { expression: Record<string, number>; exampleId?: string }) =>
-      api.explain(expression, exampleId),
+    mutationFn: ({ expression }: { expression: Record<string, number>; exampleId?: string }) => api.explain(expression),
   })

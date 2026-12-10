@@ -31,7 +31,7 @@ export default function Classify() {
     <div>
       <PageHeader eyebrow="Prediction" title="Classify">
         Pick a test-set tumour the model never trained on, then see its prediction and the genes behind it.
-        {API_MODE === 'fixtures' && ' Demo mode replays responses recorded from the real model.'}
+        {API_MODE === 'browser' && ' The trained network runs right here in your browser.'}
       </PageHeader>
       <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
         <FigCard fig="Step 1 · choose a sample">
@@ -60,7 +60,7 @@ export default function Classify() {
             </div>
           )}
           <Button className="mt-5 w-full" disabled={!example.data || predict.isPending} onClick={run}>
-            {predict.isPending ? 'Classifying…' : 'Classify →'}
+            {predict.isPending ? (API_MODE === 'browser' ? 'Loading model & classifying…' : 'Classifying…') : 'Classify →'}
           </Button>
           <div className="mt-4"><ResearchChip /></div>
         </FigCard>

@@ -19,9 +19,10 @@ export function BatchUpload() {
         One row per sample, first column = sample id, other columns = gene symbols with log-scale expression
         (as in TCGA PANCAN). Up to 100 samples, 20 MB.
       </p>
-      {API_MODE === 'fixtures' ? (
-        <p className="mt-3 font-mono text-[12px] text-faint">Available when connected to the live API.</p>
-      ) : (
+      {API_MODE === 'browser' && (
+        <p className="mt-2 text-[12px] text-faint">Runs entirely in your browser: the file is never uploaded anywhere.</p>
+      )}
+      {(
         <>
           <label className="mt-4 flex cursor-pointer items-center gap-3 border border-dashed border-line-strong p-4 text-[13px] hover:bg-tint">
             <IconFileUpload size={20} className="text-forest" aria-hidden="true" />

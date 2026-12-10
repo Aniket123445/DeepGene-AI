@@ -34,15 +34,15 @@ describe('pages render real recorded data', () => {
     expect(await screen.findByText(/not significantly better/i)).toBeInTheDocument()
   })
 
-  it('classify runs a recorded prediction and explanation', async () => {
+  it('classify runs the in-browser model on a real tumour', async () => {
     renderAt('/classify')
     const select = await screen.findByLabelText(/test-set tumour/i)
     await userEvent.selectOptions(select, 'TCGA-V4-A9ED-01')
-    const button = screen.getByRole('button', { name: /classify/i })
+    const button = screen.getByRole('button', { name: 'Classify →' })
     await screen.findByText(/genes · id/i)
     await userEvent.click(button)
-    expect(await screen.findByText(/% confidence/i)).toBeInTheDocument()
-    expect(await screen.findByText(/genes that drove/i)).toBeInTheDocument()
+    expect(await screen.findByText(/% confidence/i, {}, { timeout: 15000 })).toBeInTheDocument()
+    expect(await screen.findByText(/genes that drove/i, {}, { timeout: 15000 })).toBeInTheDocument()
   })
 
   it('navigating between pages highlights the active link', async () => {

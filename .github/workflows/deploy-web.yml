@@ -1,6 +1,6 @@
-# Phase 12: build the website and publish it on GitHub Pages.
-# Live mode when the HF_SPACE variable is set (calls the Hugging Face API),
-# otherwise demo mode with responses recorded from the real model.
+# Phase 12: build the website and publish it on GitHub Pages (free).
+# The trained network runs in the visitor's browser (frontend/public/model, exported
+# and verified by export-web-model.yml), so no server is needed.
 name: Deploy website
 
 on:
@@ -35,16 +35,8 @@ jobs:
       - run: npm test
       - name: Build
         env:
-          HF_SPACE: ${{ vars.HF_SPACE }}
           VITE_BASE: /${{ github.event.repository.name }}/
         run: |
-          if [ -n "$HF_SPACE" ]; then
-            export VITE_API_MODE=live
-            export VITE_API_BASE="https://$(echo "$HF_SPACE" | tr '/' '-' | tr '[:upper:]_.' '[:lower:]--').hf.space"
-            echo "Live mode -> $VITE_API_BASE"
-          else
-            echo "HF_SPACE not set: building demo mode (recorded real responses)"
-          fi
           npx vite build
           # Single-page app on Pages: unknown paths fall back to the app, which routes them.
           cp dist/index.html dist/404.html

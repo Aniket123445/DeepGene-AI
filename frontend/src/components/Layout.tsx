@@ -20,10 +20,10 @@ const NAV = [
 function ApiStatus() {
   const { data, isError } = useHealth()
   const ok = data?.status === 'ok'
-  const text = API_MODE === 'fixtures' ? 'demo data' : isError ? 'model waking up' : ok ? 'model online' : 'connecting'
-  const colour = API_MODE === 'fixtures' ? 'bg-sage-soft' : ok ? 'bg-sage' : isError ? 'bg-clay animate-pulse' : 'bg-line-strong animate-pulse'
+  const text = API_MODE === 'browser' ? 'model in browser' : isError ? 'model waking up' : ok ? 'model online' : 'connecting'
+  const colour = API_MODE === 'browser' ? 'bg-sage' : ok ? 'bg-sage' : isError ? 'bg-clay animate-pulse' : 'bg-line-strong animate-pulse'
   return (
-    <span className="hidden items-center gap-1.5 whitespace-nowrap font-mono text-[11px] text-faint lg:inline-flex" title={API_MODE === 'fixtures' ? 'Showing responses recorded from the real API' : isError ? 'Free hosting sleeps when idle; reports show recorded results until it is awake (about a minute).' : undefined}>
+    <span className="hidden items-center gap-1.5 whitespace-nowrap font-mono text-[11px] text-faint lg:inline-flex" title={API_MODE === 'browser' ? 'The trained network runs in this page; reports are recorded from the real API' : isError ? 'Free hosting sleeps when idle; reports show recorded results until it is awake (about a minute).' : undefined}>
       <span className={`h-1.5 w-1.5 rounded-full ${colour}`} aria-hidden="true" />
       {text}
     </span>

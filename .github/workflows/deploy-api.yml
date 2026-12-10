@@ -1,4 +1,6 @@
-# Phase 12: deploy the API with the real model to a Hugging Face Space (free Docker CPU).
+# Optional: deploy the API with the real model to a Hugging Face Space.
+# NOTE: Docker Spaces now require a Hugging Face PRO plan (free accounts get HTTP 402),
+# so the public website runs the model in the browser instead (see deploy-web.yml).
 # The model files are stored in the Space repository, so they outlive the 90-day
 # GitHub Actions artifact retention.
 #
