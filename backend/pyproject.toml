@@ -15,7 +15,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]  # so tests can import the `app` package
-addopts = "-q --cov=deepgene --cov=app --cov-report=term-missing:skip-covered"
+addopts = "-q --cov=deepgene --cov=app --cov-report=term-missing:skip-covered --cov-fail-under=80"
 
 [tool.ruff]
 line-length = 100
