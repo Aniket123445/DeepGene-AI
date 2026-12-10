@@ -127,3 +127,12 @@ def test_app_without_model_reports_degraded(tmp_path):
         assert c.get("/api/v1/health").json()["status"] == "degraded"
         r = c.post("/api/v1/predict", json={"expression": {"G0": 1.0}})
         assert r.status_code == 503 and r.json()["error"]["code"] == "MODEL_NOT_LOADED"
+
+
+def test_performance_includes_training_curves(artifacts, client):
+    art, res, _ = artifacts
+    (res / "experiments").mkdir(exist_ok=True)
+    (res / "experiments" / "runs.jsonl").write_text(
+        '{"experiment": "test", "seed": null, "history": {"loss": [1.0, 0.5]}}\n')
+    body = client.get("/api/v1/model/performance").json()
+    assert body["training_curves"] == {"loss": [1.0, 0.5]}

@@ -120,11 +120,16 @@ def main() -> None:
             ["precision", "recall", "f1-score", "support"]].round(4).to_dict(orient="index"),
         "classes_with_perfect_f1": int((per_class["f1-score"] == 1).sum()),
         "calibration_bins": cal["bins"],
+        "classes": classes,
+        "confusion_matrix": cm.tolist(),
+        "per_class": per_class[["precision", "recall", "f1-score", "support"]]
+        .round(4).rename(columns={"f1-score": "f1"}).to_dict(orient="index"),
     }
     (OUT / "metrics.json").write_text(json.dumps(metrics, indent=2))
     plot_confusion(cm, classes, OUT / "confusion_matrix.png")
     plot_calibration(cal, OUT / "calibration.png")
-    log.info("\n%s", json.dumps({k: v for k, v in metrics.items() if k != "calibration_bins"},
+    log.info("\n%s", json.dumps({k: v for k, v in metrics.items()
+                                 if k not in ("calibration_bins", "confusion_matrix", "per_class")},
                                 indent=2))
 
 

@@ -48,7 +48,7 @@ jobs:
       - name: Export demo examples (held-out test tumours)
         run: python scripts/export_examples.py
       - name: Smoke-test API on real artifacts
-        run: PYTHONPATH=. python scripts/smoke_test_api.py
+        run: PYTHONPATH=. python scripts/smoke_test_api.py --record ../frontend-fixtures
       - name: Docker image with the real model
         working-directory: .
         run: |
@@ -81,3 +81,7 @@ jobs:
             backend/artifacts/label_classes.json
             backend/artifacts/best_experiment.json
             backend/artifacts/examples.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frontend-fixtures
+          path: frontend-fixtures

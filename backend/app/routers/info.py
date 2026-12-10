@@ -1,5 +1,7 @@
 """Read-only information endpoints: dataset, model, performance, global explanations."""
 
+import json
+
 import numpy as np
 from fastapi import APIRouter
 
@@ -30,6 +32,7 @@ def dataset_info(svc: Service) -> dict:
         "split_sizes": prep.get("split_sizes"),
         "class_counts_by_split": prep.get("class_counts"),
         "missingness_by_class": prep.get("missingness_by_class"),
+        "top_genes_by_anova_f": (prep.get("pipeline") or {}).get("top_20_genes_by_anova_f"),
     }
 
 
@@ -65,7 +68,21 @@ def model_performance(svc: Service) -> dict:
 
         experiments = pd.read_csv(exp_path).round(4).replace({np.nan: None}).to_dict("records")
     return {"test_set": metrics, "validation_experiments": experiments,
+            "training_curves": _best_curves(svc),
             "note": "Test metrics come from a single, one-time evaluation on held-out data."}
+
+
+def _best_curves(svc) -> dict | None:
+    """Per-epoch training/validation curves of the served model's training run."""
+    runs = svc.settings.results_dir / "experiments" / "runs.jsonl"
+    best = svc.best_experiment or {}
+    if not runs.exists() or "experiment" not in best:
+        return None
+    for line in runs.read_text().splitlines():
+        rec = json.loads(line)
+        if rec.get("experiment") == best["experiment"] and rec.get("seed") == best.get("seed"):
+            return rec.get("history")
+    return None
 
 
 @router.get("/explain/global", tags=["explainability"],
