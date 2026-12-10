@@ -109,3 +109,50 @@ body {
   animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 html { scroll-behavior: smooth; }
+
+/* Barcode "sequencing" reveal: tiles grow up from the baseline, left to right. */
+@keyframes tile-in {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.barcode-tile {
+  animation: tile-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* A soft scanning line sweeps across the barcode, like a sequencer read head. */
+@keyframes scan {
+  0% { left: -4%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.barcode-scan {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 85%, transparent), transparent);
+  box-shadow: 0 0 18px 2px color-mix(in srgb, var(--sage) 35%, transparent);
+  animation: scan 3.6s ease-in-out 1.2s infinite;
+}
+
+/* Staggered rise for landing sections. */
+.rise { animation: page-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.3s; }
+.rise-4 { animation-delay: 0.42s; }
+
+/* Hero specimen: name cross-fades when the tumour changes; progress bar times the cycle. */
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(6px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.specimen-swap { animation: swap-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes cycle { from { width: 0; } to { width: 100%; } }
+.cycle-progress { animation: cycle linear both; }
+
+/* Feature cards lift slightly on hover. */
+.lift { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s; }
+.lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -18px rgba(31, 74, 48, 0.45); }

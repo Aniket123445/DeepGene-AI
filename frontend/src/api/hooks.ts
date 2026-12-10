@@ -1,5 +1,5 @@
 /** React Query hooks: caching, loading and error state for every API call. */
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { api } from './client'
 
 const STATIC = { staleTime: Infinity } // reports don't change while the page is open
@@ -14,7 +14,7 @@ export const useGlobalExplanation = () =>
   useQuery({ queryKey: ['explain-global'], queryFn: api.globalExplanation, ...STATIC })
 export const useExamples = () => useQuery({ queryKey: ['examples'], queryFn: api.examples, ...STATIC })
 export const useExample = (id: string | null) =>
-  useQuery({ queryKey: ['example', id], queryFn: () => api.example(id!), enabled: !!id, ...STATIC })
+  useQuery({ queryKey: ['example', id], queryFn: () => api.example(id!), enabled: !!id, placeholderData: keepPreviousData, ...STATIC })
 
 export const usePredict = () =>
   useMutation({
