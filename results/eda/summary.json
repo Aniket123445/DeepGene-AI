@@ -1,0 +1,122 @@
+{
+  "expression": {
+    "n_samples": 11069,
+    "n_genes": 20531,
+    "duplicate_sample_ids": 0,
+    "duplicate_gene_ids": 1,
+    "duplicated_gene_id_values": [
+      "SLC35E2"
+    ],
+    "example_gene_ids": [
+      "100130426",
+      "100133144",
+      "100134869",
+      "10357",
+      "10431"
+    ],
+    "random_gene_ids": [
+      "C8orf55",
+      "MEIG1",
+      "LOC158572",
+      "XAB2",
+      "PDCD1",
+      "KRT1",
+      "PROK1",
+      "RHBDD3",
+      "RYK",
+      "SET",
+      "FZD1",
+      "ZDHHC23",
+      "RARG",
+      "SPATA22",
+      "TXLNB"
+    ],
+    "gene_ids_containing_pipe": 0,
+    "gene_ids_all_digits": 29,
+    "example_sample_ids": [
+      "TCGA-OR-A5J1-01",
+      "TCGA-OR-A5J2-01",
+      "TCGA-OR-A5J3-01",
+      "TCGA-OR-A5J5-01",
+      "TCGA-OR-A5J6-01"
+    ],
+    "memory_mb_float32": 909.0
+  },
+  "values": {
+    "min": -6.829999923706055,
+    "max": 23.239999771118164,
+    "mean": 6.506261348724365,
+    "median": 7.650000095367432,
+    "fraction_negative": 0.005568251692873172
+  },
+  "missing": {
+    "total_nan_fraction": 0.017483205482038824,
+    "genes_with_any_nan": 4196,
+    "genes_with_over_10pct_nan": 1455,
+    "genes_all_nan": 0,
+    "samples_with_any_nan": 1751
+  },
+  "variance": {
+    "zero_variance_genes": 219
+  },
+  "phenotype": {
+    "n_rows": 12804,
+    "columns": [
+      "sample_type_id",
+      "sample_type",
+      "_primary_disease"
+    ],
+    "expr_samples_without_label": 9
+  },
+  "sample_types": {
+    "01": 9706,
+    "02": 46,
+    "03": 173,
+    "05": 11,
+    "06": 395,
+    "07": 1,
+    "11": 737
+  },
+  "primary_tumour": {
+    "n_samples": 9875,
+    "n_patients": 9875,
+    "patients_with_multiple_primary_samples": 0,
+    "n_classes": 33,
+    "class_counts_one_per_patient": {
+      "breast invasive carcinoma": 1097,
+      "kidney clear cell carcinoma": 533,
+      "uterine corpus endometrioid carcinoma": 532,
+      "head & neck squamous cell carcinoma": 520,
+      "brain lower grade glioma": 516,
+      "lung adenocarcinoma": 515,
+      "thyroid carcinoma": 505,
+      "lung squamous cell carcinoma": 502,
+      "prostate adenocarcinoma": 497,
+      "colon adenocarcinoma": 452,
+      "stomach adenocarcinoma": 415,
+      "bladder urothelial carcinoma": 408,
+      "liver hepatocellular carcinoma": 371,
+      "cervical & endocervical cancer": 305,
+      "ovarian serous cystadenocarcinoma": 304,
+      "kidney papillary cell carcinoma": 290,
+      "sarcoma": 259,
+      "esophageal carcinoma": 184,
+      "pheochromocytoma & paraganglioma": 179,
+      "pancreatic adenocarcinoma": 178,
+      "acute myeloid leukemia": 173,
+      "rectum adenocarcinoma": 160,
+      "glioblastoma multiforme": 154,
+      "testicular germ cell tumor": 150,
+      "thymoma": 120,
+      "skin cutaneous melanoma": 103,
+      "mesothelioma": 87,
+      "uveal melanoma": 80,
+      "adrenocortical cancer": 79,
+      "kidney chromophobe": 66,
+      "uterine carcinosarcoma": 57,
+      "diffuse large B-cell lymphoma": 48,
+      "cholangiocarcinoma": 36
+    },
+    "imbalance_ratio_max_over_min": 30.47222222222222
+  }
+}

@@ -7,7 +7,9 @@ FastAPI backend.
 > ⚠️ **Educational and research project only. Not a medical diagnostic tool.**
 
 ## Status
-🚧 Phase 2 of 12: development environment and project setup.
+🚧 Phase 3 of 12 complete: dataset acquisition and EDA ([dataset card](docs/dataset_card.md)).
+
+[![CI](https://github.com/Aniket123445/DeepGene-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Aniket123445/DeepGene-AI/actions/workflows/ci.yml)
 
 ## Planned stack
 - **ML:** Python, TensorFlow/Keras, scikit-learn, SHAP
