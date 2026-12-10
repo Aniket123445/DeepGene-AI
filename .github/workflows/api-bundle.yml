@@ -48,7 +48,7 @@ jobs:
       - name: Export demo examples (held-out test tumours)
         run: python scripts/export_examples.py
       - name: Smoke-test API on real artifacts
-        run: python scripts/smoke_test_api.py
+        run: PYTHONPATH=. python scripts/smoke_test_api.py
       - uses: actions/upload-artifact@v4
         with:
           name: api-bundle

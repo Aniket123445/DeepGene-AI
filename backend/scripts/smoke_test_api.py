@@ -1,6 +1,6 @@
 """Start the API on the REAL artifacts and predict every exported example.
 
-Usage (from backend/):  python scripts/smoke_test_api.py
+Usage (from backend/):  PYTHONPATH=. python scripts/smoke_test_api.py
 Exits non-zero if any endpoint fails. Prints per-example results.
 """
 
