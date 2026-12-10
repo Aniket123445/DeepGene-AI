@@ -36,10 +36,10 @@
 }
 
 :root {
-  --paper: #f7f6ef;
-  --surface: #fbfbf6;
-  --line: #dee0d3;
-  --line-strong: #c9cebd;
+  --paper: #f1eee2;
+  --surface: #f8f6ee;
+  --line: #dcd9c9;
+  --line-strong: #c6c4b0;
   --ink: #1b3324;
   --muted: #4f5e53;
   --faint: #7d8a80;
