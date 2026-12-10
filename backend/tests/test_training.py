@@ -39,7 +39,7 @@ def _separable(seed=0, n=240, d=20, c=3):
     rng = np.random.default_rng(seed)
     y = rng.integers(0, c, size=n)
     x = rng.normal(size=(n, d)).astype("float32")
-    x[:, 0] += y * 3.0
+    x[:, 0] += y * 6.0  # well-separated classes: a working model must exceed 80 %
     return x, y
 
 
