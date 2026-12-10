@@ -27,4 +27,8 @@ a block of identical "median" values is itself a signal of *which batch/project 
 came from*, which correlates with cancer type. A model could learn this technical artefact
 instead of biology (a "shortcut"), inflating accuracy.
 
-Mitigation and comparison: see Phase 6 experiment plan.
+## Decision
+We keep **median imputation** (fitted on training data only) as the single strategy.
+This is a documented **limitation**: reported accuracy may partly reflect batch-linked
+missingness patterns rather than biology alone. Phase 7 explainability will check whether
+genes that contained NaNs dominate the model's most important features.
