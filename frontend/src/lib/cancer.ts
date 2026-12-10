@@ -57,3 +57,45 @@ export const colourOf = (cancer: string): string => ORGAN_COLOURS[organOf(cancer
 
 /** "lung adenocarcinoma" -> "Lung adenocarcinoma" */
 export const titleCase = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)
+
+/** Official TCGA study abbreviations (used in papers and on the GDC portal). */
+export const TCGA_CODE: Record<string, string> = {
+  'acute myeloid leukemia': 'LAML',
+  'adrenocortical cancer': 'ACC',
+  'bladder urothelial carcinoma': 'BLCA',
+  'brain lower grade glioma': 'LGG',
+  'breast invasive carcinoma': 'BRCA',
+  'cervical & endocervical cancer': 'CESC',
+  cholangiocarcinoma: 'CHOL',
+  'colon adenocarcinoma': 'COAD',
+  'diffuse large B-cell lymphoma': 'DLBC',
+  'esophageal carcinoma': 'ESCA',
+  'glioblastoma multiforme': 'GBM',
+  'head & neck squamous cell carcinoma': 'HNSC',
+  'kidney chromophobe': 'KICH',
+  'kidney clear cell carcinoma': 'KIRC',
+  'kidney papillary cell carcinoma': 'KIRP',
+  'liver hepatocellular carcinoma': 'LIHC',
+  'lung adenocarcinoma': 'LUAD',
+  'lung squamous cell carcinoma': 'LUSC',
+  mesothelioma: 'MESO',
+  'ovarian serous cystadenocarcinoma': 'OV',
+  'pancreatic adenocarcinoma': 'PAAD',
+  'pheochromocytoma & paraganglioma': 'PCPG',
+  'prostate adenocarcinoma': 'PRAD',
+  'rectum adenocarcinoma': 'READ',
+  sarcoma: 'SARC',
+  'skin cutaneous melanoma': 'SKCM',
+  'stomach adenocarcinoma': 'STAD',
+  'testicular germ cell tumor': 'TGCT',
+  thymoma: 'THYM',
+  'thyroid carcinoma': 'THCA',
+  'uterine carcinosarcoma': 'UCS',
+  'uterine corpus endometrioid carcinoma': 'UCEC',
+  'uveal melanoma': 'UVM',
+}
+
+export const codeOf = (cancer: string): string => TCGA_CODE[cancer] ?? cancer.slice(0, 4).toUpperCase()
+
+/** Classes ordered by organ system, so related cancers sit next to each other. */
+export const ORGAN_ORDER: string[] = Object.values(GROUPS).flat()
