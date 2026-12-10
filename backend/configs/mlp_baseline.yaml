@@ -1,0 +1,7 @@
+# Baseline MLP configuration (Phase 5). Phase 6 experiments copy and vary this file.
+model:
+  hidden_units: [512, 256, 128]
+  dropout: [0.4, 0.4, 0.3]
+  l2: 0.0001
+  batch_norm: true
+  learning_rate: 0.001
