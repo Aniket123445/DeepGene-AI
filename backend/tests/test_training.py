@@ -47,7 +47,12 @@ def test_train_mlp_learns_and_reports(tmp_path):
     x, y = _separable()
     data = Splits(x[:180], y[:180], x[180:], y[180:], classes=["a", "b", "c"])
     cfg = MLPConfig(hidden_units=[16], dropout=[0.1], learning_rate=1e-2)
-    res = train_mlp(data, cfg, seed=0, checkpoint=tmp_path / "m.keras", epochs=30)
+    # batch_size=16 -> 12 steps/epoch. BatchNorm's running mean/variance (used at
+    # prediction time) update once per step with momentum 0.99, so they need a few
+    # hundred steps to converge. With only 3 steps/epoch they would still be near
+    # their initial values and validation accuracy would look poor.
+    res = train_mlp(data, cfg, seed=0, checkpoint=tmp_path / "m.keras", epochs=30,
+                    batch_size=16)
     assert (tmp_path / "m.keras").exists()
     assert res["val_metrics"]["accuracy"] > 0.8
     assert 1 <= res["best_epoch"] <= res["epochs_run"]
