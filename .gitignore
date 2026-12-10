@@ -1,0 +1,33 @@
+# --- Data & model artifacts (never commit) ---
+backend/data/*
+!backend/data/.gitkeep
+backend/artifacts/*
+!backend/artifacts/.gitkeep
+*.parquet
+*.h5
+*.keras
+*.joblib
+*.tsv.gz
+*.csv.gz
+
+# --- Secrets ---
+.env
+.env.*
+kaggle.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.venv/
+
+# --- Frontend (later) ---
+node_modules/
+
+# --- OS / editor ---
+.DS_Store
