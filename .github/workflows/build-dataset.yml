@@ -1,0 +1,42 @@
+# Phase 4: clean, split and preprocess the data in the cloud.
+name: Build dataset
+
+on:
+  workflow_dispatch:
+    inputs:
+      k_genes:
+        description: "Number of genes to keep (SelectKBest)"
+        default: "5000"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - name: Install dependencies (exact locked versions)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.lock
+          pip install -e . --no-deps
+      - name: Cache raw data
+        uses: actions/cache@v4
+        with:
+          path: backend/data/raw
+          key: xena-raw-${{ hashFiles('backend/src/deepgene/data/sources.py') }}
+      - name: Download data (skipped if cached)
+        run: python scripts/download_data.py
+      - name: Build dataset
+        run: python scripts/build_dataset.py --k-genes ${{ inputs.k_genes }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preprocessing-report
+          path: results/preprocessing
