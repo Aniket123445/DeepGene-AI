@@ -19,4 +19,4 @@ mlp:
     model: {hidden_units: [512, 256, 128], dropout: [0.4, 0.4, 0.3], l2: 0.0001, learning_rate: 0.001}
     class_weights: false
 
-baselines: [dummy_most_frequent, logistic_regression, linear_svm, random_forest]
+baselines: [dummy_most_frequent, logistic_regression, knn, random_forest]
