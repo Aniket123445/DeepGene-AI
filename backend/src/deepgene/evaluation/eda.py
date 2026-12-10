@@ -49,7 +49,13 @@ def summarise(expr: pd.DataFrame, pheno: pd.DataFrame, meta: pd.DataFrame) -> di
             "n_genes": int(expr.shape[1]),
             "duplicate_sample_ids": int(expr.index.duplicated().sum()),
             "duplicate_gene_ids": int(expr.columns.duplicated().sum()),
+            "duplicated_gene_id_values": sorted({str(g) for g in expr.columns[expr.columns.duplicated()]}),
             "example_gene_ids": [str(g) for g in expr.columns[:5]],
+            "random_gene_ids": [
+                str(g) for g in pd.Series(expr.columns).sample(15, random_state=0, replace=True)
+            ],
+            "gene_ids_containing_pipe": int(pd.Series(expr.columns).astype(str).str.contains("|", regex=False).sum()),
+            "gene_ids_all_digits": int(pd.Series(expr.columns).astype(str).str.fullmatch(r"\d+").sum()),
             "example_sample_ids": [str(s) for s in expr.index[:5]],
             "memory_mb_float32": round(values.nbytes / 1e6, 1),
         },

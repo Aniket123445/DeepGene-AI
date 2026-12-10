@@ -51,8 +51,7 @@ def main() -> None:
     eda_plots.missingness(expr, args.out / "missingness.png")
     eda_plots.pca_scatter(expr, primary["label"], args.out / "pca.png")
 
-    expr.to_parquet(config.INTERIM_DIR / "expression.parquet")
-    meta.to_parquet(config.INTERIM_DIR / "sample_meta.parquet")
+    # Parquet caching is added in Phase 4, once duplicate gene IDs are resolved.
     log.info("EDA finished in %.0fs", time.time() - t0)
 
 
