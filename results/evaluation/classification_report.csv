@@ -1,0 +1,37 @@
+,precision,recall,f1-score,support
+acute myeloid leukemia,1.0,1.0,1.0,26.0
+adrenocortical cancer,1.0,1.0,1.0,12.0
+bladder urothelial carcinoma,0.9677,0.9836,0.9756,61.0
+brain lower grade glioma,1.0,1.0,1.0,77.0
+breast invasive carcinoma,0.9939,0.9879,0.9909,165.0
+cervical & endocervical cancer,0.9362,0.9565,0.9462,46.0
+cholangiocarcinoma,0.5,0.6,0.5455,5.0
+colon adenocarcinoma,0.8451,0.8824,0.8633,68.0
+diffuse large B-cell lymphoma,1.0,1.0,1.0,7.0
+esophageal carcinoma,1.0,0.8929,0.9434,28.0
+glioblastoma multiforme,1.0,1.0,1.0,23.0
+head & neck squamous cell carcinoma,1.0,0.9872,0.9935,78.0
+kidney chromophobe,0.9,0.9,0.9,10.0
+kidney clear cell carcinoma,0.9872,0.9625,0.9747,80.0
+kidney papillary cell carcinoma,0.9535,0.9535,0.9535,43.0
+liver hepatocellular carcinoma,0.9815,0.9464,0.9636,56.0
+lung adenocarcinoma,0.9375,0.974,0.9554,77.0
+lung squamous cell carcinoma,0.9333,0.9333,0.9333,75.0
+mesothelioma,1.0,1.0,1.0,13.0
+ovarian serous cystadenocarcinoma,1.0,0.9783,0.989,46.0
+pancreatic adenocarcinoma,1.0,1.0,1.0,27.0
+pheochromocytoma & paraganglioma,1.0,1.0,1.0,27.0
+prostate adenocarcinoma,1.0,1.0,1.0,75.0
+rectum adenocarcinoma,0.619,0.5417,0.5778,24.0
+sarcoma,0.975,1.0,0.9873,39.0
+skin cutaneous melanoma,1.0,0.9333,0.9655,15.0
+stomach adenocarcinoma,0.9538,1.0,0.9764,62.0
+testicular germ cell tumor,1.0,1.0,1.0,22.0
+thymoma,1.0,1.0,1.0,18.0
+thyroid carcinoma,1.0,1.0,1.0,76.0
+uterine carcinosarcoma,1.0,0.7778,0.875,9.0
+uterine corpus endometrioid carcinoma,0.9398,0.975,0.9571,80.0
+uveal melanoma,1.0,1.0,1.0,12.0
+accuracy,0.9649,0.9649,0.9649,0.9649
+macro avg,0.9522,0.9444,0.9475,1482.0
+weighted avg,0.9652,0.9649,0.9647,1482.0

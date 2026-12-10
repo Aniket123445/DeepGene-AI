@@ -1,0 +1,122 @@
+{
+  "n_explained_samples": 1430,
+  "ig_seconds": 6.6,
+  "ig_completeness_median_abs_error": 0.0034212470054626465,
+  "top20_ig": {
+    "PA2G4P4": 0.004650000017136335,
+    "NME2P1": 0.003869999898597598,
+    "NACA2": 0.0036899999249726534,
+    "FTHL3": 0.0035200000274926424,
+    "PRAC": 0.0035099999513477087,
+    "PIPSL": 0.003280000062659383,
+    "CSNK1A1L": 0.003160000080242753,
+    "TBX5": 0.0031399999279528856,
+    "ATP5EP2": 0.003100000089034438,
+    "LOC407835": 0.003060000017285347,
+    "LOC442459": 0.0029899999499320984,
+    "RPL17": 0.0029700000304728746,
+    "CLK2P": 0.002899999963119626,
+    "LOC723972": 0.002859999891370535,
+    "UBE2MP1": 0.002730000065639615,
+    "ANXA2P3": 0.0027000000700354576,
+    "PABPC3": 0.0027000000700354576,
+    "HOXB13": 0.0025100000202655792,
+    "KIF4B": 0.0025100000202655792,
+    "OR2D3": 0.0024999999441206455
+  },
+  "top10_permutation": [
+    {
+      "gene": "PRAC",
+      "f1_drop_mean": 0.00281,
+      "f1_drop_std": 0.00031
+    },
+    {
+      "gene": "LEFTY1",
+      "f1_drop_mean": 0.00156,
+      "f1_drop_std": 0.00076
+    },
+    {
+      "gene": "C17orf93",
+      "f1_drop_mean": 0.00139,
+      "f1_drop_std": 0.00101
+    },
+    {
+      "gene": "MSX2",
+      "f1_drop_mean": 0.00101,
+      "f1_drop_std": 0.00054
+    },
+    {
+      "gene": "EMB",
+      "f1_drop_mean": 0.00101,
+      "f1_drop_std": 0.00075
+    },
+    {
+      "gene": "HOXB13",
+      "f1_drop_mean": 0.00096,
+      "f1_drop_std": 0.0003
+    },
+    {
+      "gene": "L1TD1",
+      "f1_drop_mean": 0.00084,
+      "f1_drop_std": 0.00029
+    },
+    {
+      "gene": "IRX2",
+      "f1_drop_mean": 0.00079,
+      "f1_drop_std": 0.00056
+    },
+    {
+      "gene": "PPIAL4C",
+      "f1_drop_mean": 0.00078,
+      "f1_drop_std": 0.0
+    },
+    {
+      "gene": "FTHL3",
+      "f1_drop_mean": 0.00065,
+      "f1_drop_std": 0.00091
+    }
+  ],
+  "permutation_genes_with_positive_drop": 20,
+  "max_single_gene_f1_drop": 0.002814810017495469,
+  "overlap_top100_ig_vs_logreg": 0.63,
+  "shap": {
+    "ok": true,
+    "seconds": 46.3,
+    "shape": [
+      150,
+      5000,
+      33
+    ]
+  },
+  "nan_gene_enrichment_ig": {
+    "top_k": 100,
+    "base_rate": 0.2046,
+    "observed_rate_in_top_k": 0.35,
+    "enrichment_ratio": 1.711
+  },
+  "nan_gene_enrichment_ig_top20": {
+    "top_k": 20,
+    "base_rate": 0.2046,
+    "observed_rate_in_top_k": 0.2,
+    "enrichment_ratio": 0.978
+  },
+  "nan_gene_enrichment_logreg": {
+    "top_k": 100,
+    "base_rate": 0.2046,
+    "observed_rate_in_top_k": 0.37,
+    "enrichment_ratio": 1.808
+  },
+  "overlap_top100_ig_vs_shap": 0.8,
+  "top10_shap": {
+    "PA2G4P4": 0.00301,
+    "FTHL3": 0.00248,
+    "LOC407835": 0.00214,
+    "ATP5EP2": 0.00209,
+    "NACA2": 0.00208,
+    "PIPSL": 0.00202,
+    "GAGE12J": 0.00187,
+    "LOC723972": 0.00185,
+    "OR2D3": 0.00183,
+    "UBE2MP1": 0.00178
+  }
+}
