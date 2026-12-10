@@ -15,8 +15,8 @@ one used for training (same 5,000 genes, same scaling). Outputs: `results/evalua
 | Macro-F1 (95 % bootstrap CI) | **0.9475** (0.926 – 0.963) | 0.9423 (0.921 – 0.958) |
 | Weighted F1 | **0.9647** | 0.9617 |
 | Macro ROC-AUC (one-vs-rest) | 0.9988 | **0.9993** |
-| Log loss | 0.1320 | **0.1204** |
-| Expected calibration error | 0.024 | **0.019** |
+| Log loss | 0.1320 | **0.1201** |
+| Expected calibration error | 0.024 | **0.021** |
 
 **MLP minus LR macro-F1 = +0.0052, 95 % CI (−0.0019, +0.0132).** The interval includes 0
 (in 8.4 % of bootstrap resamples the MLP was not better), so **the MLP is not significantly
@@ -29,6 +29,12 @@ error moves its F1 by about 0.1. Accuracy (0.965 vs 0.970) is much more stable.
 **Calibration:** ECE 0.024. When the model says "95 % sure" it is right about 95 % of the time
 (`calibration.png`), so its probabilities are meaningful, which is important because the API
 will return them.
+
+**Reproducibility note:** the evaluation was re-run once (identical code and model) to export the
+full confusion matrix. All MLP metrics, all F1/accuracy figures, the bootstrap intervals and the
+confusion list were identical. Logistic regression, which is refitted on each run, gave slightly
+different probabilities (log loss 0.1204 → 0.1201, ECE 0.019 → 0.021), because its solver is not
+bit-for-bit deterministic across machines. The table shows the latest run.
 
 ## 2. Where the model fails (`confusion_matrix.png`)
 13 of 33 cancer types are classified perfectly. Errors concentrate on **biologically related pairs**:
