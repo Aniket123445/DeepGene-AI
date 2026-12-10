@@ -9,12 +9,12 @@ import { NavPills } from './NavPills'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
-  { to: '/dashboard', label: 'dashboard' },
-  { to: '/dataset', label: 'dataset' },
-  { to: '/analytics', label: 'analytics' },
-  { to: '/performance', label: 'performance' },
-  { to: '/explain', label: 'explain' },
-  { to: '/methodology', label: 'method' },
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/dataset', label: 'Dataset' },
+  { to: '/analytics', label: 'Analytics' },
+  { to: '/performance', label: 'Performance' },
+  { to: '/explain', label: 'Explain' },
+  { to: '/methodology', label: 'Method' },
 ]
 
 function ApiStatus() {
@@ -38,7 +38,7 @@ export function Layout() {
     window.scrollTo({ top: 0 })
   }, [pathname])
   const link = ({ isActive }: { isActive: boolean }) =>
-    `rounded-md px-2 py-1.5 font-mono text-[12px] transition-colors ${isActive ? 'bg-tint text-forest' : 'text-faint hover:text-ink'}`
+    `rounded-md px-2 py-1.5 text-[14px] transition-colors ${isActive ? 'bg-tint text-forest' : 'text-faint hover:text-ink'}`
 
   return (
     <div className="min-h-screen">
@@ -70,9 +70,9 @@ export function Layout() {
         </nav>
         {open && (
           <div className="mx-auto mt-2 flex max-w-6xl flex-col gap-3 rounded-xl border border-line bg-surface p-4 md:hidden">
-            {[{ to: '/classify', label: 'classify' }, ...NAV].map((n) => (
+            {[{ to: '/classify', label: 'Classify' }, ...NAV].map((n) => (
               <NavLink key={n.to} to={n.to} className={link} onClick={() => setOpen(false)}>
-                /{n.label}
+                {n.label}
               </NavLink>
             ))}
           </div>
