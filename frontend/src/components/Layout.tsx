@@ -1,10 +1,11 @@
 import { IconMenu2, IconX } from '@tabler/icons-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { API_MODE } from '../api/client'
 import { useHealth } from '../api/hooks'
 import { ButtonLink } from './Button'
 import { Logo } from './Logo'
+import { NavPills } from './NavPills'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
@@ -32,8 +33,12 @@ function ApiStatus() {
 export function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  // New page starts at the top.
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
   const link = ({ isActive }: { isActive: boolean }) =>
-    `font-mono text-[12px] transition ${isActive ? 'text-ink' : 'text-faint hover:text-ink'}`
+    `rounded-md px-2 py-1.5 font-mono text-[12px] transition-colors ${isActive ? 'bg-tint text-forest' : 'text-faint hover:text-ink'}`
 
   return (
     <div className="min-h-screen">
@@ -45,17 +50,11 @@ export function Layout() {
           <NavLink to="/" aria-label="DeepGene home">
             <Logo />
           </NavLink>
-          <div className="ml-6 hidden items-center gap-5 md:flex">
-            {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} className={link}>
-                /{n.label}
-              </NavLink>
-            ))}
-          </div>
+          <NavPills items={NAV} />
           <div className="ml-auto flex items-center gap-2">
             <ApiStatus />
             <ThemeToggle />
-            <ButtonLink to="/classify" className="hidden sm:inline-flex">
+            <ButtonLink to="/classify" className={`hidden sm:inline-flex ${pathname === '/classify' ? 'ring-2 ring-sage-soft ring-offset-2 ring-offset-surface' : ''}`}>
               Classify a sample →
             </ButtonLink>
             <button
@@ -79,7 +78,7 @@ export function Layout() {
           </div>
         )}
       </div>
-      <main id="main" key={pathname} className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6">
+      <main id="main" key={pathname} className="page-enter mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6">
         <Outlet />
       </main>
       <footer className="border-t border-line">

@@ -45,6 +45,15 @@ describe('pages render real recorded data', () => {
     expect(await screen.findByText(/genes that drove/i)).toBeInTheDocument()
   })
 
+  it('navigating between pages highlights the active link', async () => {
+    renderAt('/dashboard')
+    await screen.findByRole('heading', { level: 1 })
+    await userEvent.click(screen.getByRole('link', { name: '/dataset' }))
+    expect(await screen.findByText(/one tumour per patient/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '/dataset' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: '/dashboard' })).not.toHaveAttribute('aria-current')
+  })
+
   it('unknown routes show 404', async () => {
     renderAt('/nope')
     expect(await screen.findByText(/no specimen/i)).toBeInTheDocument()
