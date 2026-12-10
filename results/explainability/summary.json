@@ -1,7 +1,7 @@
 {
   "n_explained_samples": 1430,
-  "ig_seconds": 6.6,
-  "ig_completeness_median_abs_error": 0.0034212470054626465,
+  "ig_seconds": 2.7,
+  "ig_completeness_median_abs_error": 0.0034211277961730957,
   "top20_ig": {
     "PA2G4P4": 0.004650000017136335,
     "NME2P1": 0.003869999898597598,
@@ -81,7 +81,7 @@
   "overlap_top100_ig_vs_logreg": 0.63,
   "shap": {
     "ok": true,
-    "seconds": 46.3,
+    "seconds": 18.6,
     "shape": [
       150,
       5000,
@@ -103,20 +103,20 @@
   "nan_gene_enrichment_logreg": {
     "top_k": 100,
     "base_rate": 0.2046,
-    "observed_rate_in_top_k": 0.37,
-    "enrichment_ratio": 1.808
+    "observed_rate_in_top_k": 0.38,
+    "enrichment_ratio": 1.857
   },
-  "overlap_top100_ig_vs_shap": 0.8,
+  "overlap_top100_ig_vs_shap": 0.76,
   "top10_shap": {
-    "PA2G4P4": 0.00301,
-    "FTHL3": 0.00248,
-    "LOC407835": 0.00214,
-    "ATP5EP2": 0.00209,
-    "NACA2": 0.00208,
-    "PIPSL": 0.00202,
-    "GAGE12J": 0.00187,
-    "LOC723972": 0.00185,
-    "OR2D3": 0.00183,
-    "UBE2MP1": 0.00178
+    "PA2G4P4": 0.00296,
+    "FTHL3": 0.00249,
+    "OR2D3": 0.00249,
+    "GAGE12J": 0.00235,
+    "NACA2": 0.00223,
+    "LOC407835": 0.00212,
+    "SFTPA1": 0.00194,
+    "PIPSL": 0.00189,
+    "LOC723972": 0.00183,
+    "ATP5EP2": 0.00183
   }
 }
