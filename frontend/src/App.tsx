@@ -1,17 +1,22 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
+import { Loading } from './components/QueryState'
 import { Layout } from './components/Layout'
-import Analytics from './pages/Analytics'
-import Classify from './pages/Classify'
-import Dashboard from './pages/Dashboard'
-import Dataset from './pages/Dataset'
-import Explain from './pages/Explain'
 import Landing from './pages/Landing'
-import Methodology from './pages/Methodology'
 import NotFound from './pages/NotFound'
-import Performance from './pages/Performance'
+
+// Inner pages load on demand, so the first visit downloads less JavaScript (charts live there).
+const Analytics = lazy(() => import('./pages/Analytics'))
+const Classify = lazy(() => import('./pages/Classify'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Dataset = lazy(() => import('./pages/Dataset'))
+const Explain = lazy(() => import('./pages/Explain'))
+const Methodology = lazy(() => import('./pages/Methodology'))
+const Performance = lazy(() => import('./pages/Performance'))
 
 export default function App() {
   return (
+    <Suspense fallback={<Loading />}>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Landing />} />
@@ -25,5 +30,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </Suspense>
   )
 }

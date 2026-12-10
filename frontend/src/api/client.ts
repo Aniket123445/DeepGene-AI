@@ -56,7 +56,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(API_BASE + path, init)
   } catch {
-    throw new ApiError(0, 'NETWORK_ERROR', "Couldn't reach the DeepGene API. Is the backend running?")
+    throw new ApiError(
+      0,
+      'NETWORK_ERROR',
+      "Couldn't reach the DeepGene API. The free server sleeps when idle and takes about a minute to wake up — please try again shortly.",
+    )
   }
   const body: unknown = await res.json().catch(() => null)
   if (!res.ok) {
@@ -65,6 +69,25 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
   return body as T
 }
+
+/**
+ * GET with fallback: if the live API is unreachable or still waking up (free hosting
+ * sleeps when idle), show the response recorded from the same real model instead.
+ */
+async function getOrRecorded<T>(path: string, fixtureName: string): Promise<T> {
+  try {
+    return await request<T>(path)
+  } catch (err) {
+    if (err instanceof ApiError && (err.status === 0 || err.status >= 500)) {
+      usingRecorded = true
+      return fixture<T>(fixtureName)
+    }
+    throw err
+  }
+}
+
+/** True once any report had to be served from recorded data (shown in the navbar). */
+export let usingRecorded = false
 
 const post = (body: unknown): RequestInit => ({
   method: 'POST',
@@ -76,16 +99,16 @@ const live = API_MODE === 'live'
 
 export const api = {
   health: () => (live ? request<Health>('/health') : fixture<Health>('health')),
-  modelInfo: () => (live ? request<ModelInfo>('/model/info') : fixture<ModelInfo>('model_info')),
-  modelGenes: () => (live ? request<GeneList>('/model/genes') : fixture<GeneList>('model_genes')),
-  datasetInfo: () => (live ? request<DatasetInfo>('/dataset/info') : fixture<DatasetInfo>('dataset_info')),
+  modelInfo: () => (live ? getOrRecorded<ModelInfo>('/model/info', 'model_info') : fixture<ModelInfo>('model_info')),
+  modelGenes: () => (live ? getOrRecorded<GeneList>('/model/genes', 'model_genes') : fixture<GeneList>('model_genes')),
+  datasetInfo: () => (live ? getOrRecorded<DatasetInfo>('/dataset/info', 'dataset_info') : fixture<DatasetInfo>('dataset_info')),
   performance: () =>
-    live ? request<Performance>('/model/performance') : fixture<Performance>('model_performance'),
+    live ? getOrRecorded<Performance>('/model/performance', 'model_performance') : fixture<Performance>('model_performance'),
   globalExplanation: () =>
-    live ? request<GlobalExplanation>('/explain/global') : fixture<GlobalExplanation>('explain_global'),
-  examples: () => (live ? request<ExampleSummary[]>('/examples') : fixture<ExampleSummary[]>('examples')),
+    live ? getOrRecorded<GlobalExplanation>('/explain/global', 'explain_global') : fixture<GlobalExplanation>('explain_global'),
+  examples: () => (live ? getOrRecorded<ExampleSummary[]>('/examples', 'examples') : fixture<ExampleSummary[]>('examples')),
   example: (id: string) =>
-    live ? request<Example>(`/examples/${encodeURIComponent(id)}`) : fixture<Example>(`example_${id}`),
+    live ? getOrRecorded<Example>(`/examples/${encodeURIComponent(id)}`, `example_${id}`) : fixture<Example>(`example_${id}`),
 
   /** `exampleId` lets demo mode return the recorded prediction for a known example. */
   predict: (expression: Record<string, number>, exampleId?: string) =>

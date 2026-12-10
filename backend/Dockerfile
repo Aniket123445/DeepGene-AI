@@ -15,9 +15,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app/backend
 
-# 1) Dependencies first: this layer is cached until requirements.lock changes.
-COPY backend/requirements.lock .
-RUN pip install --upgrade pip && pip install -r requirements.lock
+# 1) Runtime dependencies only (no SHAP/matplotlib, CPU-only TensorFlow).
+#    This layer is cached until requirements-runtime.txt changes.
+COPY backend/requirements-runtime.txt .
+RUN pip install --upgrade pip && pip install -r requirements-runtime.txt \
+    && find /usr/local/lib/python3.11 -name "__pycache__" -prune -exec rm -rf {} + \
+    && find /usr/local/lib/python3.11 -type d -name "tests" -path "*site-packages*" -prune -exec rm -rf {} +
 
 # 2) Application code, then the package itself (no dependency resolution needed again).
 COPY backend/pyproject.toml .

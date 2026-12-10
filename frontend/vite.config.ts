@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves the site under /<repo>/; set VITE_BASE=/DeepGene-AI/ when building for it.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   server: {
     // In development, /api requests go to the FastAPI backend (Phase 11 uses this).

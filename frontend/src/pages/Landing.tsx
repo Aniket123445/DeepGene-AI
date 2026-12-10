@@ -1,5 +1,6 @@
 import { IconChartDots, IconMicroscope, IconZoomScan } from '@tabler/icons-react'
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { useExample, useExamples, usePerformance } from '../api/hooks'
 import { Barcode } from '../components/Barcode'
 import { ButtonLink } from '../components/Button'
@@ -144,7 +145,7 @@ export default function Landing() {
         <h2 className="mb-8 font-display text-3xl tracking-tight">A transparent model, end to end.</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {FEATURES.map((f) => (
-            <a key={f.n} href={f.to} className="lift group block border border-line bg-surface p-6 hover:border-line-strong">
+            <Link key={f.n} to={f.to} className="lift group block border border-line bg-surface p-6 hover:border-line-strong">
               <div className="flex items-start justify-between">
                 <span className="grid h-10 w-10 place-items-center bg-tint text-forest">
                   <f.icon size={19} stroke={1.6} aria-hidden="true" />
@@ -154,7 +155,7 @@ export default function Landing() {
               <h3 className="mt-6 font-display text-[22px] leading-tight group-hover:text-forest">{f.title}</h3>
               <p className="mt-2 text-[13px] leading-relaxed text-muted">{f.text}</p>
               <div className="label mt-6 border-t border-line pt-3 !text-sage">{f.tag}</div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

@@ -1,0 +1,84 @@
+# Phase 12: deploy the API with the real model to a Hugging Face Space (free Docker CPU).
+# The model files are stored in the Space repository, so they outlive the 90-day
+# GitHub Actions artifact retention.
+#
+# One-time setup (repository settings):
+#   secret   HF_TOKEN  = a Hugging Face access token with "write" permission
+#   variable HF_SPACE  = <hf-username>/deepgene-ai-api
+name: Deploy API
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_run_id:
+        description: "Run ID of the 'API bundle' run whose model to deploy"
+        default: "48503183160"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency: deploy-api
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check setup
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          [ -n "$HF_TOKEN" ] || { echo "::error::Add the HF_TOKEN repository secret first."; exit 1; }
+          [ -n "$HF_SPACE" ] || { echo "::error::Add the HF_SPACE repository variable first."; exit 1; }
+      - name: Fetch real model bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: api-bundle
+          path: backend/artifacts
+          run-id: ${{ inputs.bundle_run_id }}
+          github-token: ${{ github.token }}
+      - name: Assemble Space
+        run: |
+          S=space
+          mkdir -p $S/backend
+          cp -r backend/src backend/app backend/artifacts backend/pyproject.toml backend/requirements-runtime.txt $S/backend/
+          cp -r results $S/results
+          cp deploy/hf-space/README.md $S/README.md
+          cp backend/Dockerfile $S/Dockerfile
+          # The website on GitHub Pages calls this API from the browser: allow its origin.
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          sed -i "s|^EXPOSE 8000|ENV DEEPGENE_CORS_ORIGINS=https://${owner}.github.io,http://localhost:5173\nEXPOSE 8000|" $S/Dockerfile
+          find $S -name __pycache__ -prune -exec rm -rf {} +
+          ls -la $S $S/backend/artifacts; du -sh $S
+      - name: Upload to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          pip install -q "huggingface_hub>=0.30"
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo = os.environ["HF_SPACE"]
+          api.create_repo(repo, repo_type="space", space_sdk="docker", exist_ok=True)
+          api.upload_folder(repo_id=repo, repo_type="space", folder_path="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]}",
+                            delete_patterns=["*"])
+          print("Deployed to https://huggingface.co/spaces/" + repo)
+          PY
+      - name: Wait until the live API is healthy
+        env:
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          url="https://$(echo "$HF_SPACE" | tr '/' '-' | tr '[:upper:]_.' '[:lower:]--').hf.space/api/v1/health"
+          echo "Polling $url"
+          for i in $(seq 1 90); do
+            if curl -sf "$url" | grep -q '"status":"ok"'; then curl -s "$url"; echo; exit 0; fi
+            sleep 10
+          done
+          echo "::error::Space did not become healthy in 15 minutes (check its build logs on Hugging Face)."
+          exit 1
