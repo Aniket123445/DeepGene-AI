@@ -4,7 +4,7 @@
 #
 # One-time setup (repository settings):
 #   secret   HF_TOKEN  = a Hugging Face access token with "write" permission
-#   variable HF_SPACE  = <hf-username>/deepgene-ai-api
+#   variable HF_SPACE  = optional; defaults to <hf-username>/deepgene-ai-api
 name: Deploy API
 
 on:
@@ -26,13 +26,24 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - name: Check setup
+      - name: Check setup and resolve Space name
+        id: space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
           [ -n "$HF_TOKEN" ] || { echo "::error::Add the HF_TOKEN repository secret first."; exit 1; }
-          [ -n "$HF_SPACE" ] || { echo "::error::Add the HF_SPACE repository variable first."; exit 1; }
+          pip install -q "huggingface_hub>=0.30"
+          if [ -z "$HF_SPACE" ]; then
+            # Default: <your HF username>/deepgene-ai-api, read from the token.
+            user=$(python -c "import os; from huggingface_hub import whoami; print(whoami(token=os.environ['HF_TOKEN'])['name'])")
+            HF_SPACE="$user/deepgene-ai-api"
+          fi
+          host="$(echo "$HF_SPACE" | tr '/' '-' | tr '[:upper:]_.' '[:lower:]--').hf.space"
+          echo "space=$HF_SPACE" >> "$GITHUB_OUTPUT"
+          echo "host=$host" >> "$GITHUB_OUTPUT"
+          echo "SPACE_ID=$HF_SPACE"
+          echo "SPACE_HOST=$host"
       - name: Fetch real model bundle
         uses: actions/download-artifact@v8
         with:
@@ -56,9 +67,8 @@ jobs:
       - name: Upload to Hugging Face
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE: ${{ vars.HF_SPACE }}
+          HF_SPACE: ${{ steps.space.outputs.space }}
         run: |
-          pip install -q "huggingface_hub>=0.30"
           python - <<'PY'
           import os
           from huggingface_hub import HfApi
@@ -71,10 +81,8 @@ jobs:
           print("Deployed to https://huggingface.co/spaces/" + repo)
           PY
       - name: Wait until the live API is healthy
-        env:
-          HF_SPACE: ${{ vars.HF_SPACE }}
         run: |
-          url="https://$(echo "$HF_SPACE" | tr '/' '-' | tr '[:upper:]_.' '[:lower:]--').hf.space/api/v1/health"
+          url="https://${{ steps.space.outputs.host }}/api/v1/health"
           echo "Polling $url"
           for i in $(seq 1 90); do
             if curl -sf "$url" | grep -q '"status":"ok"'; then curl -s "$url"; echo; exit 0; fi
