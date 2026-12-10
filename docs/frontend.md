@@ -11,10 +11,10 @@ cards, `/path` navigation. Light and dark themes are CSS variables in `src/index
 ## Data modes
 | Mode | How | Data |
 |---|---|---|
-| `fixtures` (default) | `npm run dev` / `npm run build` | JSON recorded from the real API on the real model (`backend/scripts/smoke_test_api.py --record`) |
+| `browser` (default, GitHub Pages) | `npm run dev` / `npm run build` | network runs in the page (`src/model/engine.ts`); reports recorded from the real API |
 | `live` | `npm run build:live`, or `VITE_API_MODE=live npm run dev` | FastAPI at `/api` (proxied to `API_TARGET`, default `127.0.0.1:8000`) |
 
-Nothing is invented in either mode. CSV upload only works live.
+Nothing is invented in either mode. See [deployment.md](deployment.md).
 
 ## Pages
 `/` landing · `/dashboard` · `/dataset` · `/analytics` (per-class metrics) · `/performance`
