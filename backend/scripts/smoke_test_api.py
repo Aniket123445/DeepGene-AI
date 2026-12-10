@@ -48,13 +48,11 @@ def main() -> int:
             pred = c.post("/api/v1/predict", json={"expression": full["expression"]}).json()
             times.append((time.perf_counter() - t0) * 1000)
             ok = pred["predicted_class"] == ex["true_label"]
-            if ex["true_label"] == "prostate adenocarcinoma":
-                save("example_prostate", full)
-                save("predict_prostate", pred)
-                save("explain_prostate", c.post("/api/v1/explain", json={
+            if rec:  # record real responses for every example (frontend fixtures)
+                save(f"example_{ex['id']}", full)
+                save(f"predict_{ex['id']}", pred)
+                save(f"explain_{ex['id']}", c.post("/api/v1/explain", json={
                     "expression": full["expression"], "top_k": 15}).json())
-            if ex["true_label"] == "colon adenocarcinoma":
-                save("predict_colon", pred)
             correct += ok
             n += 1
             print(f"{'OK ' if ok else 'MISS'} {ex['id']} true={ex['true_label']!r} "
