@@ -1,0 +1,62 @@
+# Phase 7: final test-set evaluation + explainability, using the model trained in Phase 6.
+name: Evaluate and explain
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_run_id:
+        description: "Run ID of the 'Train experiments' run whose model to evaluate"
+        default: "48489720128"
+
+permissions:
+  contents: read
+  actions: read   # needed to download artifacts from another workflow run
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.lock
+      - name: Install dependencies (exact locked versions)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.lock
+          pip install -e . --no-deps
+      - name: Cache raw data
+        uses: actions/cache@v4
+        with:
+          path: backend/data/raw
+          key: xena-raw-${{ hashFiles('backend/src/deepgene/data/sources.py') }}
+      - name: Download data (skipped if cached)
+        run: python scripts/download_data.py
+      - name: Rebuild dataset (deterministic Phase 4 pipeline)
+        run: |
+          python scripts/build_dataset.py
+          mv artifacts/preprocessor.joblib artifacts/rebuilt_preprocessor.joblib
+      - name: Fetch trained model from Phase 6 run
+        uses: actions/download-artifact@v4
+        with:
+          name: model-artifacts
+          path: backend/artifacts
+          run-id: ${{ inputs.model_run_id }}
+          github-token: ${{ github.token }}
+      - run: ls -la artifacts
+      - name: Final evaluation on the test set
+        run: python scripts/evaluate.py
+      - name: Explainability
+        run: python scripts/explain.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-results
+          path: |
+            results/evaluation
+            results/explainability

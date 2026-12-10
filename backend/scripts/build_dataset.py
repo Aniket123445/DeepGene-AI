@@ -122,6 +122,8 @@ def main() -> None:
     }
     (args.report_dir / "report.json").write_text(json.dumps(report, indent=2))
     (args.report_dir / "selected_genes.txt").write_text("\n".join(genes) + "\n")
+    nan_genes = x.columns[x.loc[parts["train"]].isna().any()].astype(str).tolist()
+    (config.ARTIFACTS_DIR / "genes_with_train_nans.json").write_text(json.dumps(nan_genes))
     log.info("Report:\n%s", json.dumps(report, indent=2))
 
 
