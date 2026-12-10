@@ -7,7 +7,7 @@ FastAPI backend.
 > ⚠️ **Educational and research project only. Not a medical diagnostic tool.**
 
 ## Status
-🚧 Phase 8 of 12 complete: FastAPI backend ([API](docs/api.md), [test results](docs/evaluation.md), [experiments](docs/experiments.md)) ([dataset card](docs/dataset_card.md), [preprocessing](docs/preprocessing.md), [NN theory](docs/neural_network_theory.md)).
+🚧 Phase 9 of 12 complete: backend tested & containerised ([testing](docs/testing.md), [API](docs/api.md), [test results](docs/evaluation.md), [experiments](docs/experiments.md)) ([dataset card](docs/dataset_card.md), [preprocessing](docs/preprocessing.md), [NN theory](docs/neural_network_theory.md)).
 
 [![CI](https://github.com/Aniket123445/DeepGene-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Aniket123445/DeepGene-AI/actions/workflows/ci.yml)
 
