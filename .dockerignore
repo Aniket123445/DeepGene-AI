@@ -1,0 +1,15 @@
+# Keep the build context small: only backend code, results and artifacts are needed.
+.git
+.github
+frontend
+docs
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+backend/data
+backend/tests
+backend/notebooks
+backend/artifacts/checkpoints
+backend/artifacts/rebuilt_preprocessor.joblib
+*.md
+!README.md

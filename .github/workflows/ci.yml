@@ -14,9 +14,9 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -39,7 +39,33 @@ jobs:
       - name: Record exact resolved versions
         run: pip freeze --exclude-editable > requirements.lock && cat requirements.lock
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: requirements-lock
           path: backend/requirements.lock
+
+  docker:
+    # Builds the API image and checks the container starts and serves requests.
+    # No model artifacts here, so the API must report "degraded" (not crash).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -f backend/Dockerfile -t deepgene-api .
+      - name: Run container and probe endpoints
+        run: |
+          docker run -d --name api -p 8000:8000 deepgene-api
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/api/v1/health && break; sleep 2
+          done
+          echo
+          curl -sf http://localhost:8000/api/v1/health | grep '"status":"degraded"'
+          curl -sf -o /dev/null http://localhost:8000/docs
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+                 -H 'Content-Type: application/json' -d '{"expression":{"G0":1}}' \
+                 http://localhost:8000/api/v1/predict)
+          test "$code" = "503"
+          docker exec api id -u | grep -x 1000     # runs as non-root
+          docker logs api | tail -5
+      - name: Image size
+        run: docker image ls deepgene-api

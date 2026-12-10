@@ -13,9 +13,9 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -32,7 +32,7 @@ jobs:
 
       # Raw downloads are cached between runs so Xena is only hit once.
       - name: Cache raw data
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: backend/data/raw
           key: xena-raw-${{ hashFiles('backend/src/deepgene/data/sources.py') }}
@@ -43,7 +43,7 @@ jobs:
       - name: Run EDA
         run: python scripts/run_eda.py --out ../results/eda
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: eda-results
           path: results/eda

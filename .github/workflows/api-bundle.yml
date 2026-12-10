@@ -20,8 +20,8 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -32,14 +32,14 @@ jobs:
           pip install -r requirements.lock
           pip install -e . --no-deps
       - name: Cache raw data
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: backend/data/raw
           key: xena-raw-${{ hashFiles('backend/src/deepgene/data/sources.py') }}
       - name: Download data (skipped if cached)
         run: python scripts/download_data.py
       - name: Fetch trained model from Phase 6 run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: model-artifacts
           path: backend/artifacts
@@ -49,7 +49,29 @@ jobs:
         run: python scripts/export_examples.py
       - name: Smoke-test API on real artifacts
         run: PYTHONPATH=. python scripts/smoke_test_api.py
-      - uses: actions/upload-artifact@v4
+      - name: Docker image with the real model
+        working-directory: .
+        run: |
+          docker build -f backend/Dockerfile -t deepgene-api .
+          docker run -d --name api -p 8000:8000 deepgene-api
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8000/api/v1/health | grep -q '"status":"ok"' && break; sleep 2
+          done
+          curl -sf http://localhost:8000/api/v1/health
+          python - <<'PY'
+          import json, urllib.request
+          base = "http://localhost:8000/api/v1"
+          ex = json.load(urllib.request.urlopen(base + "/examples"))[0]
+          full = json.load(urllib.request.urlopen(f"{base}/examples/{ex['id']}"))
+          req = urllib.request.Request(base + "/predict", method="POST",
+                data=json.dumps({"expression": full["expression"]}).encode(),
+                headers={"Content-Type": "application/json"})
+          pred = json.load(urllib.request.urlopen(req))
+          print("container prediction:", ex["true_label"], "->", pred["predicted_class"],
+                round(pred["confidence"], 3))
+          PY
+          docker image ls deepgene-api
+      - uses: actions/upload-artifact@v7
         with:
           name: api-bundle
           retention-days: 90

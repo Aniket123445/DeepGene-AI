@@ -15,7 +15,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]  # so tests can import the `app` package
-addopts = "-q"
+addopts = "-q --cov=deepgene --cov=app --cov-report=term-missing:skip-covered"
 
 [tool.ruff]
 line-length = 100
@@ -23,3 +23,11 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.coverage.run]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+# Pipeline scripts that need the real 331 MB dataset run in cloud workflows,
+# not in unit tests, so the gate covers the package and API code only.
+fail_under = 80

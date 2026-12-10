@@ -96,10 +96,19 @@ class ModelService:
         x = self.preprocessor.transform(frame).to_numpy(dtype=np.float32)
         return Prepared(x, n_missing, n_unknown)
 
+    def _probabilities(self, x: np.ndarray) -> np.ndarray:
+        """Direct model call (inference mode).
+
+        ``model.predict`` builds a data pipeline on every call (tens of ms of
+        overhead) and is not designed for concurrent use from several threads;
+        calling the model directly is faster for small API batches and thread-safe.
+        """
+        return self.model(x, training=False).numpy()
+
     # ------------------------------------------------------------------ public API
     def predict(self, samples: list[dict[str, float]], top_k: int = 5) -> list[dict]:
         prep = self.prepare(samples)
-        probs = self.model.predict(prep.x, verbose=0)
+        probs = self._probabilities(prep.x)
         results = []
         for i, p in enumerate(probs):
             order = np.argsort(p)[::-1]
@@ -125,7 +134,7 @@ class ModelService:
 
     def explain(self, sample: dict[str, float], target_class: str | None, top_k: int) -> dict:
         prep = self.prepare([sample])
-        probs = self.model.predict(prep.x, verbose=0)[0]
+        probs = self._probabilities(prep.x)[0]
         if target_class is None:
             target = int(probs.argmax())
         elif target_class in self.classes:

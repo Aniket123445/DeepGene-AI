@@ -20,8 +20,8 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -32,7 +32,7 @@ jobs:
           pip install -r requirements.lock
           pip install -e . --no-deps
       - name: Cache raw data
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: backend/data/raw
           key: xena-raw-${{ hashFiles('backend/src/deepgene/data/sources.py') }}
@@ -43,7 +43,7 @@ jobs:
           python scripts/build_dataset.py
           mv artifacts/preprocessor.joblib artifacts/rebuilt_preprocessor.joblib
       - name: Fetch trained model from Phase 6 run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: model-artifacts
           path: backend/artifacts
@@ -54,7 +54,7 @@ jobs:
         run: python scripts/evaluate.py
       - name: Explainability
         run: python scripts/explain.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: evaluation-results
           path: |
