@@ -1,0 +1,1513 @@
+{
+ "summary": {
+  "n_explained_samples": 1430,
+  "ig_seconds": 2.7,
+  "ig_completeness_median_abs_error": 0.0034211277961730957,
+  "top20_ig": {
+   "PA2G4P4": 0.004650000017136335,
+   "NME2P1": 0.003869999898597598,
+   "NACA2": 0.0036899999249726534,
+   "FTHL3": 0.0035200000274926424,
+   "PRAC": 0.0035099999513477087,
+   "PIPSL": 0.003280000062659383,
+   "CSNK1A1L": 0.003160000080242753,
+   "TBX5": 0.0031399999279528856,
+   "ATP5EP2": 0.003100000089034438,
+   "LOC407835": 0.003060000017285347,
+   "LOC442459": 0.0029899999499320984,
+   "RPL17": 0.0029700000304728746,
+   "CLK2P": 0.002899999963119626,
+   "LOC723972": 0.002859999891370535,
+   "UBE2MP1": 0.002730000065639615,
+   "ANXA2P3": 0.0027000000700354576,
+   "PABPC3": 0.0027000000700354576,
+   "HOXB13": 0.0025100000202655792,
+   "KIF4B": 0.0025100000202655792,
+   "OR2D3": 0.0024999999441206455
+  },
+  "top10_permutation": [
+   {
+    "gene": "PRAC",
+    "f1_drop_mean": 0.00281,
+    "f1_drop_std": 0.00031
+   },
+   {
+    "gene": "LEFTY1",
+    "f1_drop_mean": 0.00156,
+    "f1_drop_std": 0.00076
+   },
+   {
+    "gene": "C17orf93",
+    "f1_drop_mean": 0.00139,
+    "f1_drop_std": 0.00101
+   },
+   {
+    "gene": "MSX2",
+    "f1_drop_mean": 0.00101,
+    "f1_drop_std": 0.00054
+   },
+   {
+    "gene": "EMB",
+    "f1_drop_mean": 0.00101,
+    "f1_drop_std": 0.00075
+   },
+   {
+    "gene": "HOXB13",
+    "f1_drop_mean": 0.00096,
+    "f1_drop_std": 0.0003
+   },
+   {
+    "gene": "L1TD1",
+    "f1_drop_mean": 0.00084,
+    "f1_drop_std": 0.00029
+   },
+   {
+    "gene": "IRX2",
+    "f1_drop_mean": 0.00079,
+    "f1_drop_std": 0.00056
+   },
+   {
+    "gene": "PPIAL4C",
+    "f1_drop_mean": 0.00078,
+    "f1_drop_std": 0.0
+   },
+   {
+    "gene": "FTHL3",
+    "f1_drop_mean": 0.00065,
+    "f1_drop_std": 0.00091
+   }
+  ],
+  "permutation_genes_with_positive_drop": 20,
+  "max_single_gene_f1_drop": 0.002814810017495469,
+  "overlap_top100_ig_vs_logreg": 0.63,
+  "shap": {
+   "ok": true,
+   "seconds": 18.6,
+   "shape": [
+    150,
+    5000,
+    33
+   ]
+  },
+  "nan_gene_enrichment_ig": {
+   "top_k": 100,
+   "base_rate": 0.2046,
+   "observed_rate_in_top_k": 0.35,
+   "enrichment_ratio": 1.711
+  },
+  "nan_gene_enrichment_ig_top20": {
+   "top_k": 20,
+   "base_rate": 0.2046,
+   "observed_rate_in_top_k": 0.2,
+   "enrichment_ratio": 0.978
+  },
+  "nan_gene_enrichment_logreg": {
+   "top_k": 100,
+   "base_rate": 0.2046,
+   "observed_rate_in_top_k": 0.38,
+   "enrichment_ratio": 1.857
+  },
+  "overlap_top100_ig_vs_shap": 0.76,
+  "top10_shap": {
+   "PA2G4P4": 0.00296,
+   "FTHL3": 0.00249,
+   "OR2D3": 0.00249,
+   "GAGE12J": 0.00235,
+   "NACA2": 0.00223,
+   "LOC407835": 0.00212,
+   "SFTPA1": 0.00194,
+   "PIPSL": 0.00189,
+   "LOC723972": 0.00183,
+   "ATP5EP2": 0.00183
+  }
+ },
+ "per_class_top_genes": {
+  "acute myeloid leukemia": [
+   {
+    "gene": "RHAG",
+    "mean_attribution": 0.01016
+   },
+   {
+    "gene": "NCKAP1",
+    "mean_attribution": 0.00832
+   },
+   {
+    "gene": "LOC285740",
+    "mean_attribution": 0.0074
+   },
+   {
+    "gene": "OR52H1",
+    "mean_attribution": 0.00733
+   },
+   {
+    "gene": "HBD",
+    "mean_attribution": 0.00723
+   },
+   {
+    "gene": "YAP1",
+    "mean_attribution": 0.00703
+   },
+   {
+    "gene": "EXT1",
+    "mean_attribution": 0.00608
+   },
+   {
+    "gene": "SNX7",
+    "mean_attribution": 0.0058
+   },
+   {
+    "gene": "DISC2",
+    "mean_attribution": 0.00575
+   },
+   {
+    "gene": "C3orf27",
+    "mean_attribution": 0.00574
+   }
+  ],
+  "adrenocortical cancer": [
+   {
+    "gene": "CYP11B1",
+    "mean_attribution": 0.02031
+   },
+   {
+    "gene": "STAR",
+    "mean_attribution": 0.01405
+   },
+   {
+    "gene": "AMHR2",
+    "mean_attribution": 0.01235
+   },
+   {
+    "gene": "DLK1",
+    "mean_attribution": 0.00937
+   },
+   {
+    "gene": "CYP17A1",
+    "mean_attribution": 0.00935
+   },
+   {
+    "gene": "CYP21A2",
+    "mean_attribution": 0.00844
+   },
+   {
+    "gene": "NR5A1",
+    "mean_attribution": 0.00821
+   },
+   {
+    "gene": "SULT2A1",
+    "mean_attribution": 0.00817
+   },
+   {
+    "gene": "C4orf49",
+    "mean_attribution": 0.00728
+   },
+   {
+    "gene": "FAM19A4",
+    "mean_attribution": 0.00717
+   }
+  ],
+  "bladder urothelial carcinoma": [
+   {
+    "gene": "FMO9P",
+    "mean_attribution": 0.01137
+   },
+   {
+    "gene": "PLA2G2F",
+    "mean_attribution": 0.01127
+   },
+   {
+    "gene": "UGT1A10",
+    "mean_attribution": 0.0088
+   },
+   {
+    "gene": "IRX2",
+    "mean_attribution": 0.00871
+   },
+   {
+    "gene": "ZNF280B",
+    "mean_attribution": 0.00822
+   },
+   {
+    "gene": "NIPAL4",
+    "mean_attribution": 0.00701
+   },
+   {
+    "gene": "KRT20",
+    "mean_attribution": 0.00672
+   },
+   {
+    "gene": "UPK1B",
+    "mean_attribution": 0.00647
+   },
+   {
+    "gene": "CYP4B1",
+    "mean_attribution": 0.00646
+   },
+   {
+    "gene": "UPK3B",
+    "mean_attribution": 0.00598
+   }
+  ],
+  "brain lower grade glioma": [
+   {
+    "gene": "KCNJ9",
+    "mean_attribution": 0.00783
+   },
+   {
+    "gene": "GRIK4",
+    "mean_attribution": 0.00616
+   },
+   {
+    "gene": "SNORD115-26",
+    "mean_attribution": 0.0059
+   },
+   {
+    "gene": "MLC1",
+    "mean_attribution": 0.00589
+   },
+   {
+    "gene": "C21orf131",
+    "mean_attribution": 0.00547
+   },
+   {
+    "gene": "TMEM229A",
+    "mean_attribution": 0.00543
+   },
+   {
+    "gene": "ACP5",
+    "mean_attribution": 0.00516
+   },
+   {
+    "gene": "MMD2",
+    "mean_attribution": 0.0051
+   },
+   {
+    "gene": "SRI",
+    "mean_attribution": 0.00495
+   },
+   {
+    "gene": "SAMD14",
+    "mean_attribution": 0.00464
+   }
+  ],
+  "breast invasive carcinoma": [
+   {
+    "gene": "PIP",
+    "mean_attribution": 0.00865
+   },
+   {
+    "gene": "C8orf85",
+    "mean_attribution": 0.00836
+   },
+   {
+    "gene": "IRX5",
+    "mean_attribution": 0.00806
+   },
+   {
+    "gene": "SCGB2A2",
+    "mean_attribution": 0.0076
+   },
+   {
+    "gene": "TRPS1",
+    "mean_attribution": 0.00691
+   },
+   {
+    "gene": "NCRNA00160",
+    "mean_attribution": 0.00645
+   },
+   {
+    "gene": "ANKRD30A",
+    "mean_attribution": 0.00609
+   },
+   {
+    "gene": "LMX1B",
+    "mean_attribution": 0.00574
+   },
+   {
+    "gene": "CYP4Z2P",
+    "mean_attribution": 0.00568
+   },
+   {
+    "gene": "FOXF1",
+    "mean_attribution": 0.00542
+   }
+  ],
+  "cervical & endocervical cancer": [
+   {
+    "gene": "SERPINB4",
+    "mean_attribution": 0.00839
+   },
+   {
+    "gene": "LY6K",
+    "mean_attribution": 0.00794
+   },
+   {
+    "gene": "SERPINB3",
+    "mean_attribution": 0.00789
+   },
+   {
+    "gene": "TMPRSS11D",
+    "mean_attribution": 0.00783
+   },
+   {
+    "gene": "TBX5",
+    "mean_attribution": 0.0075
+   },
+   {
+    "gene": "ZNF418",
+    "mean_attribution": 0.00735
+   },
+   {
+    "gene": "KRT13",
+    "mean_attribution": 0.00692
+   },
+   {
+    "gene": "HOXA9",
+    "mean_attribution": 0.00666
+   },
+   {
+    "gene": "TMEM108",
+    "mean_attribution": 0.0065
+   },
+   {
+    "gene": "SERPINB13",
+    "mean_attribution": 0.00643
+   }
+  ],
+  "cholangiocarcinoma": [
+   {
+    "gene": "ONECUT1",
+    "mean_attribution": 0.02227
+   },
+   {
+    "gene": "APCS",
+    "mean_attribution": 0.0173
+   },
+   {
+    "gene": "C15orf21",
+    "mean_attribution": 0.01539
+   },
+   {
+    "gene": "ART4",
+    "mean_attribution": 0.01489
+   },
+   {
+    "gene": "SLC25A33",
+    "mean_attribution": 0.01164
+   },
+   {
+    "gene": "HIP1R",
+    "mean_attribution": 0.01125
+   },
+   {
+    "gene": "SCGN",
+    "mean_attribution": 0.01021
+   },
+   {
+    "gene": "ANXA13",
+    "mean_attribution": 0.01003
+   },
+   {
+    "gene": "FTCD",
+    "mean_attribution": 0.00997
+   },
+   {
+    "gene": "SLC13A1",
+    "mean_attribution": 0.00986
+   }
+  ],
+  "colon adenocarcinoma": [
+   {
+    "gene": "CLCA1",
+    "mean_attribution": 0.02414
+   },
+   {
+    "gene": "L1TD1",
+    "mean_attribution": 0.02142
+   },
+   {
+    "gene": "MAB21L2",
+    "mean_attribution": 0.01609
+   },
+   {
+    "gene": "SPINK4",
+    "mean_attribution": 0.01321
+   },
+   {
+    "gene": "CDH17",
+    "mean_attribution": 0.01275
+   },
+   {
+    "gene": "FAM127A",
+    "mean_attribution": 0.01149
+   },
+   {
+    "gene": "HOXA9",
+    "mean_attribution": 0.01144
+   },
+   {
+    "gene": "NKX2-3",
+    "mean_attribution": 0.0108
+   },
+   {
+    "gene": "FAM55B",
+    "mean_attribution": 0.01046
+   },
+   {
+    "gene": "ATOH1",
+    "mean_attribution": 0.01027
+   }
+  ],
+  "diffuse large B-cell lymphoma": [
+   {
+    "gene": "C7orf72",
+    "mean_attribution": 0.05403
+   },
+   {
+    "gene": "LMO2",
+    "mean_attribution": 0.00664
+   },
+   {
+    "gene": "TMED8",
+    "mean_attribution": 0.0062
+   },
+   {
+    "gene": "NCKAP1",
+    "mean_attribution": 0.00586
+   },
+   {
+    "gene": "CDC14B",
+    "mean_attribution": 0.00556
+   },
+   {
+    "gene": "ELL3",
+    "mean_attribution": 0.00553
+   },
+   {
+    "gene": "LAPTM4B",
+    "mean_attribution": 0.00539
+   },
+   {
+    "gene": "NAV2",
+    "mean_attribution": 0.00506
+   },
+   {
+    "gene": "MTSS1L",
+    "mean_attribution": 0.00501
+   },
+   {
+    "gene": "KIAA1522",
+    "mean_attribution": 0.00493
+   }
+  ],
+  "esophageal carcinoma": [
+   {
+    "gene": "OR2D3",
+    "mean_attribution": 0.029
+   },
+   {
+    "gene": "MUC17",
+    "mean_attribution": 0.01376
+   },
+   {
+    "gene": "LOC285740",
+    "mean_attribution": 0.01286
+   },
+   {
+    "gene": "GAGE12J",
+    "mean_attribution": 0.01047
+   },
+   {
+    "gene": "ZNF610",
+    "mean_attribution": 0.01036
+   },
+   {
+    "gene": "TBX5",
+    "mean_attribution": 0.00933
+   },
+   {
+    "gene": "DEFB103B",
+    "mean_attribution": 0.00928
+   },
+   {
+    "gene": "UTF1",
+    "mean_attribution": 0.00923
+   },
+   {
+    "gene": "ZNF415",
+    "mean_attribution": 0.00775
+   },
+   {
+    "gene": "C16orf5",
+    "mean_attribution": 0.00757
+   }
+  ],
+  "glioblastoma multiforme": [
+   {
+    "gene": "LOC643387",
+    "mean_attribution": 0.06232
+   },
+   {
+    "gene": "NACAP1",
+    "mean_attribution": 0.05516
+   },
+   {
+    "gene": "FTHL3",
+    "mean_attribution": 0.04813
+   },
+   {
+    "gene": "PPIAL4C",
+    "mean_attribution": 0.04287
+   },
+   {
+    "gene": "EEF1A1P9",
+    "mean_attribution": 0.04099
+   },
+   {
+    "gene": "LOC728643",
+    "mean_attribution": 0.0295
+   },
+   {
+    "gene": "653553",
+    "mean_attribution": 0.02943
+   },
+   {
+    "gene": "HNRNPA3P1",
+    "mean_attribution": 0.02421
+   },
+   {
+    "gene": "RPL17",
+    "mean_attribution": 0.01692
+   },
+   {
+    "gene": "UBE2MP1",
+    "mean_attribution": 0.01239
+   }
+  ],
+  "head & neck squamous cell carcinoma": [
+   {
+    "gene": "PA2G4P4",
+    "mean_attribution": 0.04935
+   },
+   {
+    "gene": "PIPSL",
+    "mean_attribution": 0.0325
+   },
+   {
+    "gene": "LOC407835",
+    "mean_attribution": 0.02834
+   },
+   {
+    "gene": "LOC723972",
+    "mean_attribution": 0.02525
+   },
+   {
+    "gene": "ANXA2P3",
+    "mean_attribution": 0.02509
+   },
+   {
+    "gene": "CSNK1A1L",
+    "mean_attribution": 0.02425
+   },
+   {
+    "gene": "NME2P1",
+    "mean_attribution": 0.02371
+   },
+   {
+    "gene": "ATP5EP2",
+    "mean_attribution": 0.02314
+   },
+   {
+    "gene": "LOC401010",
+    "mean_attribution": 0.02205
+   },
+   {
+    "gene": "CLK2P",
+    "mean_attribution": 0.02139
+   }
+  ],
+  "kidney chromophobe": [
+   {
+    "gene": "C8orf71",
+    "mean_attribution": 0.01765
+   },
+   {
+    "gene": "KRTAP5-6",
+    "mean_attribution": 0.01376
+   },
+   {
+    "gene": "SLC4A1",
+    "mean_attribution": 0.01065
+   },
+   {
+    "gene": "ISCU",
+    "mean_attribution": 0.01027
+   },
+   {
+    "gene": "LGMN",
+    "mean_attribution": 0.00755
+   },
+   {
+    "gene": "TMIE",
+    "mean_attribution": 0.00748
+   },
+   {
+    "gene": "ASB11",
+    "mean_attribution": 0.00739
+   },
+   {
+    "gene": "CLDN8",
+    "mean_attribution": 0.00715
+   },
+   {
+    "gene": "DHRS7",
+    "mean_attribution": 0.00693
+   },
+   {
+    "gene": "ENAM",
+    "mean_attribution": 0.00655
+   }
+  ],
+  "kidney clear cell carcinoma": [
+   {
+    "gene": "SLC6A3",
+    "mean_attribution": 0.01146
+   },
+   {
+    "gene": "LOC100131551",
+    "mean_attribution": 0.00739
+   },
+   {
+    "gene": "SPAG4",
+    "mean_attribution": 0.00689
+   },
+   {
+    "gene": "SLC17A3",
+    "mean_attribution": 0.00684
+   },
+   {
+    "gene": "CUBN",
+    "mean_attribution": 0.00638
+   },
+   {
+    "gene": "CLEC18A",
+    "mean_attribution": 0.00615
+   },
+   {
+    "gene": "SLC28A1",
+    "mean_attribution": 0.00613
+   },
+   {
+    "gene": "CLEC18C",
+    "mean_attribution": 0.00608
+   },
+   {
+    "gene": "FXYD2",
+    "mean_attribution": 0.00602
+   },
+   {
+    "gene": "ACAD11",
+    "mean_attribution": 0.006
+   }
+  ],
+  "kidney papillary cell carcinoma": [
+   {
+    "gene": "ACSM2A",
+    "mean_attribution": 0.01084
+   },
+   {
+    "gene": "SLC34A1",
+    "mean_attribution": 0.01065
+   },
+   {
+    "gene": "SLC47A2",
+    "mean_attribution": 0.00924
+   },
+   {
+    "gene": "ENAM",
+    "mean_attribution": 0.00818
+   },
+   {
+    "gene": "SLC13A1",
+    "mean_attribution": 0.00796
+   },
+   {
+    "gene": "SLC22A24",
+    "mean_attribution": 0.00753
+   },
+   {
+    "gene": "LRRN4",
+    "mean_attribution": 0.00736
+   },
+   {
+    "gene": "GLYAT",
+    "mean_attribution": 0.00692
+   },
+   {
+    "gene": "SLC17A1",
+    "mean_attribution": 0.00668
+   },
+   {
+    "gene": "POU3F3",
+    "mean_attribution": 0.00596
+   }
+  ],
+  "liver hepatocellular carcinoma": [
+   {
+    "gene": "ALB",
+    "mean_attribution": 0.00828
+   },
+   {
+    "gene": "UGT2B4",
+    "mean_attribution": 0.00823
+   },
+   {
+    "gene": "HAO1",
+    "mean_attribution": 0.00814
+   },
+   {
+    "gene": "CRP",
+    "mean_attribution": 0.00773
+   },
+   {
+    "gene": "AFM",
+    "mean_attribution": 0.00753
+   },
+   {
+    "gene": "ADH1A",
+    "mean_attribution": 0.00737
+   },
+   {
+    "gene": "HULC",
+    "mean_attribution": 0.00688
+   },
+   {
+    "gene": "CFHR5",
+    "mean_attribution": 0.00681
+   },
+   {
+    "gene": "CCL16",
+    "mean_attribution": 0.00655
+   },
+   {
+    "gene": "CYP4A11",
+    "mean_attribution": 0.00646
+   }
+  ],
+  "lung adenocarcinoma": [
+   {
+    "gene": "PLUNC",
+    "mean_attribution": 0.01273
+   },
+   {
+    "gene": "KPNA7",
+    "mean_attribution": 0.00921
+   },
+   {
+    "gene": "MUC21",
+    "mean_attribution": 0.0082
+   },
+   {
+    "gene": "ROS1",
+    "mean_attribution": 0.00797
+   },
+   {
+    "gene": "SFTA3",
+    "mean_attribution": 0.00769
+   },
+   {
+    "gene": "SCGB1A1",
+    "mean_attribution": 0.00756
+   },
+   {
+    "gene": "NKX2-1",
+    "mean_attribution": 0.00754
+   },
+   {
+    "gene": "NAPSA",
+    "mean_attribution": 0.00708
+   },
+   {
+    "gene": "SCGB3A2",
+    "mean_attribution": 0.00703
+   },
+   {
+    "gene": "KCNQ3",
+    "mean_attribution": 0.00675
+   }
+  ],
+  "lung squamous cell carcinoma": [
+   {
+    "gene": "SFTPA1",
+    "mean_attribution": 0.01104
+   },
+   {
+    "gene": "SFTPA2",
+    "mean_attribution": 0.01068
+   },
+   {
+    "gene": "SFTPB",
+    "mean_attribution": 0.01057
+   },
+   {
+    "gene": "TBX5",
+    "mean_attribution": 0.00982
+   },
+   {
+    "gene": "SFTPC",
+    "mean_attribution": 0.00892
+   },
+   {
+    "gene": "CALML3",
+    "mean_attribution": 0.00738
+   },
+   {
+    "gene": "TFRC",
+    "mean_attribution": 0.0059
+   },
+   {
+    "gene": "FOXE1",
+    "mean_attribution": 0.00584
+   },
+   {
+    "gene": "SPRR2A",
+    "mean_attribution": 0.0053
+   },
+   {
+    "gene": "ADH7",
+    "mean_attribution": 0.00502
+   }
+  ],
+  "mesothelioma": [
+   {
+    "gene": "CPA4",
+    "mean_attribution": 0.00747
+   },
+   {
+    "gene": "GALNT9",
+    "mean_attribution": 0.00669
+   },
+   {
+    "gene": "VTN",
+    "mean_attribution": 0.00571
+   },
+   {
+    "gene": "TMEM151A",
+    "mean_attribution": 0.00558
+   },
+   {
+    "gene": "UPK3B",
+    "mean_attribution": 0.00521
+   },
+   {
+    "gene": "C11orf9",
+    "mean_attribution": 0.00521
+   },
+   {
+    "gene": "CRB2",
+    "mean_attribution": 0.00512
+   },
+   {
+    "gene": "LRRN4",
+    "mean_attribution": 0.005
+   },
+   {
+    "gene": "SMTNL2",
+    "mean_attribution": 0.00497
+   },
+   {
+    "gene": "KCTD8",
+    "mean_attribution": 0.00445
+   }
+  ],
+  "ovarian serous cystadenocarcinoma": [
+   {
+    "gene": "OR2D3",
+    "mean_attribution": 0.02184
+   },
+   {
+    "gene": "GAGE12J",
+    "mean_attribution": 0.01293
+   },
+   {
+    "gene": "PRO1768",
+    "mean_attribution": 0.00852
+   },
+   {
+    "gene": "FKSG29",
+    "mean_attribution": 0.00744
+   },
+   {
+    "gene": "PDYN",
+    "mean_attribution": 0.00703
+   },
+   {
+    "gene": "KLK5",
+    "mean_attribution": 0.00693
+   },
+   {
+    "gene": "FAM181A",
+    "mean_attribution": 0.0068
+   },
+   {
+    "gene": "LRRTM1",
+    "mean_attribution": 0.00649
+   },
+   {
+    "gene": "LIMS3",
+    "mean_attribution": 0.00602
+   },
+   {
+    "gene": "SCGB2A1",
+    "mean_attribution": 0.00595
+   }
+  ],
+  "pancreatic adenocarcinoma": [
+   {
+    "gene": "INS",
+    "mean_attribution": 0.03724
+   },
+   {
+    "gene": "PPY",
+    "mean_attribution": 0.03368
+   },
+   {
+    "gene": "GCG",
+    "mean_attribution": 0.02586
+   },
+   {
+    "gene": "PNLIP",
+    "mean_attribution": 0.02185
+   },
+   {
+    "gene": "CPA1",
+    "mean_attribution": 0.01775
+   },
+   {
+    "gene": "CELA3A",
+    "mean_attribution": 0.01726
+   },
+   {
+    "gene": "CTRB1",
+    "mean_attribution": 0.01153
+   },
+   {
+    "gene": "NKX2-3",
+    "mean_attribution": 0.01132
+   },
+   {
+    "gene": "CELA2A",
+    "mean_attribution": 0.01057
+   },
+   {
+    "gene": "CTRB2",
+    "mean_attribution": 0.0104
+   }
+  ],
+  "pheochromocytoma & paraganglioma": [
+   {
+    "gene": "DBH",
+    "mean_attribution": 0.01417
+   },
+   {
+    "gene": "SLC18A1",
+    "mean_attribution": 0.01392
+   },
+   {
+    "gene": "PHOX2B",
+    "mean_attribution": 0.01337
+   },
+   {
+    "gene": "CARTPT",
+    "mean_attribution": 0.01017
+   },
+   {
+    "gene": "TH",
+    "mean_attribution": 0.00993
+   },
+   {
+    "gene": "PHOX2A",
+    "mean_attribution": 0.00922
+   },
+   {
+    "gene": "NEUROD4",
+    "mean_attribution": 0.00917
+   },
+   {
+    "gene": "DGKK",
+    "mean_attribution": 0.00852
+   },
+   {
+    "gene": "DLK1",
+    "mean_attribution": 0.00792
+   },
+   {
+    "gene": "PRLHR",
+    "mean_attribution": 0.00707
+   }
+  ],
+  "prostate adenocarcinoma": [
+   {
+    "gene": "PRAC",
+    "mean_attribution": 0.02162
+   },
+   {
+    "gene": "KLK2",
+    "mean_attribution": 0.01236
+   },
+   {
+    "gene": "TGM4",
+    "mean_attribution": 0.01095
+   },
+   {
+    "gene": "KLK3",
+    "mean_attribution": 0.01094
+   },
+   {
+    "gene": "TRPM8",
+    "mean_attribution": 0.01015
+   },
+   {
+    "gene": "TARP",
+    "mean_attribution": 0.00982
+   },
+   {
+    "gene": "C17orf93",
+    "mean_attribution": 0.00965
+   },
+   {
+    "gene": "GDEP",
+    "mean_attribution": 0.00909
+   },
+   {
+    "gene": "C15orf21",
+    "mean_attribution": 0.00789
+   },
+   {
+    "gene": "HOXB13",
+    "mean_attribution": 0.00773
+   }
+  ],
+  "rectum adenocarcinoma": [
+   {
+    "gene": "PRAC",
+    "mean_attribution": 0.07792
+   },
+   {
+    "gene": "C5orf52",
+    "mean_attribution": 0.05336
+   },
+   {
+    "gene": "C17orf93",
+    "mean_attribution": 0.04344
+   },
+   {
+    "gene": "HOXB13",
+    "mean_attribution": 0.04257
+   },
+   {
+    "gene": "MUC12",
+    "mean_attribution": 0.04241
+   },
+   {
+    "gene": "LEFTY1",
+    "mean_attribution": 0.04121
+   },
+   {
+    "gene": "FAM55A",
+    "mean_attribution": 0.03648
+   },
+   {
+    "gene": "KHDC1",
+    "mean_attribution": 0.03449
+   },
+   {
+    "gene": "CHST5",
+    "mean_attribution": 0.03054
+   },
+   {
+    "gene": "KRBA1",
+    "mean_attribution": 0.03034
+   }
+  ],
+  "sarcoma": [
+   {
+    "gene": "PA2G4P4",
+    "mean_attribution": 0.02137
+   },
+   {
+    "gene": "LOC407835",
+    "mean_attribution": 0.02012
+   },
+   {
+    "gene": "NME2P1",
+    "mean_attribution": 0.01717
+   },
+   {
+    "gene": "ATP5EP2",
+    "mean_attribution": 0.0171
+   },
+   {
+    "gene": "PIPSL",
+    "mean_attribution": 0.0165
+   },
+   {
+    "gene": "CLK2P",
+    "mean_attribution": 0.0158
+   },
+   {
+    "gene": "LOC723972",
+    "mean_attribution": 0.01543
+   },
+   {
+    "gene": "NACA2",
+    "mean_attribution": 0.01297
+   },
+   {
+    "gene": "UBE2MP1",
+    "mean_attribution": 0.01199
+   },
+   {
+    "gene": "CSNK1A1L",
+    "mean_attribution": 0.01132
+   }
+  ],
+  "skin cutaneous melanoma": [
+   {
+    "gene": "DCT",
+    "mean_attribution": 0.01417
+   },
+   {
+    "gene": "SPRYD5",
+    "mean_attribution": 0.01131
+   },
+   {
+    "gene": "TRPM1",
+    "mean_attribution": 0.01118
+   },
+   {
+    "gene": "MLANA",
+    "mean_attribution": 0.01108
+   },
+   {
+    "gene": "HILS1",
+    "mean_attribution": 0.01095
+   },
+   {
+    "gene": "LOC146481",
+    "mean_attribution": 0.01069
+   },
+   {
+    "gene": "LOC340357",
+    "mean_attribution": 0.00981
+   },
+   {
+    "gene": "TYR",
+    "mean_attribution": 0.00952
+   },
+   {
+    "gene": "C6orf218",
+    "mean_attribution": 0.00869
+   },
+   {
+    "gene": "SLC45A2",
+    "mean_attribution": 0.00799
+   }
+  ],
+  "stomach adenocarcinoma": [
+   {
+    "gene": "GAGE12J",
+    "mean_attribution": 0.02353
+   },
+   {
+    "gene": "OR2D3",
+    "mean_attribution": 0.0182
+   },
+   {
+    "gene": "UTF1",
+    "mean_attribution": 0.01654
+   },
+   {
+    "gene": "PGC",
+    "mean_attribution": 0.01469
+   },
+   {
+    "gene": "LOC285740",
+    "mean_attribution": 0.01159
+   },
+   {
+    "gene": "PRO1768",
+    "mean_attribution": 0.01152
+   },
+   {
+    "gene": "PHGR1",
+    "mean_attribution": 0.00919
+   },
+   {
+    "gene": "REG4",
+    "mean_attribution": 0.00915
+   },
+   {
+    "gene": "FKSG29",
+    "mean_attribution": 0.00913
+   },
+   {
+    "gene": "RAB19",
+    "mean_attribution": 0.00899
+   }
+  ],
+  "testicular germ cell tumor": [
+   {
+    "gene": "DPPA3",
+    "mean_attribution": 0.02383
+   },
+   {
+    "gene": "LIN28A",
+    "mean_attribution": 0.01965
+   },
+   {
+    "gene": "C6orf221",
+    "mean_attribution": 0.01937
+   },
+   {
+    "gene": "GDF3",
+    "mean_attribution": 0.01804
+   },
+   {
+    "gene": "C14orf115",
+    "mean_attribution": 0.01623
+   },
+   {
+    "gene": "LIM2",
+    "mean_attribution": 0.01571
+   },
+   {
+    "gene": "DNMT3L",
+    "mean_attribution": 0.01426
+   },
+   {
+    "gene": "DPPA5",
+    "mean_attribution": 0.01412
+   },
+   {
+    "gene": "PRDM14",
+    "mean_attribution": 0.01296
+   },
+   {
+    "gene": "HYALP1",
+    "mean_attribution": 0.01179
+   }
+  ],
+  "thymoma": [
+   {
+    "gene": "C10orf27",
+    "mean_attribution": 0.02254
+   },
+   {
+    "gene": "RAG2",
+    "mean_attribution": 0.01748
+   },
+   {
+    "gene": "PSMB11",
+    "mean_attribution": 0.01671
+   },
+   {
+    "gene": "PAX1",
+    "mean_attribution": 0.01523
+   },
+   {
+    "gene": "AOX2P",
+    "mean_attribution": 0.01359
+   },
+   {
+    "gene": "C14orf23",
+    "mean_attribution": 0.01201
+   },
+   {
+    "gene": "DNTT",
+    "mean_attribution": 0.01102
+   },
+   {
+    "gene": "ARL5C",
+    "mean_attribution": 0.01003
+   },
+   {
+    "gene": "CCR9",
+    "mean_attribution": 0.00739
+   },
+   {
+    "gene": "ARPP21",
+    "mean_attribution": 0.00613
+   }
+  ],
+  "thyroid carcinoma": [
+   {
+    "gene": "OTOS",
+    "mean_attribution": 0.01247
+   },
+   {
+    "gene": "TG",
+    "mean_attribution": 0.01234
+   },
+   {
+    "gene": "TPO",
+    "mean_attribution": 0.01209
+   },
+   {
+    "gene": "RSPH6A",
+    "mean_attribution": 0.01201
+   },
+   {
+    "gene": "MYL4",
+    "mean_attribution": 0.00788
+   },
+   {
+    "gene": "CTSB",
+    "mean_attribution": 0.00778
+   },
+   {
+    "gene": "GAL3ST3",
+    "mean_attribution": 0.00738
+   },
+   {
+    "gene": "GRK1",
+    "mean_attribution": 0.00702
+   },
+   {
+    "gene": "LOC286002",
+    "mean_attribution": 0.00666
+   },
+   {
+    "gene": "RMST",
+    "mean_attribution": 0.00632
+   }
+  ],
+  "uterine carcinosarcoma": [
+   {
+    "gene": "LYPLAL1",
+    "mean_attribution": 0.02671
+   },
+   {
+    "gene": "MAB21L1",
+    "mean_attribution": 0.01197
+   },
+   {
+    "gene": "C17orf93",
+    "mean_attribution": 0.01001
+   },
+   {
+    "gene": "RTL1",
+    "mean_attribution": 0.00941
+   },
+   {
+    "gene": "ATP1A2",
+    "mean_attribution": 0.00922
+   },
+   {
+    "gene": "PCDH8",
+    "mean_attribution": 0.0089
+   },
+   {
+    "gene": "TWIST1",
+    "mean_attribution": 0.00886
+   },
+   {
+    "gene": "ITM2B",
+    "mean_attribution": 0.00791
+   },
+   {
+    "gene": "MYLK2",
+    "mean_attribution": 0.00769
+   },
+   {
+    "gene": "L1TD1",
+    "mean_attribution": 0.00763
+   }
+  ],
+  "uterine corpus endometrioid carcinoma": [
+   {
+    "gene": "SOX17",
+    "mean_attribution": 0.01337
+   },
+   {
+    "gene": "LYPLAL1",
+    "mean_attribution": 0.01231
+   },
+   {
+    "gene": "SCGB2A1",
+    "mean_attribution": 0.01092
+   },
+   {
+    "gene": "DLX5",
+    "mean_attribution": 0.01015
+   },
+   {
+    "gene": "MSX1",
+    "mean_attribution": 0.01003
+   },
+   {
+    "gene": "LOC442459",
+    "mean_attribution": 0.00767
+   },
+   {
+    "gene": "PON3",
+    "mean_attribution": 0.00725
+   },
+   {
+    "gene": "FGF18",
+    "mean_attribution": 0.00694
+   },
+   {
+    "gene": "LEFTY1",
+    "mean_attribution": 0.00645
+   },
+   {
+    "gene": "EMX2OS",
+    "mean_attribution": 0.00602
+   }
+  ],
+  "uveal melanoma": [
+   {
+    "gene": "ASB11",
+    "mean_attribution": 0.01494
+   },
+   {
+    "gene": "SPACA1",
+    "mean_attribution": 0.01185
+   },
+   {
+    "gene": "TRPM1",
+    "mean_attribution": 0.01068
+   },
+   {
+    "gene": "ACCSL",
+    "mean_attribution": 0.01049
+   },
+   {
+    "gene": "CCDC140",
+    "mean_attribution": 0.00905
+   },
+   {
+    "gene": "KCNJ13",
+    "mean_attribution": 0.00679
+   },
+   {
+    "gene": "CDK2",
+    "mean_attribution": 0.00663
+   },
+   {
+    "gene": "TYRP1",
+    "mean_attribution": 0.00633
+   },
+   {
+    "gene": "MGC16025",
+    "mean_attribution": 0.00584
+   },
+   {
+    "gene": "SOX1",
+    "mean_attribution": 0.00582
+   }
+  ]
+ },
+ "caveat": "Importance reflects statistical association in TCGA data, not biological causation."
+}

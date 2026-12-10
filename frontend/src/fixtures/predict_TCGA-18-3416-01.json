@@ -1,0 +1,65 @@
+{
+ "predicted_class": "lung squamous cell carcinoma",
+ "confidence": 0.9978463649749756,
+ "top_predictions": [
+  {
+   "cancer_type": "lung squamous cell carcinoma",
+   "probability": 0.9978463649749756
+  },
+  {
+   "cancer_type": "esophageal carcinoma",
+   "probability": 0.0007168908487074077
+  },
+  {
+   "cancer_type": "bladder urothelial carcinoma",
+   "probability": 0.0002992877853102982
+  },
+  {
+   "cancer_type": "cervical & endocervical cancer",
+   "probability": 0.0002094480732921511
+  },
+  {
+   "cancer_type": "thymoma",
+   "probability": 0.00011978380643995479
+  }
+ ],
+ "probabilities": {
+  "acute myeloid leukemia": 1.0851168553926982e-05,
+  "adrenocortical cancer": 2.3926189896883443e-05,
+  "bladder urothelial carcinoma": 0.0002992877853102982,
+  "brain lower grade glioma": 1.2688309652730823e-05,
+  "breast invasive carcinoma": 5.8695553889265284e-05,
+  "cervical & endocervical cancer": 0.0002094480732921511,
+  "cholangiocarcinoma": 2.4158915039151907e-05,
+  "colon adenocarcinoma": 8.013738988665864e-05,
+  "diffuse large B-cell lymphoma": 2.0504401618381962e-05,
+  "esophageal carcinoma": 0.0007168908487074077,
+  "glioblastoma multiforme": 5.053461791248992e-06,
+  "head & neck squamous cell carcinoma": 0.00011243529297644272,
+  "kidney chromophobe": 1.2021924931104877e-06,
+  "kidney clear cell carcinoma": 3.117939559160732e-05,
+  "kidney papillary cell carcinoma": 1.985137487281463e-06,
+  "liver hepatocellular carcinoma": 0.00010868842946365476,
+  "lung adenocarcinoma": 3.589554762584157e-05,
+  "lung squamous cell carcinoma": 0.9978463649749756,
+  "mesothelioma": 1.4973983525123913e-05,
+  "ovarian serous cystadenocarcinoma": 1.2286876881262287e-05,
+  "pancreatic adenocarcinoma": 5.274831892165821e-06,
+  "pheochromocytoma & paraganglioma": 6.923652108525857e-06,
+  "prostate adenocarcinoma": 1.8146187358070165e-05,
+  "rectum adenocarcinoma": 6.795132321713027e-06,
+  "sarcoma": 3.2551176900597056e-06,
+  "skin cutaneous melanoma": 2.961765494546853e-05,
+  "stomach adenocarcinoma": 3.133272548438981e-05,
+  "testicular germ cell tumor": 5.700824112864211e-05,
+  "thymoma": 0.00011978380643995479,
+  "thyroid carcinoma": 7.146668849600246e-06,
+  "uterine carcinosarcoma": 2.4294327886309475e-05,
+  "uterine corpus endometrioid carcinoma": 3.823583756457083e-05,
+  "uveal melanoma": 2.554363163653761e-05
+ },
+ "genes_imputed": 0,
+ "genes_ignored": 0,
+ "warnings": [],
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

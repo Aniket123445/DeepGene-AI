@@ -1,0 +1,116 @@
+{
+ "target_class": "ovarian serous cystadenocarcinoma",
+ "target_probability": 0.926029622554779,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "EEF1A1P9",
+   "attribution": -0.04531014338135719,
+   "direction": "opposes",
+   "input_value": 7.1,
+   "standardised_value": -5.879842281341553
+  },
+  {
+   "gene": "HNRNPA3P1",
+   "attribution": -0.031454067677259445,
+   "direction": "opposes",
+   "input_value": 1.84,
+   "standardised_value": -6.102328777313232
+  },
+  {
+   "gene": "LOC643387",
+   "attribution": -0.025755828246474266,
+   "direction": "opposes",
+   "input_value": 0.45,
+   "standardised_value": -6.0297980308532715
+  },
+  {
+   "gene": "C14orf86",
+   "attribution": -0.023596061393618584,
+   "direction": "opposes",
+   "input_value": 5.35,
+   "standardised_value": 3.9971742630004883
+  },
+  {
+   "gene": "NACAP1",
+   "attribution": -0.022357236593961716,
+   "direction": "opposes",
+   "input_value": 2.23,
+   "standardised_value": -5.183935165405273
+  },
+  {
+   "gene": "PPIAL4C",
+   "attribution": -0.021317657083272934,
+   "direction": "opposes",
+   "input_value": 1.08,
+   "standardised_value": -4.410576820373535
+  },
+  {
+   "gene": "653553",
+   "attribution": -0.017524998635053635,
+   "direction": "opposes",
+   "input_value": 3.19,
+   "standardised_value": -3.0582144260406494
+  },
+  {
+   "gene": "FKSG29",
+   "attribution": -0.017374537885189056,
+   "direction": "opposes",
+   "input_value": 1.51,
+   "standardised_value": 2.216308832168579
+  },
+  {
+   "gene": "CLDN16",
+   "attribution": 0.016112539917230606,
+   "direction": "supports",
+   "input_value": 11.06,
+   "standardised_value": 3.351699113845825
+  },
+  {
+   "gene": "FTHL3",
+   "attribution": -0.01595803163945675,
+   "direction": "opposes",
+   "input_value": 3.91,
+   "standardised_value": -3.6341311931610107
+  },
+  {
+   "gene": "C10orf95",
+   "attribution": 0.015445352531969547,
+   "direction": "supports",
+   "input_value": 8.03,
+   "standardised_value": 2.519237518310547
+  },
+  {
+   "gene": "H3F3C",
+   "attribution": -0.014555118978023529,
+   "direction": "opposes",
+   "input_value": 5.1,
+   "standardised_value": -3.888597011566162
+  },
+  {
+   "gene": "KCNK15",
+   "attribution": 0.013719902373850346,
+   "direction": "supports",
+   "input_value": 12.83,
+   "standardised_value": 3.3052914142608643
+  },
+  {
+   "gene": "PHOX2A",
+   "attribution": 0.013620413839817047,
+   "direction": "supports",
+   "input_value": 9.18,
+   "standardised_value": 4.030314922332764
+  },
+  {
+   "gene": "UTF1",
+   "attribution": -0.013336032629013062,
+   "direction": "opposes",
+   "input_value": 3.3,
+   "standardised_value": 2.034719705581665
+  }
+ ],
+ "attribution_sum": 0.922903299331665,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

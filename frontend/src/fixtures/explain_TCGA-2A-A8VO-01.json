@@ -1,0 +1,116 @@
+{
+ "target_class": "prostate adenocarcinoma",
+ "target_probability": 0.999830961227417,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "PRAC",
+   "attribution": 0.021854232996702194,
+   "direction": "supports",
+   "input_value": 12.28,
+   "standardised_value": 4.264387607574463
+  },
+  {
+   "gene": "GDEP",
+   "attribution": 0.012700183317065239,
+   "direction": "supports",
+   "input_value": 10.51,
+   "standardised_value": 5.436350345611572
+  },
+  {
+   "gene": "KLK2",
+   "attribution": 0.012090442702174187,
+   "direction": "supports",
+   "input_value": 18.02,
+   "standardised_value": 4.172668933868408
+  },
+  {
+   "gene": "OR52R1",
+   "attribution": 0.012046240270137787,
+   "direction": "supports",
+   "input_value": 5.23,
+   "standardised_value": 11.018171310424805
+  },
+  {
+   "gene": "KLK3",
+   "attribution": 0.010902698151767254,
+   "direction": "supports",
+   "input_value": 19.26,
+   "standardised_value": 4.061582565307617
+  },
+  {
+   "gene": "C17orf93",
+   "attribution": 0.010614545084536076,
+   "direction": "supports",
+   "input_value": 9.47,
+   "standardised_value": 3.149538516998291
+  },
+  {
+   "gene": "RPS4Y2",
+   "attribution": 0.01057784166187048,
+   "direction": "supports",
+   "input_value": 6.95,
+   "standardised_value": 7.346130847930908
+  },
+  {
+   "gene": "TARP",
+   "attribution": 0.010409093461930752,
+   "direction": "supports",
+   "input_value": 14.82,
+   "standardised_value": 3.8314626216888428
+  },
+  {
+   "gene": "C15orf21",
+   "attribution": 0.009535551071166992,
+   "direction": "supports",
+   "input_value": 12.93,
+   "standardised_value": 4.417592525482178
+  },
+  {
+   "gene": "TRPM8",
+   "attribution": 0.009516685269773006,
+   "direction": "supports",
+   "input_value": 13.68,
+   "standardised_value": 3.1763200759887695
+  },
+  {
+   "gene": "OR51E2",
+   "attribution": 0.008266540244221687,
+   "direction": "supports",
+   "input_value": 15.24,
+   "standardised_value": 4.348297119140625
+  },
+  {
+   "gene": "NKX3-1",
+   "attribution": 0.007567830849438906,
+   "direction": "supports",
+   "input_value": 14.85,
+   "standardised_value": 3.3670811653137207
+  },
+  {
+   "gene": "KLKP1",
+   "attribution": 0.007245991379022598,
+   "direction": "supports",
+   "input_value": 7.63,
+   "standardised_value": 3.7687182426452637
+  },
+  {
+   "gene": "HOXB13",
+   "attribution": 0.00714386161416769,
+   "direction": "supports",
+   "input_value": 13.99,
+   "standardised_value": 2.457427740097046
+  },
+  {
+   "gene": "LRRC26",
+   "attribution": 0.006819832604378462,
+   "direction": "supports",
+   "input_value": 11.0,
+   "standardised_value": 2.7834091186523438
+  }
+ ],
+ "attribution_sum": 0.9916499853134155,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

@@ -1,0 +1,116 @@
+{
+ "target_class": "breast invasive carcinoma",
+ "target_probability": 0.9995645880699158,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "PIP",
+   "attribution": 0.01235221792012453,
+   "direction": "supports",
+   "input_value": 11.59,
+   "standardised_value": 2.9106497764587402
+  },
+  {
+   "gene": "NCRNA00160",
+   "attribution": 0.01168334111571312,
+   "direction": "supports",
+   "input_value": 4.84,
+   "standardised_value": 3.9709184169769287
+  },
+  {
+   "gene": "ANKRD30B",
+   "attribution": 0.01001411397010088,
+   "direction": "supports",
+   "input_value": 9.45,
+   "standardised_value": 3.7794978618621826
+  },
+  {
+   "gene": "ANKRD30A",
+   "attribution": 0.009038686752319336,
+   "direction": "supports",
+   "input_value": 10.76,
+   "standardised_value": 3.757805347442627
+  },
+  {
+   "gene": "TFAP2B",
+   "attribution": 0.008701828308403492,
+   "direction": "supports",
+   "input_value": 11.1,
+   "standardised_value": 2.8489139080047607
+  },
+  {
+   "gene": "C8orf85",
+   "attribution": 0.007737886626273394,
+   "direction": "supports",
+   "input_value": 8.19,
+   "standardised_value": 1.7863179445266724
+  },
+  {
+   "gene": "SCGB2A2",
+   "attribution": 0.0073875924572348595,
+   "direction": "supports",
+   "input_value": 8.74,
+   "standardised_value": 2.1041464805603027
+  },
+  {
+   "gene": "LMX1B",
+   "attribution": 0.006987691856920719,
+   "direction": "supports",
+   "input_value": 10.96,
+   "standardised_value": 2.235847234725952
+  },
+  {
+   "gene": "CYP4Z2P",
+   "attribution": 0.006747296545654535,
+   "direction": "supports",
+   "input_value": 7.83,
+   "standardised_value": 2.724550247192383
+  },
+  {
+   "gene": "MGP",
+   "attribution": 0.006734105292707682,
+   "direction": "supports",
+   "input_value": 15.45,
+   "standardised_value": 1.7846713066101074
+  },
+  {
+   "gene": "TTC36",
+   "attribution": 0.006672589108347893,
+   "direction": "supports",
+   "input_value": 7.05,
+   "standardised_value": 2.709005832672119
+  },
+  {
+   "gene": "IRX5",
+   "attribution": 0.006173534784466028,
+   "direction": "supports",
+   "input_value": 9.64,
+   "standardised_value": 1.414732575416565
+  },
+  {
+   "gene": "GATA3",
+   "attribution": 0.005868539214134216,
+   "direction": "supports",
+   "input_value": 13.1,
+   "standardised_value": 1.913130760192871
+  },
+  {
+   "gene": "MSX2",
+   "attribution": -0.005652488674968481,
+   "direction": "opposes",
+   "input_value": 9.16,
+   "standardised_value": 1.3918662071228027
+  },
+  {
+   "gene": "CT62",
+   "attribution": 0.005468046758323908,
+   "direction": "supports",
+   "input_value": 7.29,
+   "standardised_value": 3.266258478164673
+  }
+ ],
+ "attribution_sum": 0.8873133659362793,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

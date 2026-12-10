@@ -1,0 +1,116 @@
+{
+ "target_class": "thyroid carcinoma",
+ "target_probability": 0.9995952248573303,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "TG",
+   "attribution": 0.01216128934174776,
+   "direction": "supports",
+   "input_value": 18.73,
+   "standardised_value": 3.6215600967407227
+  },
+  {
+   "gene": "GRK1",
+   "attribution": 0.010329915210604668,
+   "direction": "supports",
+   "input_value": 4.38,
+   "standardised_value": 4.2280192375183105
+  },
+  {
+   "gene": "OTOS",
+   "attribution": 0.009300095960497856,
+   "direction": "supports",
+   "input_value": 5.44,
+   "standardised_value": 2.4687583446502686
+  },
+  {
+   "gene": "CTSB",
+   "attribution": 0.008819898590445518,
+   "direction": "supports",
+   "input_value": 18.07,
+   "standardised_value": 2.906035900115967
+  },
+  {
+   "gene": "TPO",
+   "attribution": 0.007974842563271523,
+   "direction": "supports",
+   "input_value": 8.29,
+   "standardised_value": 2.2495627403259277
+  },
+  {
+   "gene": "HCG22",
+   "attribution": 0.007163035683333874,
+   "direction": "supports",
+   "input_value": 7.16,
+   "standardised_value": 2.8958659172058105
+  },
+  {
+   "gene": "GFRA4",
+   "attribution": 0.0066082775592803955,
+   "direction": "supports",
+   "input_value": 3.02,
+   "standardised_value": 3.520470380783081
+  },
+  {
+   "gene": "GAL3ST3",
+   "attribution": 0.006595845799893141,
+   "direction": "supports",
+   "input_value": 7.95,
+   "standardised_value": 1.9988778829574585
+  },
+  {
+   "gene": "SFTA3",
+   "attribution": 0.006468965206295252,
+   "direction": "supports",
+   "input_value": 12.49,
+   "standardised_value": 2.907059669494629
+  },
+  {
+   "gene": "S100A5",
+   "attribution": 0.00635624909773469,
+   "direction": "supports",
+   "input_value": 7.78,
+   "standardised_value": 3.1510965824127197
+  },
+  {
+   "gene": "CRYGN",
+   "attribution": 0.00619578966870904,
+   "direction": "supports",
+   "input_value": 8.26,
+   "standardised_value": 3.228208065032959
+  },
+  {
+   "gene": "LOC286002",
+   "attribution": 0.005940747447311878,
+   "direction": "supports",
+   "input_value": 10.36,
+   "standardised_value": 2.7034947872161865
+  },
+  {
+   "gene": "RMST",
+   "attribution": 0.005819530226290226,
+   "direction": "supports",
+   "input_value": 7.82,
+   "standardised_value": 2.621368408203125
+  },
+  {
+   "gene": "MUC15",
+   "attribution": 0.005328390747308731,
+   "direction": "supports",
+   "input_value": 13.28,
+   "standardised_value": 2.5616912841796875
+  },
+  {
+   "gene": "MGAT4C",
+   "attribution": 0.005186878144741058,
+   "direction": "supports",
+   "input_value": 7.76,
+   "standardised_value": 2.4287607669830322
+  }
+ ],
+ "attribution_sum": 0.9785513281822205,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

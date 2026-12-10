@@ -1,0 +1,116 @@
+{
+ "target_class": "lung adenocarcinoma",
+ "target_probability": 0.9997414946556091,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "PLUNC",
+   "attribution": 0.022593311965465546,
+   "direction": "supports",
+   "input_value": 16.65,
+   "standardised_value": 5.9162139892578125
+  },
+  {
+   "gene": "NCRNA00160",
+   "attribution": 0.014080239459872246,
+   "direction": "supports",
+   "input_value": 4.13,
+   "standardised_value": 3.319892168045044
+  },
+  {
+   "gene": "CHIA",
+   "attribution": 0.011544298380613327,
+   "direction": "supports",
+   "input_value": 8.94,
+   "standardised_value": 3.9766831398010254
+  },
+  {
+   "gene": "CNGA3",
+   "attribution": 0.00953209400177002,
+   "direction": "supports",
+   "input_value": 10.47,
+   "standardised_value": 3.647216320037842
+  },
+  {
+   "gene": "SFTA3",
+   "attribution": 0.009082848206162453,
+   "direction": "supports",
+   "input_value": 12.04,
+   "standardised_value": 2.7859151363372803
+  },
+  {
+   "gene": "NKX2-1",
+   "attribution": 0.008984528481960297,
+   "direction": "supports",
+   "input_value": 12.63,
+   "standardised_value": 2.6991796493530273
+  },
+  {
+   "gene": "SCGB3A2",
+   "attribution": 0.008654074743390083,
+   "direction": "supports",
+   "input_value": 12.07,
+   "standardised_value": 3.477614164352417
+  },
+  {
+   "gene": "HAL",
+   "attribution": 0.008608917705714703,
+   "direction": "supports",
+   "input_value": 8.62,
+   "standardised_value": 2.314549446105957
+  },
+  {
+   "gene": "KPNA7",
+   "attribution": 0.008553827181458473,
+   "direction": "supports",
+   "input_value": 6.7,
+   "standardised_value": 2.1955742835998535
+  },
+  {
+   "gene": "KCNQ3",
+   "attribution": 0.008432779461145401,
+   "direction": "supports",
+   "input_value": 7.95,
+   "standardised_value": 2.1604390144348145
+  },
+  {
+   "gene": "MBIP",
+   "attribution": 0.007936904206871986,
+   "direction": "supports",
+   "input_value": 11.63,
+   "standardised_value": 2.892164707183838
+  },
+  {
+   "gene": "B3GNT6",
+   "attribution": 0.007781255524605513,
+   "direction": "supports",
+   "input_value": 11.37,
+   "standardised_value": 3.5738227367401123
+  },
+  {
+   "gene": "PHOX2B",
+   "attribution": -0.0074679674580693245,
+   "direction": "opposes",
+   "input_value": 8.08,
+   "standardised_value": 4.349697113037109
+  },
+  {
+   "gene": "ROS1",
+   "attribution": 0.007227080408483744,
+   "direction": "supports",
+   "input_value": 10.2,
+   "standardised_value": 2.6930344104766846
+  },
+  {
+   "gene": "NME2P1",
+   "attribution": -0.007040353491902351,
+   "direction": "opposes",
+   "input_value": 4.98,
+   "standardised_value": -1.29725980758667
+  }
+ ],
+ "attribution_sum": 0.9362198710441589,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

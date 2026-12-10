@@ -1,0 +1,116 @@
+{
+ "target_class": "kidney papillary cell carcinoma",
+ "target_probability": 0.9998001456260681,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "SLC34A1",
+   "attribution": 0.009544674307107925,
+   "direction": "supports",
+   "input_value": 5.4,
+   "standardised_value": 2.9609193801879883
+  },
+  {
+   "gene": "ACSM2A",
+   "attribution": 0.007963495329022408,
+   "direction": "supports",
+   "input_value": 11.82,
+   "standardised_value": 2.6887128353118896
+  },
+  {
+   "gene": "SLC22A24",
+   "attribution": 0.007617383264005184,
+   "direction": "supports",
+   "input_value": 4.3,
+   "standardised_value": 3.796035051345825
+  },
+  {
+   "gene": "SLC13A1",
+   "attribution": 0.007301702164113522,
+   "direction": "supports",
+   "input_value": 9.25,
+   "standardised_value": 3.5779542922973633
+  },
+  {
+   "gene": "LRRN4",
+   "attribution": 0.007064931094646454,
+   "direction": "supports",
+   "input_value": 9.88,
+   "standardised_value": 2.4964098930358887
+  },
+  {
+   "gene": "GLYAT",
+   "attribution": 0.006675219163298607,
+   "direction": "supports",
+   "input_value": 11.03,
+   "standardised_value": 2.916414737701416
+  },
+  {
+   "gene": "ENAM",
+   "attribution": 0.006591264624148607,
+   "direction": "supports",
+   "input_value": 7.62,
+   "standardised_value": 2.412071704864502
+  },
+  {
+   "gene": "SMTNL2",
+   "attribution": 0.005366692319512367,
+   "direction": "supports",
+   "input_value": 10.59,
+   "standardised_value": 2.7144570350646973
+  },
+  {
+   "gene": "DGCR9",
+   "attribution": 0.005082144867628813,
+   "direction": "supports",
+   "input_value": 7.89,
+   "standardised_value": 1.967485785484314
+  },
+  {
+   "gene": "SLC17A1",
+   "attribution": 0.005080142058432102,
+   "direction": "supports",
+   "input_value": 10.23,
+   "standardised_value": 3.3900368213653564
+  },
+  {
+   "gene": "PAX8",
+   "attribution": 0.004983966238796711,
+   "direction": "supports",
+   "input_value": 13.8,
+   "standardised_value": 1.91633141040802
+  },
+  {
+   "gene": "SLC3A1",
+   "attribution": 0.004918343853205442,
+   "direction": "supports",
+   "input_value": 14.5,
+   "standardised_value": 2.7421369552612305
+  },
+  {
+   "gene": "GALNT14",
+   "attribution": 0.004910843446850777,
+   "direction": "supports",
+   "input_value": 12.85,
+   "standardised_value": 2.046107053756714
+  },
+  {
+   "gene": "FUT1",
+   "attribution": 0.004873469937592745,
+   "direction": "supports",
+   "input_value": 2.15,
+   "standardised_value": -3.024444580078125
+  },
+  {
+   "gene": "SLC47A2",
+   "attribution": 0.004811897873878479,
+   "direction": "supports",
+   "input_value": 6.07,
+   "standardised_value": 1.349223256111145
+  }
+ ],
+ "attribution_sum": 0.9891142249107361,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

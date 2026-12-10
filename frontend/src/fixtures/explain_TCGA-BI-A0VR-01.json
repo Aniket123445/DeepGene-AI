@@ -1,0 +1,116 @@
+{
+ "target_class": "cervical & endocervical cancer",
+ "target_probability": 0.999517560005188,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "SERPINB4",
+   "attribution": 0.011438262648880482,
+   "direction": "supports",
+   "input_value": 13.55,
+   "standardised_value": 3.021583318710327
+  },
+  {
+   "gene": "SERPINB3",
+   "attribution": 0.00956184696406126,
+   "direction": "supports",
+   "input_value": 14.4,
+   "standardised_value": 2.6667985916137695
+  },
+  {
+   "gene": "FBXO16",
+   "attribution": 0.008904420770704746,
+   "direction": "supports",
+   "input_value": 0.84,
+   "standardised_value": -2.186389207839966
+  },
+  {
+   "gene": "KRT13",
+   "attribution": 0.008816069923341274,
+   "direction": "supports",
+   "input_value": 16.5,
+   "standardised_value": 2.5562963485717773
+  },
+  {
+   "gene": "SERPINB13",
+   "attribution": 0.008583009243011475,
+   "direction": "supports",
+   "input_value": 13.48,
+   "standardised_value": 3.073282241821289
+  },
+  {
+   "gene": "TMPRSS11D",
+   "attribution": 0.008429753594100475,
+   "direction": "supports",
+   "input_value": 10.83,
+   "standardised_value": 2.7601072788238525
+  },
+  {
+   "gene": "ZNF610",
+   "attribution": 0.008299942128360271,
+   "direction": "supports",
+   "input_value": 2.18,
+   "standardised_value": -1.8376061916351318
+  },
+  {
+   "gene": "HOXA9",
+   "attribution": 0.008065298199653625,
+   "direction": "supports",
+   "input_value": 9.34,
+   "standardised_value": 1.284144639968872
+  },
+  {
+   "gene": "TMEM215",
+   "attribution": 0.007920438423752785,
+   "direction": "supports",
+   "input_value": 4.37,
+   "standardised_value": 1.057138442993164
+  },
+  {
+   "gene": "KRT75",
+   "attribution": 0.007703278213739395,
+   "direction": "supports",
+   "input_value": 9.61,
+   "standardised_value": 2.4947116374969482
+  },
+  {
+   "gene": "TBX5",
+   "attribution": 0.007445253897458315,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -1.1052061319351196
+  },
+  {
+   "gene": "ZNF737",
+   "attribution": 0.007371979299932718,
+   "direction": "supports",
+   "input_value": 3.99,
+   "standardised_value": -1.8956282138824463
+  },
+  {
+   "gene": "ZNF418",
+   "attribution": 0.007179295644164085,
+   "direction": "supports",
+   "input_value": 2.41,
+   "standardised_value": -1.5481970310211182
+  },
+  {
+   "gene": "NEFH",
+   "attribution": 0.007097997702658176,
+   "direction": "supports",
+   "input_value": 11.86,
+   "standardised_value": 2.1296777725219727
+  },
+  {
+   "gene": "ZNF626",
+   "attribution": 0.00694446824491024,
+   "direction": "supports",
+   "input_value": 3.15,
+   "standardised_value": -1.7042732238769531
+  }
+ ],
+ "attribution_sum": 0.9969186186790466,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

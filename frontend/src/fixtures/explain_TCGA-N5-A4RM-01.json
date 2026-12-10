@@ -1,0 +1,116 @@
+{
+ "target_class": "uterine carcinosarcoma",
+ "target_probability": 0.9934159517288208,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "LYPLAL1",
+   "attribution": 0.038619402796030045,
+   "direction": "supports",
+   "input_value": 3.94,
+   "standardised_value": -3.841442108154297
+  },
+  {
+   "gene": "MAB21L1",
+   "attribution": 0.02153419330716133,
+   "direction": "supports",
+   "input_value": 9.69,
+   "standardised_value": 3.3870763778686523
+  },
+  {
+   "gene": "C7orf29",
+   "attribution": -0.015872057527303696,
+   "direction": "opposes",
+   "input_value": 2.09,
+   "standardised_value": -3.6222856044769287
+  },
+  {
+   "gene": "GAL3ST3",
+   "attribution": 0.01347010862082243,
+   "direction": "supports",
+   "input_value": 8.75,
+   "standardised_value": 2.2725155353546143
+  },
+  {
+   "gene": "CACNA1G",
+   "attribution": 0.01232476718723774,
+   "direction": "supports",
+   "input_value": 10.55,
+   "standardised_value": 2.9090373516082764
+  },
+  {
+   "gene": "TWIST1",
+   "attribution": 0.012311293743550777,
+   "direction": "supports",
+   "input_value": 10.69,
+   "standardised_value": 2.1371331214904785
+  },
+  {
+   "gene": "FRRS1",
+   "attribution": 0.011470343917608261,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -2.985255241394043
+  },
+  {
+   "gene": "ZIC4",
+   "attribution": 0.011382724158465862,
+   "direction": "supports",
+   "input_value": 7.73,
+   "standardised_value": 2.527385711669922
+  },
+  {
+   "gene": "SLC17A6",
+   "attribution": 0.010993417352437973,
+   "direction": "supports",
+   "input_value": 5.42,
+   "standardised_value": 3.7772974967956543
+  },
+  {
+   "gene": "CSMD3",
+   "attribution": 0.010991094633936882,
+   "direction": "supports",
+   "input_value": 6.49,
+   "standardised_value": 1.9265635013580322
+  },
+  {
+   "gene": "PAX8",
+   "attribution": -0.010649055242538452,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -2.130075216293335
+  },
+  {
+   "gene": "ATP1A2",
+   "attribution": 0.010488868691027164,
+   "direction": "supports",
+   "input_value": 9.72,
+   "standardised_value": 1.2988311052322388
+  },
+  {
+   "gene": "XYLT1",
+   "attribution": 0.01039828360080719,
+   "direction": "supports",
+   "input_value": 5.42,
+   "standardised_value": -1.6261146068572998
+  },
+  {
+   "gene": "TMEM45B",
+   "attribution": -0.010194637812674046,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -2.2904419898986816
+  },
+  {
+   "gene": "ITM2B",
+   "attribution": 0.010179259814321995,
+   "direction": "supports",
+   "input_value": 11.66,
+   "standardised_value": -2.0866658687591553
+  }
+ ],
+ "attribution_sum": 0.9811878204345703,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

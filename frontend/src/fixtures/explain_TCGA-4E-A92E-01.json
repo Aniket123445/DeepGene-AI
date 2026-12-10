@@ -1,0 +1,116 @@
+{
+ "target_class": "uterine corpus endometrioid carcinoma",
+ "target_probability": 0.9993661046028137,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "SOX17",
+   "attribution": 0.015183347277343273,
+   "direction": "supports",
+   "input_value": 12.36,
+   "standardised_value": 2.8034610748291016
+  },
+  {
+   "gene": "LYPLAL1",
+   "attribution": 0.014326456002891064,
+   "direction": "supports",
+   "input_value": 4.89,
+   "standardised_value": -3.0374093055725098
+  },
+  {
+   "gene": "MSX1",
+   "attribution": 0.013364088721573353,
+   "direction": "supports",
+   "input_value": 12.92,
+   "standardised_value": 2.9708504676818848
+  },
+  {
+   "gene": "SCGB2A1",
+   "attribution": 0.013259829953312874,
+   "direction": "supports",
+   "input_value": 13.57,
+   "standardised_value": 2.953528881072998
+  },
+  {
+   "gene": "C14orf86",
+   "attribution": 0.011392378248274326,
+   "direction": "supports",
+   "input_value": 4.0,
+   "standardised_value": 2.8794167041778564
+  },
+  {
+   "gene": "DLX5",
+   "attribution": 0.011331464163959026,
+   "direction": "supports",
+   "input_value": 11.8,
+   "standardised_value": 2.482084274291992
+  },
+  {
+   "gene": "PGR",
+   "attribution": 0.00894513726234436,
+   "direction": "supports",
+   "input_value": 13.07,
+   "standardised_value": 2.542175769805908
+  },
+  {
+   "gene": "PON3",
+   "attribution": 0.008716701529920101,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -1.3760086297988892
+  },
+  {
+   "gene": "LOC84931",
+   "attribution": 0.0085978414863348,
+   "direction": "supports",
+   "input_value": 4.57,
+   "standardised_value": 2.407898426055908
+  },
+  {
+   "gene": "C1orf186",
+   "attribution": 0.008531640283763409,
+   "direction": "supports",
+   "input_value": 11.18,
+   "standardised_value": 2.214315176010132
+  },
+  {
+   "gene": "ESR1",
+   "attribution": 0.008488070219755173,
+   "direction": "supports",
+   "input_value": 14.33,
+   "standardised_value": 2.300593376159668
+  },
+  {
+   "gene": "EMX2OS",
+   "attribution": 0.00824595894664526,
+   "direction": "supports",
+   "input_value": 11.65,
+   "standardised_value": 1.8864247798919678
+  },
+  {
+   "gene": "CTNNA2",
+   "attribution": 0.007977202534675598,
+   "direction": "supports",
+   "input_value": 11.78,
+   "standardised_value": 2.4984352588653564
+  },
+  {
+   "gene": "SCGB1D2",
+   "attribution": 0.007853183895349503,
+   "direction": "supports",
+   "input_value": 10.97,
+   "standardised_value": 2.7799506187438965
+  },
+  {
+   "gene": "FGF18",
+   "attribution": 0.0077880253084003925,
+   "direction": "supports",
+   "input_value": 8.08,
+   "standardised_value": 2.106383800506592
+  }
+ ],
+ "attribution_sum": 0.9826215505599976,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

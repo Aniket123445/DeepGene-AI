@@ -1,0 +1,116 @@
+{
+ "target_class": "kidney chromophobe",
+ "target_probability": 0.5987798571586609,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "KRTAP5-6",
+   "attribution": 0.051629241555929184,
+   "direction": "supports",
+   "input_value": 2.8,
+   "standardised_value": 4.21530294418335
+  },
+  {
+   "gene": "TMEM174",
+   "attribution": -0.038680385798215866,
+   "direction": "opposes",
+   "input_value": 9.01,
+   "standardised_value": 4.643230438232422
+  },
+  {
+   "gene": "ATP6V1G3",
+   "attribution": -0.028433816507458687,
+   "direction": "opposes",
+   "input_value": 10.02,
+   "standardised_value": 8.728822708129883
+  },
+  {
+   "gene": "C16orf59",
+   "attribution": -0.022076766937971115,
+   "direction": "opposes",
+   "input_value": 2.21,
+   "standardised_value": -3.1247401237487793
+  },
+  {
+   "gene": "ISCU",
+   "attribution": 0.019521813839673996,
+   "direction": "supports",
+   "input_value": 12.79,
+   "standardised_value": 2.787917375564575
+  },
+  {
+   "gene": "CPEB4",
+   "attribution": 0.017918147146701813,
+   "direction": "supports",
+   "input_value": 13.49,
+   "standardised_value": 3.297259569168091
+  },
+  {
+   "gene": "ENAM",
+   "attribution": 0.017360147088766098,
+   "direction": "supports",
+   "input_value": 10.23,
+   "standardised_value": 3.4556384086608887
+  },
+  {
+   "gene": "SLC25A12",
+   "attribution": 0.016428891569375992,
+   "direction": "supports",
+   "input_value": 11.12,
+   "standardised_value": 2.6712985038757324
+  },
+  {
+   "gene": "NACA2",
+   "attribution": -0.015889784321188927,
+   "direction": "opposes",
+   "input_value": 5.8,
+   "standardised_value": -0.7721477746963501
+  },
+  {
+   "gene": "LPPR1",
+   "attribution": 0.014824273064732552,
+   "direction": "supports",
+   "input_value": 9.85,
+   "standardised_value": 2.1101062297821045
+  },
+  {
+   "gene": "PRKAB1",
+   "attribution": -0.014506915584206581,
+   "direction": "opposes",
+   "input_value": 11.8,
+   "standardised_value": 2.564751386642456
+  },
+  {
+   "gene": "LGMN",
+   "attribution": 0.014226341620087624,
+   "direction": "supports",
+   "input_value": 13.77,
+   "standardised_value": 2.2025678157806396
+  },
+  {
+   "gene": "GJD2",
+   "attribution": -0.013307405635714531,
+   "direction": "opposes",
+   "input_value": 5.81,
+   "standardised_value": 4.016368865966797
+  },
+  {
+   "gene": "C8orf71",
+   "attribution": 0.013034437783062458,
+   "direction": "supports",
+   "input_value": 3.36,
+   "standardised_value": 4.381250858306885
+  },
+  {
+   "gene": "CLDN8",
+   "attribution": 0.012942659668624401,
+   "direction": "supports",
+   "input_value": 13.74,
+   "standardised_value": 3.0493216514587402
+  }
+ ],
+ "attribution_sum": 0.605878472328186,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

@@ -1,0 +1,116 @@
+{
+ "target_class": "lung squamous cell carcinoma",
+ "target_probability": 0.9978463649749756,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "WNT3A",
+   "attribution": 0.01235769223421812,
+   "direction": "supports",
+   "input_value": 9.27,
+   "standardised_value": 2.9417943954467773
+  },
+  {
+   "gene": "ADH7",
+   "attribution": 0.010896436870098114,
+   "direction": "supports",
+   "input_value": 13.87,
+   "standardised_value": 3.7443010807037354
+  },
+  {
+   "gene": "TFRC",
+   "attribution": 0.010134562849998474,
+   "direction": "supports",
+   "input_value": 14.97,
+   "standardised_value": 2.365325450897217
+  },
+  {
+   "gene": "TBL1Y",
+   "attribution": 0.01010869536548853,
+   "direction": "supports",
+   "input_value": 3.39,
+   "standardised_value": 1.6361225843429565
+  },
+  {
+   "gene": "CALML3",
+   "attribution": 0.009561218321323395,
+   "direction": "supports",
+   "input_value": 14.31,
+   "standardised_value": 2.1519927978515625
+  },
+  {
+   "gene": "FOXE1",
+   "attribution": 0.008728881366550922,
+   "direction": "supports",
+   "input_value": 11.91,
+   "standardised_value": 2.1509687900543213
+  },
+  {
+   "gene": "HAND2",
+   "attribution": 0.008359668776392937,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -1.2331115007400513
+  },
+  {
+   "gene": "TMPRSS11A",
+   "attribution": 0.008343588560819626,
+   "direction": "supports",
+   "input_value": 11.14,
+   "standardised_value": 4.0130615234375
+  },
+  {
+   "gene": "FKSG29",
+   "attribution": -0.008327232673764229,
+   "direction": "opposes",
+   "input_value": 1.08,
+   "standardised_value": 1.5221234560012817
+  },
+  {
+   "gene": "ACTL6A",
+   "attribution": 0.008089132606983185,
+   "direction": "supports",
+   "input_value": 12.46,
+   "standardised_value": 2.677243709564209
+  },
+  {
+   "gene": "AKR1B10",
+   "attribution": 0.007610502187162638,
+   "direction": "supports",
+   "input_value": 14.33,
+   "standardised_value": 2.076594352722168
+  },
+  {
+   "gene": "RWDD2A",
+   "attribution": -0.007390892598778009,
+   "direction": "opposes",
+   "input_value": 5.26,
+   "standardised_value": -1.6472338438034058
+  },
+  {
+   "gene": "SORBS2",
+   "attribution": 0.007382354699075222,
+   "direction": "supports",
+   "input_value": 3.31,
+   "standardised_value": -2.2895402908325195
+  },
+  {
+   "gene": "TLN2",
+   "attribution": 0.0072497958317399025,
+   "direction": "supports",
+   "input_value": 5.75,
+   "standardised_value": -2.429929256439209
+  },
+  {
+   "gene": "LONRF2",
+   "attribution": -0.007057059556245804,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -2.0304818153381348
+  }
+ ],
+ "attribution_sum": 0.5863627195358276,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

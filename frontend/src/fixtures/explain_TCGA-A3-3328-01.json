@@ -1,0 +1,116 @@
+{
+ "target_class": "kidney chromophobe",
+ "target_probability": 0.9088307023048401,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "ATP6V1G3",
+   "attribution": -0.028587820008397102,
+   "direction": "opposes",
+   "input_value": 11.94,
+   "standardised_value": 10.441008567810059
+  },
+  {
+   "gene": "C8orf71",
+   "attribution": 0.02588275820016861,
+   "direction": "supports",
+   "input_value": 6.92,
+   "standardised_value": 9.19295597076416
+  },
+  {
+   "gene": "TMEM174",
+   "attribution": -0.025507714599370956,
+   "direction": "opposes",
+   "input_value": 8.41,
+   "standardised_value": 4.3120293617248535
+  },
+  {
+   "gene": "TMEM54",
+   "attribution": 0.022941650822758675,
+   "direction": "supports",
+   "input_value": 2.91,
+   "standardised_value": -3.7023885250091553
+  },
+  {
+   "gene": "KRTAP5-6",
+   "attribution": 0.02061128243803978,
+   "direction": "supports",
+   "input_value": 1.67,
+   "standardised_value": 2.3532018661499023
+  },
+  {
+   "gene": "NACA2",
+   "attribution": -0.018850678578019142,
+   "direction": "opposes",
+   "input_value": 4.94,
+   "standardised_value": -1.4222135543823242
+  },
+  {
+   "gene": "FTHL3",
+   "attribution": -0.017731323838233948,
+   "direction": "opposes",
+   "input_value": 6.81,
+   "standardised_value": -1.2777788639068604
+  },
+  {
+   "gene": "SERPINF1",
+   "attribution": 0.015702933073043823,
+   "direction": "supports",
+   "input_value": 4.2,
+   "standardised_value": -2.9119298458099365
+  },
+  {
+   "gene": "HR",
+   "attribution": 0.015432145446538925,
+   "direction": "supports",
+   "input_value": 0.7,
+   "standardised_value": -2.4386494159698486
+  },
+  {
+   "gene": "ISCU",
+   "attribution": 0.01492546871304512,
+   "direction": "supports",
+   "input_value": 12.78,
+   "standardised_value": 2.7750585079193115
+  },
+  {
+   "gene": "ARHGEF19",
+   "attribution": 0.01477363333106041,
+   "direction": "supports",
+   "input_value": 2.24,
+   "standardised_value": -3.3163769245147705
+  },
+  {
+   "gene": "GRIK1",
+   "attribution": -0.014576873742043972,
+   "direction": "opposes",
+   "input_value": 11.93,
+   "standardised_value": 4.599684238433838
+  },
+  {
+   "gene": "ASS1",
+   "attribution": 0.014348858036100864,
+   "direction": "supports",
+   "input_value": 1.52,
+   "standardised_value": -3.931091547012329
+  },
+  {
+   "gene": "TMIE",
+   "attribution": 0.014342814683914185,
+   "direction": "supports",
+   "input_value": 7.38,
+   "standardised_value": 1.784482479095459
+  },
+  {
+   "gene": "C1orf216",
+   "attribution": 0.013964703306555748,
+   "direction": "supports",
+   "input_value": 5.98,
+   "standardised_value": -3.085055351257324
+  }
+ ],
+ "attribution_sum": 0.9080986976623535,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

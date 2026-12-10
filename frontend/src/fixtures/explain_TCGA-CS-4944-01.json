@@ -1,0 +1,116 @@
+{
+ "target_class": "brain lower grade glioma",
+ "target_probability": 0.9998019337654114,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "KCNJ9",
+   "attribution": 0.007170547265559435,
+   "direction": "supports",
+   "input_value": 9.26,
+   "standardised_value": 3.625586986541748
+  },
+  {
+   "gene": "HNRNPA3P1",
+   "attribution": -0.006872616708278656,
+   "direction": "opposes",
+   "input_value": 5.47,
+   "standardised_value": -1.5259218215942383
+  },
+  {
+   "gene": "GRIK4",
+   "attribution": 0.006444323342293501,
+   "direction": "supports",
+   "input_value": 9.83,
+   "standardised_value": 2.7954089641571045
+  },
+  {
+   "gene": "MLC1",
+   "attribution": 0.006116742268204689,
+   "direction": "supports",
+   "input_value": 14.46,
+   "standardised_value": 3.2634778022766113
+  },
+  {
+   "gene": "SRI",
+   "attribution": 0.005703166592866182,
+   "direction": "supports",
+   "input_value": 13.59,
+   "standardised_value": 2.9683268070220947
+  },
+  {
+   "gene": "CAPZA1",
+   "attribution": 0.005479296203702688,
+   "direction": "supports",
+   "input_value": 9.4,
+   "standardised_value": -2.988415479660034
+  },
+  {
+   "gene": "TTC9B",
+   "attribution": 0.004973025061190128,
+   "direction": "supports",
+   "input_value": 7.06,
+   "standardised_value": 3.259033679962158
+  },
+  {
+   "gene": "BBS2",
+   "attribution": 0.004911633674055338,
+   "direction": "supports",
+   "input_value": 11.92,
+   "standardised_value": 2.7806692123413086
+  },
+  {
+   "gene": "DLL3",
+   "attribution": 0.004863349720835686,
+   "direction": "supports",
+   "input_value": 11.72,
+   "standardised_value": 2.672616481781006
+  },
+  {
+   "gene": "TMEM229A",
+   "attribution": 0.004852368962019682,
+   "direction": "supports",
+   "input_value": 6.5,
+   "standardised_value": 2.692823648452759
+  },
+  {
+   "gene": "NDRG2",
+   "attribution": -0.004809153266251087,
+   "direction": "opposes",
+   "input_value": 16.68,
+   "standardised_value": 3.510432243347168
+  },
+  {
+   "gene": "STC1",
+   "attribution": 0.004604806192219257,
+   "direction": "supports",
+   "input_value": 0.59,
+   "standardised_value": -3.2215216159820557
+  },
+  {
+   "gene": "LOC647121",
+   "attribution": -0.004582360852509737,
+   "direction": "opposes",
+   "input_value": 2.18,
+   "standardised_value": -1.832293152809143
+  },
+  {
+   "gene": "SAMD14",
+   "attribution": 0.004564948379993439,
+   "direction": "supports",
+   "input_value": 8.54,
+   "standardised_value": 2.103393316268921
+  },
+  {
+   "gene": "SLCO1A2",
+   "attribution": 0.004545502830296755,
+   "direction": "supports",
+   "input_value": 11.41,
+   "standardised_value": 2.68208909034729
+  }
+ ],
+ "attribution_sum": 0.9957094788551331,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

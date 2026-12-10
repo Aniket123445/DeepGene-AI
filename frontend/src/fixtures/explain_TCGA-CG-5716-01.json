@@ -1,0 +1,116 @@
+{
+ "target_class": "stomach adenocarcinoma",
+ "target_probability": 0.9790340065956116,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "NACAP1",
+   "attribution": -0.07989407330751419,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -7.511018753051758
+  },
+  {
+   "gene": "PPIAL4C",
+   "attribution": -0.06638599187135696,
+   "direction": "opposes",
+   "input_value": 1.19,
+   "standardised_value": -4.291289806365967
+  },
+  {
+   "gene": "LOC643387",
+   "attribution": -0.05045730620622635,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -6.571402072906494
+  },
+  {
+   "gene": "PGC",
+   "attribution": 0.048092279583215714,
+   "direction": "supports",
+   "input_value": 19.1,
+   "standardised_value": 4.050904273986816
+  },
+  {
+   "gene": "DPCR1",
+   "attribution": 0.035074859857559204,
+   "direction": "supports",
+   "input_value": 16.8,
+   "standardised_value": 5.3566575050354
+  },
+  {
+   "gene": "NKX6-2",
+   "attribution": 0.030469046905636787,
+   "direction": "supports",
+   "input_value": 11.34,
+   "standardised_value": 5.3234758377075195
+  },
+  {
+   "gene": "LOC285740",
+   "attribution": 0.029744232073426247,
+   "direction": "supports",
+   "input_value": 3.01,
+   "standardised_value": 2.552532911300659
+  },
+  {
+   "gene": "H3F3C",
+   "attribution": -0.025314021855592728,
+   "direction": "opposes",
+   "input_value": 6.6,
+   "standardised_value": -2.2058115005493164
+  },
+  {
+   "gene": "653553",
+   "attribution": -0.024968041107058525,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -4.879520893096924
+  },
+  {
+   "gene": "TMEM14E",
+   "attribution": -0.023360343649983406,
+   "direction": "opposes",
+   "input_value": 2.62,
+   "standardised_value": 2.4628517627716064
+  },
+  {
+   "gene": "HNRNPA3P1",
+   "attribution": -0.020401155576109886,
+   "direction": "opposes",
+   "input_value": 4.55,
+   "standardised_value": -2.685781955718994
+  },
+  {
+   "gene": "SMPD3",
+   "attribution": 0.019375482574105263,
+   "direction": "supports",
+   "input_value": 11.95,
+   "standardised_value": 2.391336679458618
+  },
+  {
+   "gene": "PHGR1",
+   "attribution": 0.019373347982764244,
+   "direction": "supports",
+   "input_value": 10.34,
+   "standardised_value": 2.9905576705932617
+  },
+  {
+   "gene": "PSCA",
+   "attribution": 0.018920008093118668,
+   "direction": "supports",
+   "input_value": 16.14,
+   "standardised_value": 3.0332508087158203
+  },
+  {
+   "gene": "REG4",
+   "attribution": 0.017435399815440178,
+   "direction": "supports",
+   "input_value": 13.76,
+   "standardised_value": 2.9827680587768555
+  }
+ ],
+ "attribution_sum": 0.9365635514259338,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

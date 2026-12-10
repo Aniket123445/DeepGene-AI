@@ -1,0 +1,116 @@
+{
+ "target_class": "pheochromocytoma & paraganglioma",
+ "target_probability": 0.9999097585678101,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "SLC18A1",
+   "attribution": 0.011824304237961769,
+   "direction": "supports",
+   "input_value": 13.12,
+   "standardised_value": 5.435047149658203
+  },
+  {
+   "gene": "NTRK1",
+   "attribution": 0.01114257425069809,
+   "direction": "supports",
+   "input_value": 13.97,
+   "standardised_value": 5.8543701171875
+  },
+  {
+   "gene": "DBH",
+   "attribution": 0.011116881854832172,
+   "direction": "supports",
+   "input_value": 16.39,
+   "standardised_value": 5.462616443634033
+  },
+  {
+   "gene": "PHOX2B",
+   "attribution": 0.010987555608153343,
+   "direction": "supports",
+   "input_value": 11.39,
+   "standardised_value": 6.234065532684326
+  },
+  {
+   "gene": "TH",
+   "attribution": 0.00995397288352251,
+   "direction": "supports",
+   "input_value": 15.97,
+   "standardised_value": 5.140832901000977
+  },
+  {
+   "gene": "PHOX2A",
+   "attribution": 0.008540377020835876,
+   "direction": "supports",
+   "input_value": 13.74,
+   "standardised_value": 6.217379570007324
+  },
+  {
+   "gene": "PRLHR",
+   "attribution": 0.00758501049131155,
+   "direction": "supports",
+   "input_value": 10.94,
+   "standardised_value": 4.829936981201172
+  },
+  {
+   "gene": "DLK1",
+   "attribution": 0.006356791127473116,
+   "direction": "supports",
+   "input_value": 17.68,
+   "standardised_value": 4.099991798400879
+  },
+  {
+   "gene": "PPP1R2P9",
+   "attribution": 0.006232383195310831,
+   "direction": "supports",
+   "input_value": 6.81,
+   "standardised_value": 10.634846687316895
+  },
+  {
+   "gene": "ARMC9",
+   "attribution": 0.005828683730214834,
+   "direction": "supports",
+   "input_value": 11.41,
+   "standardised_value": 3.063471794128418
+  },
+  {
+   "gene": "CHGB",
+   "attribution": 0.005814313422888517,
+   "direction": "supports",
+   "input_value": 20.14,
+   "standardised_value": 3.9063920974731445
+  },
+  {
+   "gene": "NBLA00301",
+   "attribution": 0.005776206962764263,
+   "direction": "supports",
+   "input_value": 12.62,
+   "standardised_value": 3.9589858055114746
+  },
+  {
+   "gene": "DSG2",
+   "attribution": 0.005632142536342144,
+   "direction": "supports",
+   "input_value": 1.35,
+   "standardised_value": -2.8127059936523438
+  },
+  {
+   "gene": "GIP",
+   "attribution": -0.005449721589684486,
+   "direction": "opposes",
+   "input_value": 6.68,
+   "standardised_value": 4.8477678298950195
+  },
+  {
+   "gene": "SLC6A2",
+   "attribution": 0.005224611610174179,
+   "direction": "supports",
+   "input_value": 12.43,
+   "standardised_value": 3.9415090084075928
+  }
+ ],
+ "attribution_sum": 0.9925716519355774,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

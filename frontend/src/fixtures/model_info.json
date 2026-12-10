@@ -1,0 +1,70 @@
+{
+ "name": "DeepGene MLP",
+ "framework": "TensorFlow/Keras",
+ "architecture": {
+  "experiment": "low_lr",
+  "seed": 2,
+  "config": {
+   "model": {
+    "hidden_units": [
+     512,
+     256,
+     128
+    ],
+    "dropout": [
+     0.4,
+     0.4,
+     0.3
+    ],
+    "l2": 0.0001,
+    "learning_rate": 0.0003
+   }
+  }
+ },
+ "n_input_genes": 20530,
+ "n_model_genes": 5000,
+ "n_classes": 33,
+ "classes": [
+  "acute myeloid leukemia",
+  "adrenocortical cancer",
+  "bladder urothelial carcinoma",
+  "brain lower grade glioma",
+  "breast invasive carcinoma",
+  "cervical & endocervical cancer",
+  "cholangiocarcinoma",
+  "colon adenocarcinoma",
+  "diffuse large B-cell lymphoma",
+  "esophageal carcinoma",
+  "glioblastoma multiforme",
+  "head & neck squamous cell carcinoma",
+  "kidney chromophobe",
+  "kidney clear cell carcinoma",
+  "kidney papillary cell carcinoma",
+  "liver hepatocellular carcinoma",
+  "lung adenocarcinoma",
+  "lung squamous cell carcinoma",
+  "mesothelioma",
+  "ovarian serous cystadenocarcinoma",
+  "pancreatic adenocarcinoma",
+  "pheochromocytoma & paraganglioma",
+  "prostate adenocarcinoma",
+  "rectum adenocarcinoma",
+  "sarcoma",
+  "skin cutaneous melanoma",
+  "stomach adenocarcinoma",
+  "testicular germ cell tumor",
+  "thymoma",
+  "thyroid carcinoma",
+  "uterine carcinosarcoma",
+  "uterine corpus endometrioid carcinoma",
+  "uveal melanoma"
+ ],
+ "trainable_parameters": 2729889,
+ "preprocessing": [
+  "impute: SimpleImputer",
+  "variance: VarianceThreshold",
+  "select: SelectKBest",
+  "scale: StandardScaler"
+ ],
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

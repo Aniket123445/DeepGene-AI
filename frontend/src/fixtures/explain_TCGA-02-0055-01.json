@@ -1,0 +1,116 @@
+{
+ "target_class": "glioblastoma multiforme",
+ "target_probability": 0.9997506737709045,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "LOC643387",
+   "attribution": 0.07903355360031128,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -6.571402072906494
+  },
+  {
+   "gene": "NACAP1",
+   "attribution": 0.051526106894016266,
+   "direction": "supports",
+   "input_value": 2.46,
+   "standardised_value": -4.94392204284668
+  },
+  {
+   "gene": "PPIAL4C",
+   "attribution": 0.047244440764188766,
+   "direction": "supports",
+   "input_value": 1.08,
+   "standardised_value": -4.410576820373535
+  },
+  {
+   "gene": "FTHL3",
+   "attribution": 0.040450453758239746,
+   "direction": "supports",
+   "input_value": 3.68,
+   "standardised_value": -3.821013927459717
+  },
+  {
+   "gene": "LOC728643",
+   "attribution": 0.0394146554172039,
+   "direction": "supports",
+   "input_value": 0.64,
+   "standardised_value": -4.529388427734375
+  },
+  {
+   "gene": "EEF1A1P9",
+   "attribution": 0.03878694027662277,
+   "direction": "supports",
+   "input_value": 8.95,
+   "standardised_value": -3.9369635581970215
+  },
+  {
+   "gene": "HNRNPA3P1",
+   "attribution": 0.02667485736310482,
+   "direction": "supports",
+   "input_value": 3.68,
+   "standardised_value": -3.782607078552246
+  },
+  {
+   "gene": "653553",
+   "attribution": 0.025803077965974808,
+   "direction": "supports",
+   "input_value": 3.15,
+   "standardised_value": -3.08105206489563
+  },
+  {
+   "gene": "UBE2MP1",
+   "attribution": 0.014779491350054741,
+   "direction": "supports",
+   "input_value": 8.24,
+   "standardised_value": 1.9741545915603638
+  },
+  {
+   "gene": "ATP5EP2",
+   "attribution": 0.013839618302881718,
+   "direction": "supports",
+   "input_value": 8.14,
+   "standardised_value": 1.9695518016815186
+  },
+  {
+   "gene": "C14orf23",
+   "attribution": 0.009791661985218525,
+   "direction": "supports",
+   "input_value": 8.47,
+   "standardised_value": 4.628217697143555
+  },
+  {
+   "gene": "C15orf21",
+   "attribution": 0.009571734815835953,
+   "direction": "supports",
+   "input_value": 2.13,
+   "standardised_value": -2.1904854774475098
+  },
+  {
+   "gene": "PDYN",
+   "attribution": 0.008302598260343075,
+   "direction": "supports",
+   "input_value": 5.67,
+   "standardised_value": 2.623323440551758
+  },
+  {
+   "gene": "PA2G4P4",
+   "attribution": 0.007817212492227554,
+   "direction": "supports",
+   "input_value": 7.39,
+   "standardised_value": 1.0354028940200806
+  },
+  {
+   "gene": "H3F3C",
+   "attribution": 0.007316106464713812,
+   "direction": "supports",
+   "input_value": 6.93,
+   "standardised_value": -1.8355988264083862
+  }
+ ],
+ "attribution_sum": 0.9983293414115906,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

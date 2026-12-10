@@ -1,0 +1,116 @@
+{
+ "target_class": "liver hepatocellular carcinoma",
+ "target_probability": 0.9998942613601685,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "ALB",
+   "attribution": 0.009103196673095226,
+   "direction": "supports",
+   "input_value": 22.03,
+   "standardised_value": 4.394938945770264
+  },
+  {
+   "gene": "AFM",
+   "attribution": 0.009061591699719429,
+   "direction": "supports",
+   "input_value": 11.61,
+   "standardised_value": 4.813638687133789
+  },
+  {
+   "gene": "ADH1A",
+   "attribution": 0.008934929035604,
+   "direction": "supports",
+   "input_value": 14.23,
+   "standardised_value": 4.6009907722473145
+  },
+  {
+   "gene": "PROZ",
+   "attribution": 0.008447755128145218,
+   "direction": "supports",
+   "input_value": 10.97,
+   "standardised_value": 5.3527374267578125
+  },
+  {
+   "gene": "UGT2B4",
+   "attribution": 0.00839980412274599,
+   "direction": "supports",
+   "input_value": 14.61,
+   "standardised_value": 4.260039806365967
+  },
+  {
+   "gene": "HULC",
+   "attribution": 0.008287162519991398,
+   "direction": "supports",
+   "input_value": 12.08,
+   "standardised_value": 4.669498920440674
+  },
+  {
+   "gene": "UGT1A5",
+   "attribution": 0.008128268644213676,
+   "direction": "supports",
+   "input_value": 6.0,
+   "standardised_value": 4.441448211669922
+  },
+  {
+   "gene": "C8B",
+   "attribution": 0.007838627323508263,
+   "direction": "supports",
+   "input_value": 14.44,
+   "standardised_value": 5.046376705169678
+  },
+  {
+   "gene": "ITIH4",
+   "attribution": 0.007831988856196404,
+   "direction": "supports",
+   "input_value": 15.2,
+   "standardised_value": 3.647313356399536
+  },
+  {
+   "gene": "CCL16",
+   "attribution": 0.007821003906428814,
+   "direction": "supports",
+   "input_value": 12.05,
+   "standardised_value": 5.292209148406982
+  },
+  {
+   "gene": "HAO1",
+   "attribution": 0.007575428579002619,
+   "direction": "supports",
+   "input_value": 12.09,
+   "standardised_value": 4.74178409576416
+  },
+  {
+   "gene": "MLF1",
+   "attribution": 0.007359929382801056,
+   "direction": "supports",
+   "input_value": 1.96,
+   "standardised_value": -3.0835368633270264
+  },
+  {
+   "gene": "CFHR5",
+   "attribution": 0.007117549888789654,
+   "direction": "supports",
+   "input_value": 9.94,
+   "standardised_value": 4.451351165771484
+  },
+  {
+   "gene": "CYP4A11",
+   "attribution": 0.006979497615247965,
+   "direction": "supports",
+   "input_value": 13.16,
+   "standardised_value": 3.585765838623047
+  },
+  {
+   "gene": "FETUB",
+   "attribution": 0.006926433183252811,
+   "direction": "supports",
+   "input_value": 13.8,
+   "standardised_value": 4.877366065979004
+  }
+ ],
+ "attribution_sum": 0.9889748692512512,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

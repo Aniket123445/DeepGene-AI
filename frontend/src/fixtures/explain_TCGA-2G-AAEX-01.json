@@ -1,0 +1,116 @@
+{
+ "target_class": "testicular germ cell tumor",
+ "target_probability": 0.9999667406082153,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "C6orf221",
+   "attribution": 0.02437526360154152,
+   "direction": "supports",
+   "input_value": 13.61,
+   "standardised_value": 8.924960136413574
+  },
+  {
+   "gene": "DPPA3",
+   "attribution": 0.02376568876206875,
+   "direction": "supports",
+   "input_value": 12.54,
+   "standardised_value": 8.13194465637207
+  },
+  {
+   "gene": "DPPA5",
+   "attribution": 0.017655832692980766,
+   "direction": "supports",
+   "input_value": 13.11,
+   "standardised_value": 9.363088607788086
+  },
+  {
+   "gene": "LIN28A",
+   "attribution": 0.01651785895228386,
+   "direction": "supports",
+   "input_value": 12.3,
+   "standardised_value": 6.000373840332031
+  },
+  {
+   "gene": "GDF3",
+   "attribution": 0.015443867072463036,
+   "direction": "supports",
+   "input_value": 12.77,
+   "standardised_value": 6.42683219909668
+  },
+  {
+   "gene": "PRDM14",
+   "attribution": 0.014793477021157742,
+   "direction": "supports",
+   "input_value": 10.39,
+   "standardised_value": 8.600393295288086
+  },
+  {
+   "gene": "HYALP1",
+   "attribution": 0.01433259155601263,
+   "direction": "supports",
+   "input_value": 2.97,
+   "standardised_value": 7.722884178161621
+  },
+  {
+   "gene": "DNMT3L",
+   "attribution": 0.014300043694674969,
+   "direction": "supports",
+   "input_value": 10.31,
+   "standardised_value": 6.663512229919434
+  },
+  {
+   "gene": "LIM2",
+   "attribution": 0.014195352792739868,
+   "direction": "supports",
+   "input_value": 7.87,
+   "standardised_value": 7.093918323516846
+  },
+  {
+   "gene": "LUZP4",
+   "attribution": 0.014132101088762283,
+   "direction": "supports",
+   "input_value": 9.48,
+   "standardised_value": 8.317105293273926
+  },
+  {
+   "gene": "C14orf115",
+   "attribution": 0.013197424821555614,
+   "direction": "supports",
+   "input_value": 9.25,
+   "standardised_value": 4.981956958770752
+  },
+  {
+   "gene": "OR7E24",
+   "attribution": 0.013070669025182724,
+   "direction": "supports",
+   "input_value": 6.95,
+   "standardised_value": 11.325952529907227
+  },
+  {
+   "gene": "PPP1R2P9",
+   "attribution": 0.012976077385246754,
+   "direction": "supports",
+   "input_value": 5.01,
+   "standardised_value": 7.757320880889893
+  },
+  {
+   "gene": "SYCP3",
+   "attribution": 0.012616466730833054,
+   "direction": "supports",
+   "input_value": 7.98,
+   "standardised_value": 7.109673500061035
+  },
+  {
+   "gene": "RBMXL3",
+   "attribution": 0.012368232011795044,
+   "direction": "supports",
+   "input_value": 5.61,
+   "standardised_value": 8.546067237854004
+  }
+ ],
+ "attribution_sum": 1.0011069774627686,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

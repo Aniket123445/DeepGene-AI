@@ -1,0 +1,116 @@
+{
+ "target_class": "colon adenocarcinoma",
+ "target_probability": 0.9371052384376526,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "PRAC",
+   "attribution": -0.04456283897161484,
+   "direction": "opposes",
+   "input_value": 9.33,
+   "standardised_value": 3.1627821922302246
+  },
+  {
+   "gene": "L1TD1",
+   "attribution": 0.040482498705387115,
+   "direction": "supports",
+   "input_value": 10.52,
+   "standardised_value": 3.312706470489502
+  },
+  {
+   "gene": "CLCA1",
+   "attribution": 0.035351578146219254,
+   "direction": "supports",
+   "input_value": 12.03,
+   "standardised_value": 4.43953275680542
+  },
+  {
+   "gene": "FAM127A",
+   "attribution": 0.033909138292074203,
+   "direction": "supports",
+   "input_value": 5.57,
+   "standardised_value": -4.174280643463135
+  },
+  {
+   "gene": "KHDC1",
+   "attribution": -0.022875811904668808,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -2.715787410736084
+  },
+  {
+   "gene": "MSX2",
+   "attribution": 0.020534055307507515,
+   "direction": "supports",
+   "input_value": 9.62,
+   "standardised_value": 1.566755771636963
+  },
+  {
+   "gene": "LEFTY1",
+   "attribution": -0.01888270117342472,
+   "direction": "opposes",
+   "input_value": 12.4,
+   "standardised_value": 2.9012656211853027
+  },
+  {
+   "gene": "SPINK4",
+   "attribution": 0.017730122432112694,
+   "direction": "supports",
+   "input_value": 9.65,
+   "standardised_value": 3.0329904556274414
+  },
+  {
+   "gene": "ZG16",
+   "attribution": -0.016943568363785744,
+   "direction": "opposes",
+   "input_value": 10.43,
+   "standardised_value": 4.176816940307617
+  },
+  {
+   "gene": "C17orf93",
+   "attribution": -0.016838438808918,
+   "direction": "opposes",
+   "input_value": 6.36,
+   "standardised_value": 1.881188154220581
+  },
+  {
+   "gene": "FAM184A",
+   "attribution": -0.015559712424874306,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -2.33835506439209
+  },
+  {
+   "gene": "KLHDC8B",
+   "attribution": -0.015524506568908691,
+   "direction": "opposes",
+   "input_value": 4.32,
+   "standardised_value": -4.128446578979492
+  },
+  {
+   "gene": "HOXC6",
+   "attribution": -0.015412949956953526,
+   "direction": "opposes",
+   "input_value": 0.0,
+   "standardised_value": -1.8712414503097534
+  },
+  {
+   "gene": "HHEX",
+   "attribution": -0.01432592049241066,
+   "direction": "opposes",
+   "input_value": 3.29,
+   "standardised_value": -2.129720449447632
+  },
+  {
+   "gene": "REG4",
+   "attribution": 0.014014532789587975,
+   "direction": "supports",
+   "input_value": 12.27,
+   "standardised_value": 2.5906171798706055
+  }
+ ],
+ "attribution_sum": 0.8606804013252258,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

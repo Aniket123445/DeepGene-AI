@@ -1,0 +1,116 @@
+{
+ "target_class": "thymoma",
+ "target_probability": 0.9998310804367065,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "C10orf27",
+   "attribution": 0.0317998044192791,
+   "direction": "supports",
+   "input_value": 15.46,
+   "standardised_value": 10.122543334960938
+  },
+  {
+   "gene": "PSMB11",
+   "attribution": 0.02649778127670288,
+   "direction": "supports",
+   "input_value": 12.43,
+   "standardised_value": 10.510520935058594
+  },
+  {
+   "gene": "PAX1",
+   "attribution": 0.024350794032216072,
+   "direction": "supports",
+   "input_value": 14.62,
+   "standardised_value": 5.361209869384766
+  },
+  {
+   "gene": "C14orf23",
+   "attribution": 0.0186510868370533,
+   "direction": "supports",
+   "input_value": 8.93,
+   "standardised_value": 4.900638103485107
+  },
+  {
+   "gene": "CFC1B",
+   "attribution": 0.013221644796431065,
+   "direction": "supports",
+   "input_value": 11.59,
+   "standardised_value": 5.308424949645996
+  },
+  {
+   "gene": "KREMEN2",
+   "attribution": 0.009302878752350807,
+   "direction": "supports",
+   "input_value": 11.81,
+   "standardised_value": 2.9430413246154785
+  },
+  {
+   "gene": "CTSL2",
+   "attribution": 0.009220337495207787,
+   "direction": "supports",
+   "input_value": 16.07,
+   "standardised_value": 3.3882694244384766
+  },
+  {
+   "gene": "SLC46A1",
+   "attribution": 0.008352001197636127,
+   "direction": "supports",
+   "input_value": 12.98,
+   "standardised_value": 3.332545757293701
+  },
+  {
+   "gene": "CAPNS2",
+   "attribution": -0.007443094626069069,
+   "direction": "opposes",
+   "input_value": 11.29,
+   "standardised_value": 3.028890371322632
+  },
+  {
+   "gene": "FOXN1",
+   "attribution": 0.007156025618314743,
+   "direction": "supports",
+   "input_value": 11.2,
+   "standardised_value": 3.1142661571502686
+  },
+  {
+   "gene": "HCG22",
+   "attribution": 0.006902903784066439,
+   "direction": "supports",
+   "input_value": 8.98,
+   "standardised_value": 3.8496248722076416
+  },
+  {
+   "gene": "CPNE6",
+   "attribution": 0.006664262153208256,
+   "direction": "supports",
+   "input_value": 8.88,
+   "standardised_value": 3.1944358348846436
+  },
+  {
+   "gene": "FOXG1",
+   "attribution": 0.0066428217105567455,
+   "direction": "supports",
+   "input_value": 10.47,
+   "standardised_value": 2.8031880855560303
+  },
+  {
+   "gene": "FRMD1",
+   "attribution": 0.006090276408940554,
+   "direction": "supports",
+   "input_value": 8.66,
+   "standardised_value": 3.1591577529907227
+  },
+  {
+   "gene": "PAX9",
+   "attribution": 0.006006177514791489,
+   "direction": "supports",
+   "input_value": 12.58,
+   "standardised_value": 2.4354422092437744
+  }
+ ],
+ "attribution_sum": 0.960726797580719,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

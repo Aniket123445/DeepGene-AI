@@ -1,0 +1,116 @@
+{
+ "target_class": "adrenocortical cancer",
+ "target_probability": 0.9999673366546631,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "CYP11B1",
+   "attribution": 0.019874686375260353,
+   "direction": "supports",
+   "input_value": 14.94,
+   "standardised_value": 10.071130752563477
+  },
+  {
+   "gene": "STAR",
+   "attribution": 0.014322929084300995,
+   "direction": "supports",
+   "input_value": 16.68,
+   "standardised_value": 5.721138954162598
+  },
+  {
+   "gene": "AMHR2",
+   "attribution": 0.011033224873244762,
+   "direction": "supports",
+   "input_value": 8.94,
+   "standardised_value": 4.760611057281494
+  },
+  {
+   "gene": "DLK1",
+   "attribution": 0.010579218156635761,
+   "direction": "supports",
+   "input_value": 18.67,
+   "standardised_value": 4.358964920043945
+  },
+  {
+   "gene": "CYP17A1",
+   "attribution": 0.009464887902140617,
+   "direction": "supports",
+   "input_value": 18.16,
+   "standardised_value": 5.766485691070557
+  },
+  {
+   "gene": "FAM19A4",
+   "attribution": 0.009239397943019867,
+   "direction": "supports",
+   "input_value": 10.83,
+   "standardised_value": 5.119046211242676
+  },
+  {
+   "gene": "CYP11B2",
+   "attribution": 0.00919877178966999,
+   "direction": "supports",
+   "input_value": 12.38,
+   "standardised_value": 16.411544799804688
+  },
+  {
+   "gene": "CYP21A2",
+   "attribution": 0.008804638870060444,
+   "direction": "supports",
+   "input_value": 15.21,
+   "standardised_value": 4.060342311859131
+  },
+  {
+   "gene": "SULT2A1",
+   "attribution": 0.007738727610558271,
+   "direction": "supports",
+   "input_value": 13.4,
+   "standardised_value": 4.02025032043457
+  },
+  {
+   "gene": "NCRNA00087",
+   "attribution": 0.007669386453926563,
+   "direction": "supports",
+   "input_value": 11.6,
+   "standardised_value": 3.715972661972046
+  },
+  {
+   "gene": "AGRP",
+   "attribution": 0.007303329184651375,
+   "direction": "supports",
+   "input_value": 14.15,
+   "standardised_value": 10.20720386505127
+  },
+  {
+   "gene": "NR5A1",
+   "attribution": 0.007064079400151968,
+   "direction": "supports",
+   "input_value": 13.99,
+   "standardised_value": 5.615957736968994
+  },
+  {
+   "gene": "FCN3",
+   "attribution": 0.0070100207813084126,
+   "direction": "supports",
+   "input_value": 11.47,
+   "standardised_value": 3.2499780654907227
+  },
+  {
+   "gene": "MBP",
+   "attribution": 0.005616574548184872,
+   "direction": "supports",
+   "input_value": 4.32,
+   "standardised_value": -3.4300646781921387
+  },
+  {
+   "gene": "SEMA4A",
+   "attribution": 0.005558461882174015,
+   "direction": "supports",
+   "input_value": 1.47,
+   "standardised_value": -4.5093207359313965
+  }
+ ],
+ "attribution_sum": 0.9909489154815674,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

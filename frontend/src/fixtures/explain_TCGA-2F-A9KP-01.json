@@ -1,0 +1,116 @@
+{
+ "target_class": "bladder urothelial carcinoma",
+ "target_probability": 0.9999797344207764,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "FMO9P",
+   "attribution": 0.017114972695708275,
+   "direction": "supports",
+   "input_value": 11.2,
+   "standardised_value": 6.175622463226318
+  },
+  {
+   "gene": "EVX1",
+   "attribution": 0.01203759666532278,
+   "direction": "supports",
+   "input_value": 7.54,
+   "standardised_value": 3.4441795349121094
+  },
+  {
+   "gene": "PLA2G2F",
+   "attribution": 0.01192333735525608,
+   "direction": "supports",
+   "input_value": 12.3,
+   "standardised_value": 4.099294185638428
+  },
+  {
+   "gene": "ZNF280B",
+   "attribution": 0.010297472588717937,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -2.497260808944702
+  },
+  {
+   "gene": "KRT20",
+   "attribution": 0.008462449535727501,
+   "direction": "supports",
+   "input_value": 13.69,
+   "standardised_value": 3.0677101612091064
+  },
+  {
+   "gene": "CYP4B1",
+   "attribution": 0.008250323124229908,
+   "direction": "supports",
+   "input_value": 13.73,
+   "standardised_value": 2.4789936542510986
+  },
+  {
+   "gene": "PNMAL2",
+   "attribution": 0.006944215390831232,
+   "direction": "supports",
+   "input_value": 1.84,
+   "standardised_value": -1.9368952512741089
+  },
+  {
+   "gene": "MYCL1",
+   "attribution": 0.006876668427139521,
+   "direction": "supports",
+   "input_value": 13.99,
+   "standardised_value": 3.2404069900512695
+  },
+  {
+   "gene": "SLC1A4",
+   "attribution": 0.006580629386007786,
+   "direction": "supports",
+   "input_value": 7.41,
+   "standardised_value": -2.066572427749634
+  },
+  {
+   "gene": "NIPAL4",
+   "attribution": 0.00655484851449728,
+   "direction": "supports",
+   "input_value": 10.89,
+   "standardised_value": 2.284852981567383
+  },
+  {
+   "gene": "CASQ1",
+   "attribution": 0.006480479147285223,
+   "direction": "supports",
+   "input_value": 8.26,
+   "standardised_value": 2.227848529815674
+  },
+  {
+   "gene": "PADI3",
+   "attribution": 0.006468931213021278,
+   "direction": "supports",
+   "input_value": 13.5,
+   "standardised_value": 3.158508062362671
+  },
+  {
+   "gene": "CYP27A1",
+   "attribution": 0.006419719662517309,
+   "direction": "supports",
+   "input_value": 4.53,
+   "standardised_value": -2.5191731452941895
+  },
+  {
+   "gene": "DIXDC1",
+   "attribution": -0.006233608350157738,
+   "direction": "opposes",
+   "input_value": 5.31,
+   "standardised_value": -2.3171467781066895
+  },
+  {
+   "gene": "IRX2",
+   "attribution": 0.006221770774573088,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -1.52637779712677
+  }
+ ],
+ "attribution_sum": 0.9046773314476013,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

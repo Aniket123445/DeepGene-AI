@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* Dark mode is controlled by a class on <html> (set by the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * DeepGene design tokens ("forest atlas").
+ * Colours are CSS variables so dark mode only swaps values, never component code.
+ */
+@theme {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-forest: var(--forest);
+  --color-forest-hover: var(--forest-hover);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-tint: var(--tint);
+  --color-clay: var(--clay);
+  --color-clay-tint: var(--clay-tint);
+  --color-on-forest: var(--on-forest);
+}
+
+:root {
+  --paper: #f7f6ef;
+  --surface: #fbfbf6;
+  --line: #dee0d3;
+  --line-strong: #c9cebd;
+  --ink: #1b3324;
+  --muted: #4f5e53;
+  --faint: #7d8a80;
+  --forest: #1f4a30;
+  --forest-hover: #2a5e3e;
+  --sage: #6b9471;
+  --sage-soft: #a9c2a6;
+  --tint: #e3ebdf;
+  --clay: #b5714a;
+  --clay-tint: #f2e3d8;
+  --on-forest: #f7f6ef;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0f1a13;
+  --surface: #15231a;
+  --line: #26382c;
+  --line-strong: #34493b;
+  --ink: #e6ece3;
+  --muted: #a9b8ab;
+  --faint: #7d8f81;
+  --forest: #8fbf94;
+  --forest-hover: #a6cfaa;
+  --sage: #8fbf94;
+  --sage-soft: #4f7356;
+  --tint: #1f3326;
+  --clay: #d99a74;
+  --clay-tint: #3a2a20;
+  --on-forest: #0f1a13;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* Tabular numbers everywhere in data views, so columns of figures line up. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small uppercase "FIG." / section labels. */
+.label {
+  @apply font-mono text-[11px] uppercase tracking-[0.14em] text-faint;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

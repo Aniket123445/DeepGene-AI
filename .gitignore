@@ -31,3 +31,7 @@ node_modules/
 
 # --- OS / editor ---
 .DS_Store
+
+# frontend
+frontend/node_modules/
+frontend/dist/

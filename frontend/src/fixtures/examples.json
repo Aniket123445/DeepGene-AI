@@ -1,0 +1,134 @@
+[
+ {
+  "id": "TCGA-AB-2805-03",
+  "true_label": "acute myeloid leukemia"
+ },
+ {
+  "id": "TCGA-OR-A5J3-01",
+  "true_label": "adrenocortical cancer"
+ },
+ {
+  "id": "TCGA-2F-A9KP-01",
+  "true_label": "bladder urothelial carcinoma"
+ },
+ {
+  "id": "TCGA-CS-4944-01",
+  "true_label": "brain lower grade glioma"
+ },
+ {
+  "id": "TCGA-3C-AALK-01",
+  "true_label": "breast invasive carcinoma"
+ },
+ {
+  "id": "TCGA-BI-A0VR-01",
+  "true_label": "cervical & endocervical cancer"
+ },
+ {
+  "id": "TCGA-W5-AA2G-01",
+  "true_label": "cholangiocarcinoma"
+ },
+ {
+  "id": "TCGA-4T-AA8H-01",
+  "true_label": "colon adenocarcinoma"
+ },
+ {
+  "id": "TCGA-FM-8000-01",
+  "true_label": "diffuse large B-cell lymphoma"
+ },
+ {
+  "id": "TCGA-2H-A9GR-01",
+  "true_label": "esophageal carcinoma"
+ },
+ {
+  "id": "TCGA-02-0055-01",
+  "true_label": "glioblastoma multiforme"
+ },
+ {
+  "id": "TCGA-BA-4077-01",
+  "true_label": "head & neck squamous cell carcinoma"
+ },
+ {
+  "id": "TCGA-KL-8333-01",
+  "true_label": "kidney chromophobe"
+ },
+ {
+  "id": "TCGA-A3-3328-01",
+  "true_label": "kidney clear cell carcinoma"
+ },
+ {
+  "id": "TCGA-2Z-A9JE-01",
+  "true_label": "kidney papillary cell carcinoma"
+ },
+ {
+  "id": "TCGA-2Y-A9H4-01",
+  "true_label": "liver hepatocellular carcinoma"
+ },
+ {
+  "id": "TCGA-05-4384-01",
+  "true_label": "lung adenocarcinoma"
+ },
+ {
+  "id": "TCGA-18-3416-01",
+  "true_label": "lung squamous cell carcinoma"
+ },
+ {
+  "id": "TCGA-3H-AB3T-01",
+  "true_label": "mesothelioma"
+ },
+ {
+  "id": "TCGA-09-2056-01",
+  "true_label": "ovarian serous cystadenocarcinoma"
+ },
+ {
+  "id": "TCGA-2J-AABH-01",
+  "true_label": "pancreatic adenocarcinoma"
+ },
+ {
+  "id": "TCGA-QR-A6H4-01",
+  "true_label": "pheochromocytoma & paraganglioma"
+ },
+ {
+  "id": "TCGA-2A-A8VO-01",
+  "true_label": "prostate adenocarcinoma"
+ },
+ {
+  "id": "TCGA-AF-6672-01",
+  "true_label": "rectum adenocarcinoma"
+ },
+ {
+  "id": "TCGA-3B-A9HI-01",
+  "true_label": "sarcoma"
+ },
+ {
+  "id": "TCGA-BF-A1PV-01",
+  "true_label": "skin cutaneous melanoma"
+ },
+ {
+  "id": "TCGA-CG-5716-01",
+  "true_label": "stomach adenocarcinoma"
+ },
+ {
+  "id": "TCGA-2G-AAEX-01",
+  "true_label": "testicular germ cell tumor"
+ },
+ {
+  "id": "TCGA-4V-A9QN-01",
+  "true_label": "thymoma"
+ },
+ {
+  "id": "TCGA-BJ-A0ZB-01",
+  "true_label": "thyroid carcinoma"
+ },
+ {
+  "id": "TCGA-N5-A4RM-01",
+  "true_label": "uterine carcinosarcoma"
+ },
+ {
+  "id": "TCGA-4E-A92E-01",
+  "true_label": "uterine corpus endometrioid carcinoma"
+ },
+ {
+  "id": "TCGA-V4-A9ED-01",
+  "true_label": "uveal melanoma"
+ }
+]

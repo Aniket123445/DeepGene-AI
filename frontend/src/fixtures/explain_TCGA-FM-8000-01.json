@@ -1,0 +1,116 @@
+{
+ "target_class": "diffuse large B-cell lymphoma",
+ "target_probability": 0.9999854564666748,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "C7orf72",
+   "attribution": 0.07064538449048996,
+   "direction": "supports",
+   "input_value": 9.91,
+   "standardised_value": 19.832796096801758
+  },
+  {
+   "gene": "OR2T10",
+   "attribution": 0.008865339681506157,
+   "direction": "supports",
+   "input_value": 5.02,
+   "standardised_value": 4.919557571411133
+  },
+  {
+   "gene": "LMO2",
+   "attribution": 0.008678071200847626,
+   "direction": "supports",
+   "input_value": 14.43,
+   "standardised_value": 4.626172065734863
+  },
+  {
+   "gene": "TMED8",
+   "attribution": 0.007227884139865637,
+   "direction": "supports",
+   "input_value": 11.96,
+   "standardised_value": 4.680607318878174
+  },
+  {
+   "gene": "NCKAP1",
+   "attribution": 0.005837519187480211,
+   "direction": "supports",
+   "input_value": 7.16,
+   "standardised_value": -3.5231287479400635
+  },
+  {
+   "gene": "PLEKHA1",
+   "attribution": 0.005729959812015295,
+   "direction": "supports",
+   "input_value": 5.97,
+   "standardised_value": -3.6175293922424316
+  },
+  {
+   "gene": "CD9",
+   "attribution": 0.005621683783829212,
+   "direction": "supports",
+   "input_value": 7.97,
+   "standardised_value": -2.9957704544067383
+  },
+  {
+   "gene": "IGLL1",
+   "attribution": -0.005440554115921259,
+   "direction": "opposes",
+   "input_value": 3.82,
+   "standardised_value": 2.223980188369751
+  },
+  {
+   "gene": "TMEM132B",
+   "attribution": 0.005421725567430258,
+   "direction": "supports",
+   "input_value": 10.84,
+   "standardised_value": 2.911539077758789
+  },
+  {
+   "gene": "LAPTM4B",
+   "attribution": 0.005145022179931402,
+   "direction": "supports",
+   "input_value": 7.48,
+   "standardised_value": -2.857262134552002
+  },
+  {
+   "gene": "RYK",
+   "attribution": 0.005103865172713995,
+   "direction": "supports",
+   "input_value": 7.32,
+   "standardised_value": -4.125153541564941
+  },
+  {
+   "gene": "KCTD3",
+   "attribution": 0.005101313348859549,
+   "direction": "supports",
+   "input_value": 6.72,
+   "standardised_value": -3.839562177658081
+  },
+  {
+   "gene": "TULP3",
+   "attribution": 0.0049742236733436584,
+   "direction": "supports",
+   "input_value": 6.41,
+   "standardised_value": -3.580613613128662
+  },
+  {
+   "gene": "ELL3",
+   "attribution": 0.00490605877712369,
+   "direction": "supports",
+   "input_value": 12.09,
+   "standardised_value": 4.165764331817627
+  },
+  {
+   "gene": "CASK",
+   "attribution": 0.00484052300453186,
+   "direction": "supports",
+   "input_value": 7.53,
+   "standardised_value": -2.6409049034118652
+  }
+ ],
+ "attribution_sum": 1.0018846988677979,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

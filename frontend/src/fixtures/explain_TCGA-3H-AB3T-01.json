@@ -1,0 +1,116 @@
+{
+ "target_class": "mesothelioma",
+ "target_probability": 0.9997531771659851,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "CPA4",
+   "attribution": 0.008664419874548912,
+   "direction": "supports",
+   "input_value": 12.85,
+   "standardised_value": 3.0738651752471924
+  },
+  {
+   "gene": "SFTA1P",
+   "attribution": 0.00641621695831418,
+   "direction": "supports",
+   "input_value": 10.58,
+   "standardised_value": 3.96714186668396
+  },
+  {
+   "gene": "EPCAM",
+   "attribution": 0.006026418413966894,
+   "direction": "supports",
+   "input_value": 0.55,
+   "standardised_value": -2.627798080444336
+  },
+  {
+   "gene": "GALNT9",
+   "attribution": 0.0059816413559019566,
+   "direction": "supports",
+   "input_value": 8.16,
+   "standardised_value": 1.8666895627975464
+  },
+  {
+   "gene": "SLC12A8",
+   "attribution": 0.005738201551139355,
+   "direction": "supports",
+   "input_value": 13.4,
+   "standardised_value": 2.7676141262054443
+  },
+  {
+   "gene": "VTN",
+   "attribution": 0.005401600152254105,
+   "direction": "supports",
+   "input_value": 11.35,
+   "standardised_value": 2.037848949432373
+  },
+  {
+   "gene": "CHMP4C",
+   "attribution": 0.005313207861036062,
+   "direction": "supports",
+   "input_value": 1.51,
+   "standardised_value": -2.280428647994995
+  },
+  {
+   "gene": "C1orf198",
+   "attribution": 0.0052404943853616714,
+   "direction": "supports",
+   "input_value": 12.57,
+   "standardised_value": 2.094468593597412
+  },
+  {
+   "gene": "MYLK2",
+   "attribution": 0.005208335816860199,
+   "direction": "supports",
+   "input_value": 5.89,
+   "standardised_value": 1.7258938550949097
+  },
+  {
+   "gene": "ERBB3",
+   "attribution": 0.005134427919983864,
+   "direction": "supports",
+   "input_value": 5.51,
+   "standardised_value": -1.8997138738632202
+  },
+  {
+   "gene": "WDR72",
+   "attribution": 0.005125211551785469,
+   "direction": "supports",
+   "input_value": 0.55,
+   "standardised_value": -1.4649537801742554
+  },
+  {
+   "gene": "IRF6",
+   "attribution": 0.005071726161986589,
+   "direction": "supports",
+   "input_value": 1.51,
+   "standardised_value": -2.5291144847869873
+  },
+  {
+   "gene": "ASB13",
+   "attribution": 0.0048655248247087,
+   "direction": "supports",
+   "input_value": 7.19,
+   "standardised_value": -2.084193229675293
+  },
+  {
+   "gene": "CRB2",
+   "attribution": 0.004730542656034231,
+   "direction": "supports",
+   "input_value": 9.09,
+   "standardised_value": 2.0098915100097656
+  },
+  {
+   "gene": "IGFBP6",
+   "attribution": 0.004628373309969902,
+   "direction": "supports",
+   "input_value": 11.68,
+   "standardised_value": 1.676543951034546
+  }
+ ],
+ "attribution_sum": 0.981924831867218,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

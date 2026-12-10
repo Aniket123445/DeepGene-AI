@@ -1,0 +1,116 @@
+{
+ "target_class": "rectum adenocarcinoma",
+ "target_probability": 0.9956342577934265,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "PRAC",
+   "attribution": 0.07241308689117432,
+   "direction": "supports",
+   "input_value": 10.88,
+   "standardised_value": 3.7415919303894043
+  },
+  {
+   "gene": "CLCA1",
+   "attribution": -0.03120371140539646,
+   "direction": "opposes",
+   "input_value": 15.15,
+   "standardised_value": 5.678125858306885
+  },
+  {
+   "gene": "LEFTY1",
+   "attribution": 0.02767575904726982,
+   "direction": "supports",
+   "input_value": 13.65,
+   "standardised_value": 3.3352644443511963
+  },
+  {
+   "gene": "MSX2",
+   "attribution": -0.027005750685930252,
+   "direction": "opposes",
+   "input_value": 10.03,
+   "standardised_value": 1.7226356267929077
+  },
+  {
+   "gene": "C5orf52",
+   "attribution": 0.025291021913290024,
+   "direction": "supports",
+   "input_value": 3.05,
+   "standardised_value": 3.519235849380493
+  },
+  {
+   "gene": "L1TD1",
+   "attribution": -0.024157287552952766,
+   "direction": "opposes",
+   "input_value": 9.69,
+   "standardised_value": 2.9676525592803955
+  },
+  {
+   "gene": "FAM55A",
+   "attribution": 0.022967634722590446,
+   "direction": "supports",
+   "input_value": 9.22,
+   "standardised_value": 4.693838596343994
+  },
+  {
+   "gene": "MUC12",
+   "attribution": 0.019126009196043015,
+   "direction": "supports",
+   "input_value": 11.6,
+   "standardised_value": 2.8459243774414062
+  },
+  {
+   "gene": "HOXC6",
+   "attribution": 0.018977582454681396,
+   "direction": "supports",
+   "input_value": 0.0,
+   "standardised_value": -1.8712414503097534
+  },
+  {
+   "gene": "CHST5",
+   "attribution": 0.017570484429597855,
+   "direction": "supports",
+   "input_value": 9.29,
+   "standardised_value": 2.890632390975952
+  },
+  {
+   "gene": "DEFA6",
+   "attribution": 0.017535977065563202,
+   "direction": "supports",
+   "input_value": 13.9,
+   "standardised_value": 6.705118179321289
+  },
+  {
+   "gene": "HOXB13",
+   "attribution": 0.016749391332268715,
+   "direction": "supports",
+   "input_value": 11.03,
+   "standardised_value": 1.7220255136489868
+  },
+  {
+   "gene": "FAM55D",
+   "attribution": 0.016355181112885475,
+   "direction": "supports",
+   "input_value": 10.04,
+   "standardised_value": 4.209054946899414
+  },
+  {
+   "gene": "LY6G6D",
+   "attribution": 0.01585371047258377,
+   "direction": "supports",
+   "input_value": 9.01,
+   "standardised_value": 4.053199291229248
+  },
+  {
+   "gene": "RETNLB",
+   "attribution": 0.01522339042276144,
+   "direction": "supports",
+   "input_value": 12.46,
+   "standardised_value": 7.657192707061768
+  }
+ ],
+ "attribution_sum": 0.981366753578186,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

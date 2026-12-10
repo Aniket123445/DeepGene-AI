@@ -1,0 +1,116 @@
+{
+ "target_class": "sarcoma",
+ "target_probability": 0.9999148845672607,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "CLK2P",
+   "attribution": 0.021986909210681915,
+   "direction": "supports",
+   "input_value": 7.02,
+   "standardised_value": 3.058800220489502
+  },
+  {
+   "gene": "PA2G4P4",
+   "attribution": 0.01734214276075363,
+   "direction": "supports",
+   "input_value": 8.29,
+   "standardised_value": 1.866816520690918
+  },
+  {
+   "gene": "LOC407835",
+   "attribution": 0.017217615619301796,
+   "direction": "supports",
+   "input_value": 8.16,
+   "standardised_value": 2.107786178588867
+  },
+  {
+   "gene": "ATP5EP2",
+   "attribution": 0.015638209879398346,
+   "direction": "supports",
+   "input_value": 8.56,
+   "standardised_value": 2.2951323986053467
+  },
+  {
+   "gene": "LOC723972",
+   "attribution": 0.013796085491776466,
+   "direction": "supports",
+   "input_value": 5.73,
+   "standardised_value": 1.9519708156585693
+  },
+  {
+   "gene": "PIPSL",
+   "attribution": 0.013751648366451263,
+   "direction": "supports",
+   "input_value": 9.04,
+   "standardised_value": 2.0284135341644287
+  },
+  {
+   "gene": "NME2P1",
+   "attribution": 0.01359087135642767,
+   "direction": "supports",
+   "input_value": 9.16,
+   "standardised_value": 1.8152610063552856
+  },
+  {
+   "gene": "NACA2",
+   "attribution": 0.012219564989209175,
+   "direction": "supports",
+   "input_value": 9.54,
+   "standardised_value": 2.0548818111419678
+  },
+  {
+   "gene": "CSNK1A1L",
+   "attribution": 0.012020234949886799,
+   "direction": "supports",
+   "input_value": 3.93,
+   "standardised_value": 1.830397605895996
+  },
+  {
+   "gene": "ANXA2P3",
+   "attribution": 0.010769092477858067,
+   "direction": "supports",
+   "input_value": 6.42,
+   "standardised_value": 1.9926446676254272
+  },
+  {
+   "gene": "UBE2MP1",
+   "attribution": 0.010444548912346363,
+   "direction": "supports",
+   "input_value": 7.96,
+   "standardised_value": 1.6209321022033691
+  },
+  {
+   "gene": "CSDAP1",
+   "attribution": 0.008478508330881596,
+   "direction": "supports",
+   "input_value": 7.79,
+   "standardised_value": 1.6196109056472778
+  },
+  {
+   "gene": "MARVELD2",
+   "attribution": 0.007302708923816681,
+   "direction": "supports",
+   "input_value": 1.37,
+   "standardised_value": -3.1881062984466553
+  },
+  {
+   "gene": "MARVELD3",
+   "attribution": 0.0070174019783735275,
+   "direction": "supports",
+   "input_value": 0.84,
+   "standardised_value": -2.751718044281006
+  },
+  {
+   "gene": "H3F3C",
+   "attribution": 0.006740677170455456,
+   "direction": "supports",
+   "input_value": 10.24,
+   "standardised_value": 1.8777475357055664
+  }
+ ],
+ "attribution_sum": 0.9983001947402954,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

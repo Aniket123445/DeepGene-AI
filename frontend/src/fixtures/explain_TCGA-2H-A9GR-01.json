@@ -1,0 +1,116 @@
+{
+ "target_class": "esophageal carcinoma",
+ "target_probability": 0.8996139764785767,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "SPINK4",
+   "attribution": -0.07478242367506027,
+   "direction": "opposes",
+   "input_value": 10.87,
+   "standardised_value": 3.4792959690093994
+  },
+  {
+   "gene": "PGC",
+   "attribution": -0.06635355949401855,
+   "direction": "opposes",
+   "input_value": 16.8,
+   "standardised_value": 3.481264352798462
+  },
+  {
+   "gene": "MUC17",
+   "attribution": 0.058729272335767746,
+   "direction": "supports",
+   "input_value": 13.02,
+   "standardised_value": 3.488081455230713
+  },
+  {
+   "gene": "TBX5",
+   "attribution": 0.05657196417450905,
+   "direction": "supports",
+   "input_value": 5.98,
+   "standardised_value": 1.0971312522888184
+  },
+  {
+   "gene": "DPCR1",
+   "attribution": -0.05509749427437782,
+   "direction": "opposes",
+   "input_value": 12.05,
+   "standardised_value": 3.636152744293213
+  },
+  {
+   "gene": "DMBT1",
+   "attribution": 0.04159346967935562,
+   "direction": "supports",
+   "input_value": 15.32,
+   "standardised_value": 2.6422834396362305
+  },
+  {
+   "gene": "LOC285740",
+   "attribution": 0.03840949758887291,
+   "direction": "supports",
+   "input_value": 3.91,
+   "standardised_value": 3.445544481277466
+  },
+  {
+   "gene": "C16orf5",
+   "attribution": 0.031267546117305756,
+   "direction": "supports",
+   "input_value": 6.99,
+   "standardised_value": -1.7445549964904785
+  },
+  {
+   "gene": "RHAG",
+   "attribution": -0.030867651104927063,
+   "direction": "opposes",
+   "input_value": 5.69,
+   "standardised_value": 4.461715221405029
+  },
+  {
+   "gene": "ALPPL2",
+   "attribution": 0.030170736834406853,
+   "direction": "supports",
+   "input_value": 9.89,
+   "standardised_value": 2.876204490661621
+  },
+  {
+   "gene": "PHGR1",
+   "attribution": -0.029301753267645836,
+   "direction": "opposes",
+   "input_value": 8.29,
+   "standardised_value": 2.294691324234009
+  },
+  {
+   "gene": "IRX3",
+   "attribution": -0.029171640053391457,
+   "direction": "opposes",
+   "input_value": 1.22,
+   "standardised_value": -2.1311614513397217
+  },
+  {
+   "gene": "C14orf115",
+   "attribution": 0.029154492542147636,
+   "direction": "supports",
+   "input_value": 6.32,
+   "standardised_value": 3.258002996444702
+  },
+  {
+   "gene": "KRBA1",
+   "attribution": 0.028684647753834724,
+   "direction": "supports",
+   "input_value": 5.22,
+   "standardised_value": -1.750862956047058
+  },
+  {
+   "gene": "PPIAL4C",
+   "attribution": -0.028523042798042297,
+   "direction": "opposes",
+   "input_value": 6.27,
+   "standardised_value": 1.217595100402832
+  }
+ ],
+ "attribution_sum": 0.892922043800354,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

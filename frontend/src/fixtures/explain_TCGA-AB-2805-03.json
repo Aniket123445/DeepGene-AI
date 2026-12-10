@@ -1,0 +1,116 @@
+{
+ "target_class": "acute myeloid leukemia",
+ "target_probability": 0.9999792575836182,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "YAP1",
+   "attribution": 0.007788353133946657,
+   "direction": "supports",
+   "input_value": -0.03,
+   "standardised_value": -6.719409465789795
+  },
+  {
+   "gene": "EXT1",
+   "attribution": 0.007726277690380812,
+   "direction": "supports",
+   "input_value": 3.0,
+   "standardised_value": -6.292940616607666
+  },
+  {
+   "gene": "RHAG",
+   "attribution": 0.00764443026855588,
+   "direction": "supports",
+   "input_value": 5.56,
+   "standardised_value": 4.352418422698975
+  },
+  {
+   "gene": "LOC285740",
+   "attribution": 0.007586737163364887,
+   "direction": "supports",
+   "input_value": 6.74,
+   "standardised_value": 6.253568649291992
+  },
+  {
+   "gene": "SPR",
+   "attribution": 0.007344975136220455,
+   "direction": "supports",
+   "input_value": 1.72,
+   "standardised_value": -6.390781402587891
+  },
+  {
+   "gene": "NAV2",
+   "attribution": 0.006980159319937229,
+   "direction": "supports",
+   "input_value": 1.27,
+   "standardised_value": -5.09762716293335
+  },
+  {
+   "gene": "APBB2",
+   "attribution": 0.006054387427866459,
+   "direction": "supports",
+   "input_value": 0.49,
+   "standardised_value": -7.016970157623291
+  },
+  {
+   "gene": "ARHGAP32",
+   "attribution": 0.006032730918377638,
+   "direction": "supports",
+   "input_value": 2.27,
+   "standardised_value": -5.901301860809326
+  },
+  {
+   "gene": "SNX7",
+   "attribution": 0.0058272406458854675,
+   "direction": "supports",
+   "input_value": 0.77,
+   "standardised_value": -5.400299549102783
+  },
+  {
+   "gene": "PON2",
+   "attribution": 0.005761300679296255,
+   "direction": "supports",
+   "input_value": 3.0,
+   "standardised_value": -5.942914009094238
+  },
+  {
+   "gene": "LAMA5",
+   "attribution": 0.005654267501085997,
+   "direction": "supports",
+   "input_value": 3.6,
+   "standardised_value": -5.528736114501953
+  },
+  {
+   "gene": "NCKAP1",
+   "attribution": 0.0056192995980381966,
+   "direction": "supports",
+   "input_value": 3.38,
+   "standardised_value": -6.433934688568115
+  },
+  {
+   "gene": "FSTL1",
+   "attribution": -0.005525902844965458,
+   "direction": "opposes",
+   "input_value": 3.87,
+   "standardised_value": -4.987514019012451
+  },
+  {
+   "gene": "DISC2",
+   "attribution": 0.005490715149790049,
+   "direction": "supports",
+   "input_value": 4.43,
+   "standardised_value": 5.403054714202881
+  },
+  {
+   "gene": "BCAR1",
+   "attribution": 0.005442533642053604,
+   "direction": "supports",
+   "input_value": 0.07,
+   "standardised_value": -7.6437225341796875
+  }
+ ],
+ "attribution_sum": 0.9871538877487183,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}

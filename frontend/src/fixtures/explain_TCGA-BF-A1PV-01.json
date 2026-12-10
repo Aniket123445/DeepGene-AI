@@ -1,0 +1,116 @@
+{
+ "target_class": "skin cutaneous melanoma",
+ "target_probability": 0.9999886751174927,
+ "method": "integrated_gradients",
+ "baseline": "average training tumour (all standardised genes = 0)",
+ "top_genes": [
+  {
+   "gene": "LOC146481",
+   "attribution": 0.016222568228840828,
+   "direction": "supports",
+   "input_value": 7.3,
+   "standardised_value": 6.940133571624756
+  },
+  {
+   "gene": "DCT",
+   "attribution": 0.010825959965586662,
+   "direction": "supports",
+   "input_value": 10.32,
+   "standardised_value": 4.874068260192871
+  },
+  {
+   "gene": "LOC340357",
+   "attribution": 0.01041419431567192,
+   "direction": "supports",
+   "input_value": 6.23,
+   "standardised_value": 9.32547664642334
+  },
+  {
+   "gene": "SPRYD5",
+   "attribution": 0.009281779639422894,
+   "direction": "supports",
+   "input_value": 6.68,
+   "standardised_value": 7.665066719055176
+  },
+  {
+   "gene": "TYR",
+   "attribution": 0.008846865966916084,
+   "direction": "supports",
+   "input_value": 14.02,
+   "standardised_value": 6.841665267944336
+  },
+  {
+   "gene": "C6orf218",
+   "attribution": 0.00873857457190752,
+   "direction": "supports",
+   "input_value": 9.83,
+   "standardised_value": 5.3616251945495605
+  },
+  {
+   "gene": "TRPM1",
+   "attribution": 0.008511981926858425,
+   "direction": "supports",
+   "input_value": 9.17,
+   "standardised_value": 5.035953044891357
+  },
+  {
+   "gene": "HILS1",
+   "attribution": 0.008231238462030888,
+   "direction": "supports",
+   "input_value": 7.49,
+   "standardised_value": 4.406805992126465
+  },
+  {
+   "gene": "MLANA",
+   "attribution": 0.008227216079831123,
+   "direction": "supports",
+   "input_value": 13.2,
+   "standardised_value": 5.2873148918151855
+  },
+  {
+   "gene": "AP1S2",
+   "attribution": 0.007895396091043949,
+   "direction": "supports",
+   "input_value": 13.12,
+   "standardised_value": 3.776951313018799
+  },
+  {
+   "gene": "B3GALNT1",
+   "attribution": 0.006558412220329046,
+   "direction": "supports",
+   "input_value": 3.73,
+   "standardised_value": -3.1097850799560547
+  },
+  {
+   "gene": "SLC45A2",
+   "attribution": 0.005508190952241421,
+   "direction": "supports",
+   "input_value": 11.96,
+   "standardised_value": 4.874819755554199
+  },
+  {
+   "gene": "DLL3",
+   "attribution": 0.005266212392598391,
+   "direction": "supports",
+   "input_value": 11.47,
+   "standardised_value": 2.5947115421295166
+  },
+  {
+   "gene": "CCDC140",
+   "attribution": 0.005259067751467228,
+   "direction": "supports",
+   "input_value": 4.37,
+   "standardised_value": 3.572758197784424
+  },
+  {
+   "gene": "TMEM25",
+   "attribution": 0.005144268739968538,
+   "direction": "supports",
+   "input_value": 3.66,
+   "standardised_value": -2.937248945236206
+  }
+ ],
+ "attribution_sum": 0.9921446442604065,
+ "interpretation_note": "Attributions show which genes moved THIS model's prediction relative to an average tumour. They reflect statistical associations in TCGA data, not biological causation.",
+ "disclaimer": "DeepGene AI is an educational research project. Its outputs are not a medical diagnosis."
+}
