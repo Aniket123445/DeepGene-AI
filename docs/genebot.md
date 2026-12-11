@@ -57,7 +57,7 @@ array is simpler than either.)
 | G5 | Router and grounded answers with `[S#]`/`[P#]` evidence | |
 | G6 | Conversations, follow-ups, suggestions, quick mode | |
 | G7 | Session-only PDF upload, safety tests (incl. prompt injection) | |
-| G8 | Evaluation set (~48 questions, 8 categories) and report | |
+| G8 | Evaluation set (48 questions, 8 categories) and report: [genebot-answer-eval.md](genebot-answer-eval.md) | ✅ |
 | — | Chat widget on every page (opens ready to type, queues questions while loading) | ✅ early |
 
 ## G3 — Scientific corpus
