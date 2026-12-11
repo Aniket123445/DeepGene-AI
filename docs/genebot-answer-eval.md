@@ -24,7 +24,7 @@
 
 **How this was graded.** Routing, required facts, refusal wording and citation coverage were
 checked by `tools/genebot-eval/score.py`. Correctness was graded by hand-reading every answer
-(by Claude, the AI assistant that built GeneBot, not by an independent expert); grades and
+(by an AI assistant, not by an independent expert); grades and
 reasons are in `tools/genebot-eval/grades.json`. One run, on one laptop: the model's wording
 varies between runs, so treat small differences as noise.
 
