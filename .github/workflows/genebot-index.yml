@@ -1,0 +1,47 @@
+# GeneBot Phase G4: build the search index (passage embeddings) and evaluate retrieval.
+# Rebuilds the corpus first so the index always matches configs/genebot_corpus.yaml.
+# Inference only (a 34 MB embedding model), no training. Run manually from the Actions tab.
+name: GeneBot index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/genebot-index/package-lock.json
+      - name: Build corpus
+        working-directory: backend
+        run: |
+          pip install pyyaml==6.0.3
+          PYTHONPATH=src python scripts/genebot_corpus.py --out ../genebot-corpus
+      - name: Embed passages
+        working-directory: tools/genebot-index
+        run: |
+          npm ci
+          node build.mjs ../../genebot-corpus ../../genebot-index
+      - name: Evaluate retrieval
+        working-directory: tools/genebot-index
+        run: |
+          node eval.mjs ../../genebot-index ../../genebot-index/retrieval-eval.md | tee ../../genebot-index/retrieval-eval.json
+          cat ../../genebot-index/retrieval-eval.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the source list with the index
+        run: cp genebot-corpus/SOURCES.md genebot-corpus/stats.json genebot-index/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: genebot-index
+          path: genebot-index/
+          retention-days: 90

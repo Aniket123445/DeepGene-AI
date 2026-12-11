@@ -1,0 +1,13 @@
+{
+  "name": "genebot-index",
+  "private": true,
+  "type": "module",
+  "description": "Builds GeneBot's search index (passage embeddings) and evaluates retrieval. Runs in GitHub Actions.",
+  "scripts": {
+    "build": "node build.mjs",
+    "eval": "node eval.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

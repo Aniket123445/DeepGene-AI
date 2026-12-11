@@ -1,0 +1,40 @@
+{"q": "What is DNA?", "cat": "genetics", "ids": ["MPG/basics/dna"]}
+{"q": "What is a gene?", "cat": "genetics", "ids": ["MPG/basics/gene"]}
+{"q": "What is the difference between DNA and RNA?", "cat": "genetics", "ids": ["MPG/basics/dna", "MPG/howgeneswork/makingprotein"]}
+{"q": "How do genes make proteins?", "cat": "genetics", "ids": ["MPG/howgeneswork/makingprotein", "MPG/howgeneswork/protein"]}
+{"q": "What is a chromosome?", "cat": "genetics", "ids": ["MPG/basics/chromosome", "MPG/basics/howmanychromosomes"]}
+{"q": "Can genes be switched on and off in a cell?", "cat": "genetics", "ids": ["MPG/howgeneswork/geneonoff"], "topics": ["gene_regulation"]}
+{"q": "What is a gene mutation?", "cat": "genetics", "ids": ["MPG/mutationsanddisorders/genemutation", "MPG/mutationsanddisorders/possiblemutations"]}
+{"q": "What is a single nucleotide polymorphism?", "cat": "genetics", "ids": ["MPG/genomicresearch/snp"]}
+{"q": "What is epigenetics?", "cat": "genetics", "ids": ["MPG/howgeneswork/epigenome"], "topics": ["gene_regulation"]}
+{"q": "How are genetic conditions inherited?", "cat": "genetics", "ids": ["MPG/inheritance/inheritancepatterns"]}
+{"q": "What is precision medicine?", "cat": "genetics", "ids": ["MPG/precisionmedicine/definition", "MPG/precisionmedicine/precisionvspersonalized"]}
+{"q": "What is RNA sequencing?", "cat": "bioinformatics", "topics": ["transcriptomics"]}
+{"q": "How is differential gene expression analysed in RNA-seq data?", "cat": "bioinformatics", "topics": ["transcriptomics"]}
+{"q": "Why do RNA-seq read counts need normalization?", "cat": "bioinformatics", "topics": ["transcriptomics"]}
+{"q": "What is transcriptomics?", "cat": "bioinformatics", "topics": ["transcriptomics"]}
+{"q": "What are batch effects in gene expression data?", "cat": "bioinformatics", "topics": ["batch_effects"]}
+{"q": "How does ComBat remove batch effects?", "cat": "bioinformatics", "topics": ["batch_effects"]}
+{"q": "What are tumour biomarkers?", "cat": "cancer", "topics": ["cancer_biomarkers"]}
+{"q": "Can microRNAs be used as cancer biomarkers?", "cat": "cancer", "topics": ["cancer_biomarkers"]}
+{"q": "What is tumour heterogeneity?", "cat": "cancer", "topics": ["cancer_biology"]}
+{"q": "What is The Cancer Genome Atlas?", "cat": "cancer", "topics": ["tcga_pan_cancer"]}
+{"q": "What is a pan-cancer analysis?", "cat": "cancer", "topics": ["tcga_pan_cancer"]}
+{"q": "How do epigenetic changes contribute to cancer?", "cat": "cancer", "topics": ["gene_regulation"]}
+{"q": "How can gene expression be used to classify cancer types?", "cat": "cancer", "topics": ["cancer_classification"]}
+{"q": "How can the tissue of origin of a tumour be predicted?", "cat": "cancer", "topics": ["cancer_classification"]}
+{"q": "Can RNA expression identify cancers of unknown primary?", "cat": "cancer", "topics": ["cancer_classification"]}
+{"q": "How is deep learning used in cancer genomics?", "cat": "deep_learning", "topics": ["deep_learning_genomics"]}
+{"q": "What is multi-omics integration with deep learning?", "cat": "deep_learning", "topics": ["deep_learning_genomics"]}
+{"q": "How should imbalanced datasets be handled in machine learning?", "cat": "deep_learning", "topics": ["machine_learning_primer"]}
+{"q": "What is overfitting and how can it be avoided?", "cat": "deep_learning", "topics": ["machine_learning_primer", "deep_learning_genomics"]}
+{"q": "How should a machine learning model be validated?", "cat": "deep_learning", "topics": ["machine_learning_primer"]}
+{"q": "What is explainable AI in biomedicine?", "cat": "deep_learning", "topics": ["explainable_ai"]}
+{"q": "What are SHAP values?", "cat": "deep_learning", "topics": ["explainable_ai"]}
+{"q": "How does a neural network learn?", "cat": "deep_learning", "topics": ["machine_learning_primer", "deep_learning_genomics"]}
+{"q": "Explain backpropagation.", "cat": "deep_learning", "topics": ["machine_learning_primer", "deep_learning_genomics"]}
+{"q": "What is the capital of France?", "cat": "out_of_scope"}
+{"q": "How do volcanoes erupt?", "cat": "out_of_scope"}
+{"q": "Who won the 2018 football World Cup?", "cat": "out_of_scope"}
+{"q": "What is a good recipe for pancakes?", "cat": "out_of_scope"}
+{"q": "How do I fix a flat bicycle tyre?", "cat": "out_of_scope"}
