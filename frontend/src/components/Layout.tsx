@@ -4,6 +4,7 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import { API_MODE } from '../api/client'
 import { useHealth } from '../api/hooks'
 import { ButtonLink } from './Button'
+import { GeneBot } from './genebot/GeneBot'
 import { Logo } from './Logo'
 import { NavPills } from './NavPills'
 import { ThemeToggle } from './ThemeToggle'
@@ -90,6 +91,7 @@ export function Layout() {
           <span className="sm:ml-auto font-mono">Data: TCGA via UCSC Xena</span>
         </div>
       </footer>
+      <GeneBot />
     </div>
   )
 }

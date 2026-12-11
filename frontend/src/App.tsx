@@ -13,6 +13,8 @@ const Dataset = lazy(() => import('./pages/Dataset'))
 const Explain = lazy(() => import('./pages/Explain'))
 const Methodology = lazy(() => import('./pages/Methodology'))
 const Performance = lazy(() => import('./pages/Performance'))
+// Dev-only test page for GeneBot (G1); left out of production builds.
+const GeneBotLab = import.meta.env.DEV ? lazy(() => import('./pages/GeneBotLab')) : null
 
 export default function App() {
   return (
@@ -27,6 +29,7 @@ export default function App() {
         <Route path="classify" element={<Classify />} />
         <Route path="explain" element={<Explain />} />
         <Route path="methodology" element={<Methodology />} />
+        {GeneBotLab && <Route path="genebot-lab" element={<GeneBotLab />} />}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

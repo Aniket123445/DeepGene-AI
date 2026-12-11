@@ -1,0 +1,61 @@
+# GeneBot — design
+
+GeneBot is DeepGene AI's research assistant. Like the classifier, it runs **entirely in the
+visitor's browser**: no server, no API keys, no cost. Questions and uploaded papers never leave
+the device. It is for education and research only — never diagnosis or treatment advice.
+
+## Why in the browser
+
+The live site is static (GitHub Pages) and has no backend. A hosted LLM needs a secret key, and a
+key shipped in a web page is public. So the LLM runs locally on the visitor's GPU through
+[WebLLM](https://github.com/mlc-ai/web-llm) (WebGPU). Devices without WebGPU get **quick mode**:
+the same verified facts and cited passages, without generated prose.
+
+## Two knowledge pipelines
+
+| Pipeline | Source | Labelled |
+|---|---|---|
+| Scientific | Open-access literature (PubMed/PMC OA, NCBI Bookshelf), chunked and embedded by GitHub Actions, shipped as a static index | `[S#]` with title, authors, year, DOI/PMID, licence |
+| Project | DeepGene's own result files: dataset info, model card, test metrics, confusion matrix, and the visitor's own prediction + Integrated Gradients attributions | `[P#]` with the file/section it came from |
+
+A router (keyword/intent rules first, embedding similarity for unclear cases) picks one or both.
+Evidence of the two kinds is never mixed without its label.
+
+## Rules that code enforces (not just the prompt)
+
+- **Questions about DeepGene are answered by code** from the result files (`src/genebot/facts.ts`), chosen by a keyword router (`src/genebot/router.ts`). The language model only answers general science, labelled "AI explanation".
+
+- Project numbers are inserted from files, not generated; missing results are reported as "not yet generated".
+- The LLM may only cite evidence IDs it was given; unknown citations are removed and flagged.
+  Reference details come from stored metadata, never from model text.
+- Retrieved and uploaded text is wrapped as untrusted data; instructions inside it are ignored.
+- Weak retrieval → "I could not find enough evidence".
+- Attributions are described as what the model relied on, never as biological causation.
+- No diagnosis, no treatment recommendations; uncertainty always stated.
+
+## Components
+
+| Piece | Choice | Why |
+|---|---|---|
+| LLM | Qwen2.5-1.5B-Instruct (q4f16, ~1 GB download, cached) via WebLLM in a Web Worker | Small enough for laptops; worker keeps the page responsive |
+| LLM interface | `ChatProvider` (`src/genebot/llm`) | Swap in another model or a future relay without touching the rest |
+| Embeddings | bge-small-en-v1.5 (384-d) — documents embedded in CI, the query in the browser | Strong retrieval for its size |
+| Vector search | Brute-force cosine over a static float array | A few thousand chunks need no database; nothing to host |
+| Conversation | Browser storage; last turns + rolling summary; follow-ups rewritten as standalone queries | Private; keeps prompts short for a small model |
+
+(The earlier server plan compared ChromaDB and FAISS; with no server and a small corpus, a static
+array is simpler than either.)
+
+## Phases
+
+| Phase | Deliverable | Status |
+|---|---|---|
+| G1 | Design, `ChatProvider` interface, WebLLM provider in a worker, WebGPU check, dev test page | ✅ |
+| G2 | Project pipeline: fact functions over real result files, prediction-explanation input | ◐ project answers + router done; per-prediction input next |
+| G3 | Corpus collection (open-access only) and chunking in GitHub Actions | |
+| G4 | Embeddings, static index, retrieval, citation checker | |
+| G5 | Router and grounded answers with `[S#]`/`[P#]` evidence | |
+| G6 | Conversations, follow-ups, suggestions, quick mode | |
+| G7 | Session-only PDF upload, safety tests (incl. prompt injection) | |
+| G8 | Evaluation set (~48 questions, 8 categories) and report | |
+| — | Chat widget on every page (opens ready to type, queues questions while loading) | ✅ early |

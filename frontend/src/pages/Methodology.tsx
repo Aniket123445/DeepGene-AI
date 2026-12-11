@@ -1,5 +1,6 @@
 import { FigCard } from '../components/FigCard'
 import { PageHeader } from '../components/PageHeader'
+import { LIMITATIONS } from '../lib/limitations'
 
 const STEPS = [
   ['Data', 'TCGA Pan-Cancer RNA-seq (UCSC Xena). Primary tumours only, one sample per patient: 9,875 tumours, 33 types.'],
@@ -11,13 +12,7 @@ const STEPS = [
   ['Explanation', 'Integrated Gradients (completeness checked), cross-checked with SHAP and permutation importance.'],
 ]
 
-const LIMITS = [
-  'Not a diagnostic tool; TCGA is not representative of clinical populations.',
-  'Missing values cluster in some cancer types; median imputation may leak batch information.',
-  'The network is not significantly better than logistic regression on this task.',
-  'Colon and rectum adenocarcinoma are biologically similar and frequently confused.',
-  'Attributions show what the model uses, not what causes cancer.',
-]
+const LIMITS = LIMITATIONS
 
 export default function Methodology() {
   return (
