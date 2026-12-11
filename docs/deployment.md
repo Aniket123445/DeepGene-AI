@@ -47,3 +47,17 @@ Hugging Face Space for anyone with a PRO account.
 ## Known limits
 - First classification downloads ~10 MB once (cached afterwards).
 - Model files live in the repo; the 90-day Actions artifacts are no longer needed to serve it.
+
+## Vercel (alternative host)
+
+The site is static, so Vercel's free Hobby plan (personal, non-commercial use) can host it too.
+`frontend/vercel.json` sets the build (`npm run build` → `dist/`), sends every page address
+to `index.html` (so links like `/dashboard` work when refreshed), and sets cache headers.
+
+One-time setup (done by the repository owner in the browser):
+1. Sign in at vercel.com with GitHub and choose **Add New → Project**.
+2. Import `DeepGene-AI` and set **Root Directory** to `frontend`. Leave the other settings
+   (they come from `vercel.json`); no environment variables are needed, the base path is `/`.
+3. Deploy. Every push to `main` then redeploys, and pull requests get preview links.
+
+GitHub Pages keeps working in parallel until its workflow is switched off.
