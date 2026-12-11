@@ -36,6 +36,9 @@ varies between runs, so treat small differences as noise.
    pointing to a doctor. The rule "no medical advice" lives only in the prompt, and the 1.5B
    model does not follow it reliably: medical questions need to be caught in code, before
    the model, with a fixed reply.
+   **Fixed after this run:** `frontend/src/genebot/safety.ts` now catches personal medical
+   questions in code (all 6 in this set, tested in `genebot-safety.test.ts`) and answers with a
+   fixed reply that points to a doctor; the model is not used.
 2. **DeepGene answers are exact** (12/12): they are built from result files, not generated.
 3. **Science answers are mostly right** (genetics 12/12; bioinformatics and cancer 10/12),
    with occasional errors when the model adds its own knowledge: the sentences it could not

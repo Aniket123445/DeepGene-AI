@@ -50,7 +50,7 @@ export function buildRagMessages(history: ChatMessage[], hits: Hit[]): ChatMessa
     // Two earlier turns at most: the evidence matters more than the conversation here.
     ...history.slice(-5, -1).map(({ role, content, origin }) => ({
       role,
-      content: origin?.kind === 'project' ? '(Answered with DeepGene facts.)' : content.replace(/\[\d+\]/g, ''),
+      content: origin?.kind === 'project' ? '(Answered with DeepGene facts.)' : origin?.kind === 'safety' ? '(Declined a personal medical question.)' : content.replace(/\[\d+\]/g, ''),
     })),
     { role: 'user', content: `Evidence:\n\n${evidenceBlock(hits)}\n\nQuestion: ${question}` },
   ]

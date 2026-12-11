@@ -148,6 +148,13 @@ function Origin({ message, done }: { message: ChatMessage; done: boolean }) {
       </p>
     )
   }
+  if (o.kind === 'safety') {
+    return (
+      <p className="mt-2 border-t border-line pt-2 text-[11px] text-muted">
+        <span className="rounded-full bg-clay-tint px-2 py-0.5 font-medium text-clay">Safety notice</span> fixed reply · no AI used
+      </p>
+    )
+  }
   if (o.kind === 'literature') {
     return (
       <div className="mt-2 space-y-1.5 border-t border-line pt-2 text-[11px] text-muted">

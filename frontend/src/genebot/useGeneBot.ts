@@ -3,6 +3,7 @@ import type { ChatMessage } from './llm/types'
 import { checkWebGPU } from './llm/support'
 import { WebLLMProvider } from './llm/webllm'
 import { projectAnswer } from './facts'
+import { MEDICAL_REPLY, isPersonalMedical } from './safety'
 import { buildMessages, buildRagMessages } from './prompt'
 import { citeBySimilarity, sentences, toCitation } from './rag/citations'
 import { embedSentences } from './rag/embedder'
@@ -134,6 +135,10 @@ export function useGeneBot() {
     const question = text.trim()
     if (!question || status.kind === 'thinking' || waiting) return
     const history: ChatMessage[] = [...messages, { role: 'user', content: question }]
+    if (isPersonalMedical(question)) {
+      setMessages([...history, { role: 'assistant', content: MEDICAL_REPLY, origin: { kind: 'safety' } }])
+      return
+    }
     // Questions about DeepGene are answered exactly from its result files: instant, no AI model needed.
     const topics = routeQuestion(question, { followUpToProject: messages.at(-1)?.origin?.kind === 'project' })
     if (topics.length > 0) {

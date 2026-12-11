@@ -7,6 +7,8 @@ export interface ChatMessage {
   /** Assistant answers only: where the answer came from (kept in the app, never sent to the model). */
   origin?:
     | { kind: 'project'; sources: string[] }
+    /** Fixed safety reply: the AI model was not used. */
+    | { kind: 'safety' }
     /** Grounded in retrieved passages; `quoted` = shown as quotes without the AI (quick mode). */
     | { kind: 'literature'; citations: Citation[]; removed: number; quoted?: boolean; unsupported?: number; total?: number }
     /** General AI answer; `noEvidence` = the library had nothing close enough. */
