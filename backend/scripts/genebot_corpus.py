@@ -21,6 +21,7 @@ from pathlib import Path
 import yaml
 
 from deepgene.genebot.corpus import (
+    book_chapters,
     chunk_paper,
     fetch,
     paper_record,
@@ -63,13 +64,22 @@ def main() -> None:
                 papers[paper.pmcid].topics.append(topic["id"])
                 kept += 1
                 continue
-            if sum(len(p) for _, p in paper.sections) < 3:
+            if sum(len(" ".join(p).split()) for _, p in paper.sections) < 1500:
                 skipped["no usable text"] += 1
                 continue
             paper.topics = [topic["id"]]
             papers[paper.pmcid] = paper
             kept += 1
         print(f"{topic['id']:<26} kept {kept:>3} (from {len(hits)} candidates)", flush=True)
+
+    # Open textbooks explain the basics that research papers take for granted.
+    for book in cfg.get("books", []):
+        n = 0
+        for chapter in book_chapters(book["accession"], book.get("chapters")):
+            chapter.topics = [book["topic"]]
+            papers[chapter.pmcid] = chapter
+            n += 1
+        print(f"{book['accession']:<26} kept {n:>3} chapters", flush=True)
 
     chunks = [c for p in papers.values() for c in chunk_paper(p)]
     with (out / "papers.jsonl").open("w") as f:

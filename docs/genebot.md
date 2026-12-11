@@ -52,10 +52,31 @@ array is simpler than either.)
 |---|---|---|
 | G1 | Design, `ChatProvider` interface, WebLLM provider in a worker, WebGPU check, dev test page | ✅ |
 | G2 | Project pipeline: fact functions over real result files, prediction-explanation input | ◐ project answers + router done; per-prediction input next |
-| G3 | Corpus collection (open-access only) and chunking in GitHub Actions | |
+| G3 | Corpus collection (open-access only) and chunking in GitHub Actions | ✅ |
 | G4 | Embeddings, static index, retrieval, citation checker | |
 | G5 | Router and grounded answers with `[S#]`/`[P#]` evidence | |
 | G6 | Conversations, follow-ups, suggestions, quick mode | |
 | G7 | Session-only PDF upload, safety tests (incl. prompt injection) | |
 | G8 | Evaluation set (~48 questions, 8 categories) and report | |
 | — | Chat widget on every page (opens ready to type, queues questions while loading) | ✅ early |
+
+## G3 — Scientific corpus
+
+Built by `backend/scripts/genebot_corpus.py` (logic in `backend/src/deepgene/genebot/corpus.py`)
+in the manual workflow **GeneBot corpus**; output is the `genebot-corpus` artifact.
+
+| Step | What happens | Why |
+|---|---|---|
+| Search | 12 PubMed Central searches (`backend/configs/genebot_corpus.yaml`), open access, English, 2010–2026, mostly reviews, off-topic areas excluded | PMC is NIH/NLM's archive of peer-reviewed full texts with machine-readable licences |
+| Rank | Up to 200 hits per topic ordered by NIH iCite **Relative Citation Ratio** | Plain keyword "relevance" picked many off-topic papers; RCR favours well-cited work, normalised by field and age |
+| Licence | Keep CC BY, CC BY-SA, CC0; skip NC/ND and unlicensed | Only text we may copy and show, with attribution |
+| Clean | Drop references, acknowledgements, funding, figures, tables, formulas and numeric citation marks; keep author-year citations | Passages read as normal prose |
+| Chunk | ~180 words, sentence boundaries, within one section, one sentence of overlap; at most 40 per paper | Fits the embedding model (512 tokens) and is short enough to quote |
+| Metadata | Every passage keeps PMCID → title, authors, journal, year, DOI, PMID, licence, URL | Citations come from stored metadata, never from the AI |
+
+Outputs: `papers.jsonl`, `chunks.jsonl`, `stats.json`, `SOURCES.md` (every paper with its licence).
+
+**Known limits.** Research reviews cover current science well but explain basics ("DNA vs RNA")
+less directly than textbooks; open textbooks (e.g. NCBI Bookshelf titles with reusable licences)
+are a possible later addition. Keyword searches still let a few specialised papers through;
+retrieval scores in G4 will show whether that matters.

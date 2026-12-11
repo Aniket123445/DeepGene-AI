@@ -1,29 +1,21 @@
 # GeneBot scientific corpus (Phase G3).
 # Each topic is a PubMed Central search. Only open-access articles whose licence allows
 # reuse (CC BY, CC BY-SA, CC0) are kept; everything else is skipped and counted.
-# Topics follow GeneBot's question categories (see docs/genebot.md).
+# Topics follow GeneBot's question categories (see docs/genebot.md). Editorials, comments,
+# letters, news and conference introductions are always excluded.
 
 papers_per_topic: 12
 # Search hits per topic that are ranked by citation impact (NIH iCite) before fetching.
 candidates: 200
 # Off-topic areas that keyword searches drift into (plants, microbes, animals, unrelated tools).
-exclude: 'plant[ti] OR plants[ti] OR drought[ti] OR crop[ti] OR crops[ti] OR arabidopsis[ti] OR bacteria[ti] OR bacterial[ti] OR mycobacterium[ti] OR tuberculosis[ti] OR virus[ti] OR viral[ti] OR covid-19[ti] OR sars-cov-2[ti] OR yeast[ti] OR veterinary[ti] OR canine[ti] OR bovine[ti] OR fish[ti] OR lectin[ti] OR lectins[ti] OR hadoop[ti] OR osteoarthritis[ti]'
+exclude: 'plant[ti] OR plants[ti] OR drought[ti] OR crop[ti] OR crops[ti] OR arabidopsis[ti] OR bacteria[ti] OR bacterial[ti] OR mycobacterium[ti] OR tuberculosis[ti] OR virus[ti] OR viral[ti] OR covid-19[ti] OR sars-cov-2[ti] OR yeast[ti] OR veterinary[ti] OR canine[ti] OR bovine[ti] OR fish[ti] OR lectin[ti] OR lectins[ti] OR hadoop[ti] OR osteoarthritis[ti] OR wheat[ti] OR rice[ti] OR maize[ti]'
 years: "2010:2026"
 
 topics:
-  - id: gene_expression
-    category: genetics
-    query: '("gene expression"[ti] OR "gene regulation"[ti] OR "transcriptional regulation"[ti]) AND (human[tiab] OR mammalian[tiab] OR disease[tiab] OR cancer[tiab])'
-  - id: dna_rna_protein
-    category: genetics
-    query: '("central dogma"[ti] OR "messenger RNA"[ti] OR "mRNA translation"[ti] OR "non-coding RNA"[ti] OR "noncoding RNA"[ti] OR "RNA splicing"[ti]) AND (human[tiab] OR mammalian[tiab] OR disease[tiab])'
   - id: transcriptomics
     category: bioinformatics
-    query: '("RNA-seq"[ti] OR "RNA sequencing"[ti] OR transcriptomics[ti]) AND (analysis[ti] OR guide[ti] OR review[ti] OR methods[ti])'
-  - id: bioinformatics_intro
-    category: bioinformatics
-    query: '(bioinformatics[ti] OR "computational biology"[ti]) AND (introduction[ti] OR primer[ti] OR beginners[ti] OR tutorial[ti] OR "getting started"[ti] OR "quick guide"[ti])'
-    reviews_only: false
+    # Bulk RNA-seq analysis (what TCGA expression data is), not spatial/single-cell methods.
+    query: '("RNA-seq"[ti] OR "RNA sequencing"[ti] OR "transcriptome analysis"[ti] OR "differential expression"[ti]) AND (analysis[ti] OR "best practices"[ti] OR guide[ti] OR workflow[ti] OR methods[ti] OR pipeline[ti] OR survey[ti]) NOT (spatial[ti] OR "single-cell"[ti] OR "single cell"[ti])'
   - id: cancer_biology
     category: cancer
     query: '("hallmarks of cancer"[ti] OR "cancer biology"[ti] OR "tumor heterogeneity"[ti] OR "tumour heterogeneity"[ti])'
@@ -52,3 +44,14 @@ topics:
     category: bioinformatics
     query: '("batch effect"[ti] OR "batch effects"[ti] OR "batch correction"[ti])'
     reviews_only: false
+
+# Open textbooks from the NCBI Bookshelf open-access subset, for the basics that research
+# papers take for granted. Each chapter's licence is checked like a paper's.
+# (Searching research papers for "gene expression" or "DNA/RNA basics" found only specialised
+# studies, so these replace those topics.)
+books:
+  - accession: NBK115563   # Understanding Genetics (Genetic Alliance), CC BY
+    topic: genetics_basics
+    chapters: [ch1, appa, appe, appf, appg, appi, appl, appm]   # genetics 101, inheritance, testing…
+  - accession: NBK585706   # Introduction to Epigenetics (Springer), CC BY 4.0
+    topic: gene_regulation

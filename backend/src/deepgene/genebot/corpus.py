@@ -11,8 +11,11 @@ peer-reviewed full texts, and states each article's licence in machine-readable 
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
+import tarfile
 import time
 import urllib.parse
 import urllib.request
@@ -22,6 +25,8 @@ from dataclasses import asdict, dataclass, field
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 ICITE = "https://icite.od.nih.gov/api/pubs"
+# NCBI Bookshelf open-access subset: official bulk download (the web pages have a bot check).
+LITARCH = "https://ftp.ncbi.nlm.nih.gov/pub/litarch"
 # NCBI asks automated clients to identify themselves; a generic tool name, no personal details.
 TOOL = "deepgene-genebot"
 XLINK = "{http://www.w3.org/1999/xlink}href"
@@ -47,6 +52,8 @@ _DROP_TAGS = {"table-wrap", "fig", "disp-formula", "inline-formula", "fn", "labe
 
 @dataclass
 class Paper:
+    """A paper or a book chapter. Book chapters use "NBK…/chapter" as their id."""
+
     pmcid: str
     title: str
     authors: list[str]
@@ -61,9 +68,12 @@ class Paper:
     # (section title, paragraphs)
     sections: list[tuple[str, list[str]]] = field(default_factory=list)
 
+    book: str | None = None
+
     def citation(self) -> str:
         names = ", ".join(self.authors[:3]) + (" et al." if len(self.authors) > 3 else "")
-        return f"{names} ({self.year}). {self.title}. {self.journal}."
+        where = f"In: {self.book}. {self.journal}" if self.book else self.journal
+        return f"{names} ({self.year}). {self.title}. {where}."
 
 
 @dataclass
@@ -193,6 +203,92 @@ def parse_article(article: ET.Element) -> Paper | None:
     )
 
 
+# ---------------------------------------------------------------- textbooks (NCBI Bookshelf)
+
+def _title(el: ET.Element | None) -> str:
+    return clean_text("".join(el.itertext())) if el is not None else ""
+
+
+def parse_book_chapter(root: ET.Element, accession: str) -> Paper | None:
+    """Turn one Bookshelf chapter file into a Paper, or None if not reusable.
+
+    Publishers lay chapters out in two ways: the chapter is the root <book-part>, or it is
+    a <book-part> nested inside it. Licences may be set per chapter or for the whole book.
+    """
+    part = next((bp for bp in root.iter("book-part") if bp.find("body") is not None), None)
+    if part is None:
+        return None
+    book_meta = root.find("book-meta")
+    part_meta = part.find("book-part-meta")
+    perms = (part_meta.find("permissions") if part_meta is not None else None)
+    lic = parse_license(perms if perms is not None else
+                        (book_meta.find("permissions") if book_meta is not None else None))
+    if lic is None or book_meta is None:
+        return None
+    title = _title(part_meta.find("title-group/title")) if part_meta is not None else ""
+    if not title:
+        title = _title(part.find("book-part-meta/title-group/title")) or _title(root.find(
+            "book-part-meta/title-group/title"))
+    book_title = _title(book_meta.find("book-title-group/book-title"))
+    subtitle = _title(book_meta.find("book-title-group/subtitle"))
+    contribs = (part_meta.findall("contrib-group/contrib") if part_meta is not None else []) \
+        or book_meta.findall("contrib-group/contrib")
+    authors = []
+    for c in contribs:
+        if c.get("contrib-type") not in (None, "author", "editor"):
+            continue
+        surname, given = c.findtext("name/surname"), c.findtext("name/given-names")
+        if surname:
+            authors.append(f"{surname} {''.join(w[0] for w in (given or '').split() if w)}".strip())
+        elif c.findtext("collab"):
+            authors.append(clean_text(c.findtext("collab") or ""))
+    year_text = (part_meta.findtext("pub-date/year") if part_meta is not None else None) \
+        or book_meta.findtext("pub-date/year")
+    part_ids = part_meta.findall("book-part-id") if part_meta is not None else []
+    doi = next((el.text for el in part_ids if el.get("book-part-id-type") == "doi"), None)
+    chapter_id = part.get("id") or (part_meta.findtext("book-part-id") if part_meta is not None
+                                    else None) or "chapter"
+    return Paper(
+        pmcid=f"{accession}/{chapter_id}",
+        title=title.title() if title.isupper() else title,
+        authors=authors,
+        journal=clean_text(book_meta.findtext("publisher/publisher-name") or ""),
+        year=int(year_text) if year_text and year_text.isdigit() else None,
+        doi=doi,
+        pmid=None,
+        license=lic[0],
+        license_url=lic[1],
+        url=f"https://www.ncbi.nlm.nih.gov/books/{accession}/",
+        book=f"{book_title}: {subtitle}" if subtitle else book_title,
+        sections=list(_sections(part.find("body"))),
+    )
+
+
+def book_chapters(accession: str, chapters: list[str] | None = None) -> Iterator[Paper]:
+    """Download one open-access Bookshelf book and yield its reusable chapters.
+
+    The archive is read in memory; nothing from it is written to disk or executed.
+    """
+    listing = _get("", {}, base=f"{LITARCH}/file_list.csv").decode("latin-1")
+    path = next((r["File"] for r in csv.DictReader(io.StringIO(listing))
+                 if r["Accession ID"] == accession), None)
+    if path is None:
+        raise ValueError(f"{accession} is not in the Bookshelf open-access subset")
+    data = _get("", {}, base=f"{LITARCH}/{path}")
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+        for member in tar.getmembers():
+            name = member.name.rsplit("/", 1)[-1]
+            if not member.isfile() or not name.endswith(".nxml"):
+                continue
+            if chapters is not None and name.removesuffix(".nxml") not in chapters:
+                continue
+            raw = tar.extractfile(member).read().decode("utf-8", errors="ignore")
+            raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw)  # no external DTDs are fetched
+            paper = parse_book_chapter(ET.fromstring(raw.encode()), accession)
+            if paper is not None and paper.sections:
+                yield paper
+
+
 # ---------------------------------------------------------------- chunking
 
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\"'])")
@@ -232,7 +328,7 @@ def _make_chunk(paper: Paper, section: str, sentences: list[str], index: int) ->
 
 def _get(endpoint: str, params: dict, retries: int = 4, base: str = EUTILS) -> bytes:
     query = urllib.parse.urlencode({**params, "tool": TOOL} if base == EUTILS else params)
-    url = f"{base}/{endpoint}?{query}" if endpoint else f"{base}?{query}"
+    url = f"{base}/{endpoint}?{query}" if endpoint else (f"{base}?{query}" if query else base)
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(url, timeout=60) as resp:  # noqa: S310 (fixed NCBI host)
@@ -244,10 +340,14 @@ def _get(endpoint: str, params: dict, retries: int = 4, base: str = EUTILS) -> b
     raise RuntimeError("unreachable")
 
 
+# Article types that are not explanatory text.
+NOT_CONTENT = ('editorial[pt] OR comment[pt] OR letter[pt] OR news[pt] OR '
+               '"introductory journal article"[pt] OR congress[pt] OR "comment on"[ti]')
+
+
 def search(query: str, years: str, reviews_only: bool, retmax: int, exclude: str = "") -> list[str]:
     term = f'({query}) AND "open access"[filter] AND english[lang] AND {years}[pdat]'
-    if exclude:
-        term += f" NOT ({exclude})"
+    term += f" NOT ({NOT_CONTENT}{' OR ' + exclude if exclude else ''})"
     if reviews_only:
         term += " AND review[pt]"
     data = json.loads(_get("esearch.fcgi", {"db": "pmc", "term": term, "retmax": retmax,

@@ -129,3 +129,59 @@ def test_nested_sections_keep_their_path():
             + "Reads were aligned. " * 30 + "</p></sec></sec>")
     paper = parse_article(article(CC_BY, body))
     assert ("Methods › RNA-seq") in [t for t, _ in paper.sections]
+
+
+def _book(chapter_inside: bool, license_xml: str = CC_BY) -> ET.Element:
+    body = ("<body><sec><title>Genes</title><p>" + "DNA is copied into RNA. " * 40
+            + "</p></sec></body>")
+    meta = (f"<book-meta><book-title-group><book-title>Understanding Genetics</book-title>"
+            f"<subtitle>A Guide</subtitle></book-title-group>"
+            f"<contrib-group><contrib contrib-type='author'><collab>Genetic Alliance</collab>"
+            f"</contrib></contrib-group><publisher><publisher-name>Genetic Alliance"
+            f"</publisher-name></publisher><pub-date><year>2009</year></pub-date>"
+            f"<permissions>{license_xml}</permissions></book-meta>")
+    title = ("<book-part-meta><title-group><title>GENETICS 101</title></title-group>"
+             "</book-part-meta>")
+    if chapter_inside:
+        xml = f"<book-part>{meta}<book-part id='ch1'>{title}{body}</book-part></book-part>"
+    else:
+        xml = f"<book-part id='ch1'>{meta}{title}{body}</book-part>"
+    return ET.fromstring(xml)
+
+
+def test_parses_book_chapters_in_both_layouts():
+    from deepgene.genebot.corpus import parse_book_chapter
+
+    for inside in (False, True):
+        ch = parse_book_chapter(_book(inside), "NBK1")
+        assert ch.pmcid == "NBK1/ch1"
+        assert ch.title == "Genetics 101"
+        assert ch.book == "Understanding Genetics: A Guide"
+        assert ch.citation() == ("Genetic Alliance (2009). Genetics 101. "
+                                 "In: Understanding Genetics: A Guide. Genetic Alliance.")
+        assert ch.url == "https://www.ncbi.nlm.nih.gov/books/NBK1/"
+        assert ch.sections[0][0] == "Genes"
+
+
+def test_rejects_book_chapters_without_a_reuse_licence():
+    from deepgene.genebot.corpus import parse_book_chapter
+
+    closed = "<copyright-statement>© Publisher. All rights reserved.</copyright-statement>"
+    assert parse_book_chapter(_book(False, closed), "NBK1") is None
+
+
+def test_search_always_excludes_editorials_and_comments(monkeypatch):
+    import json
+
+    from deepgene.genebot import corpus
+
+    seen = {}
+
+    def fake_get(endpoint, params, retries=4, base=corpus.EUTILS):
+        seen["term"] = params["term"]
+        return json.dumps({"esearchresult": {"idlist": ["1"]}}).encode()
+
+    monkeypatch.setattr(corpus, "_get", fake_get)
+    assert corpus.search("genes[ti]", "2010:2026", True, 5, "plant[ti]") == ["1"]
+    assert "editorial[pt]" in seen["term"] and "plant[ti]" in seen["term"]
+    assert "review[pt]" in seen["term"]
