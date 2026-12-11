@@ -1,4 +1,4 @@
-# Phase 12: build the website and publish it on GitHub Pages (free).
+# Phase 12: GitHub Pages now only redirects to the main site on Vercel (vercel.json).
 # The trained network runs in the visitor's browser (frontend/public/model, exported
 # and verified by export-web-model.yml), so no server is needed.
 name: Deploy website
@@ -21,28 +21,30 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm test
-      - name: Build
-        env:
-          VITE_BASE: /${{ github.event.repository.name }}/
+      - name: Build redirect site
+        # The website now lives on Vercel. Pages only forwards visitors (keeping the page path),
+        # so the GeneBot model is downloaded and stored for one address only.
         run: |
-          npx vite build
-          # Single-page app on Pages: unknown paths fall back to the app, which routes them.
+          mkdir -p dist
+          cat > dist/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en"><head><meta charset="utf-8">
+          <title>DeepGene AI has moved</title>
+          <meta name="robots" content="noindex">
+          <link rel="canonical" href="https://deep-gene-ai.vercel.app/">
+          <script>
+            var p = location.pathname.replace(/^\/DeepGene-AI/, '') || '/';
+            location.replace('https://deep-gene-ai.vercel.app' + p + location.search + location.hash);
+          </script>
+          <meta http-equiv="refresh" content="0; url=https://deep-gene-ai.vercel.app/">
+          </head><body><p>DeepGene AI has moved to <a href="https://deep-gene-ai.vercel.app/">deep-gene-ai.vercel.app</a>.</p></body></html>
+          HTML
           cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: frontend/dist
+          path: dist
 
   deploy:
     needs: build

@@ -1,6 +1,6 @@
 # Deployment (Phase 12)
 
-**Live site: https://aniket123445.github.io/DeepGene-AI/** — free, no server, no sleep.
+**Live site: https://deep-gene-ai.vercel.app/** — free, no server, no sleep.
 
 ## Why the model runs in the browser
 The plan was GitHub Pages (website) + a free Hugging Face Docker Space (FastAPI + TensorFlow).

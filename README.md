@@ -7,7 +7,7 @@ FastAPI backend.
 > ⚠️ **Educational and research project only. Not a medical diagnostic tool.**
 
 ## Status
-✅ All 12 phases complete · **Live: https://aniket123445.github.io/DeepGene-AI/** (the model runs in your browser) ([testing](docs/testing.md), [API](docs/api.md) · [Frontend](docs/frontend.md) · [Deployment](docs/deployment.md), [test results](docs/evaluation.md), [experiments](docs/experiments.md)) ([dataset card](docs/dataset_card.md), [preprocessing](docs/preprocessing.md), [NN theory](docs/neural_network_theory.md)).
+✅ All 12 phases complete · **Live: https://deep-gene-ai.vercel.app/** (the model runs in your browser) ([testing](docs/testing.md), [API](docs/api.md) · [Frontend](docs/frontend.md) · [Deployment](docs/deployment.md), [test results](docs/evaluation.md), [experiments](docs/experiments.md)) ([dataset card](docs/dataset_card.md), [preprocessing](docs/preprocessing.md), [NN theory](docs/neural_network_theory.md)).
 
 [![CI](https://github.com/Aniket123445/DeepGene-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Aniket123445/DeepGene-AI/actions/workflows/ci.yml)
 

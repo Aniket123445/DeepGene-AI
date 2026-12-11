@@ -21,6 +21,10 @@ export class WebLLMProvider implements ChatProvider {
 
   async load(onProgress?: (p: LoadProgress) => void) {
     if (this.engine) return
+    // Ask the browser to keep the ~810 MB model permanently. Without this, site storage is
+    // "best effort": the browser may delete it when disk space is low, forcing a re-download.
+    // Chrome grants it silently to sites you use; Firefox may show a prompt; failures are harmless.
+    void navigator.storage?.persist?.().catch(() => false)
     // Imported on demand: the library is only downloaded when someone opens GeneBot.
     const { CreateWebWorkerMLCEngine } = await import('@mlc-ai/web-llm')
     this.worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
