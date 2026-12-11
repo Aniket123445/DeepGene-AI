@@ -15,7 +15,8 @@ export default function GeneBotPanel({ onClose }: { onClose: () => void }) {
   const thinking = status.kind === 'thinking'
   const loading = status.kind === 'loading'
   const busy = thinking || waiting
-  const canType = status.kind !== 'unsupported'
+  // Without WebGPU GeneBot still answers: DeepGene facts, and quotes from its sources.
+  const canType = true
 
   useEffect(() => { const el = scroller.current; if (el) el.scrollTop = el.scrollHeight }, [messages])
   useEffect(() => { input.current?.focus() }, [])
@@ -91,7 +92,9 @@ export default function GeneBotPanel({ onClose }: { onClose: () => void }) {
           ),
         )}
         {status.kind === 'unsupported' && (
-          <p role="alert" className="rounded-lg bg-clay-tint px-3 py-2 text-[13px] text-ink">{status.reason} GeneBot needs WebGPU: try a recent Chrome, Edge or Safari on a laptop or desktop.</p>
+          <p role="alert" className="rounded-lg bg-clay-tint px-3 py-2 text-[13px] text-ink">
+            <strong>Quick mode.</strong> {status.reason} The AI model needs WebGPU (a recent Chrome, Edge or Safari on a laptop or desktop), so here GeneBot answers DeepGene questions and quotes its sources without an AI summary.
+          </p>
         )}
         {status.kind === 'error' && (
           <p role="alert" className="rounded-lg bg-clay-tint px-3 py-2 text-[13px] text-ink">
@@ -128,7 +131,7 @@ export default function GeneBotPanel({ onClose }: { onClose: () => void }) {
             <button type="submit" disabled={!canType || busy || !draft.trim()} className="grid h-9 w-9 place-items-center rounded-full bg-forest text-paper transition disabled:opacity-40" aria-label="Send"><IconSend2 size={17} /></button>
           )}
         </div>
-        <p className="mt-2 text-center text-[10.5px] text-faint">Educational preview · can make mistakes · not medical advice · no paper citations yet</p>
+        <p className="mt-2 text-center text-[10.5px] text-faint">Educational preview · can make mistakes · not medical advice · sources cited where found</p>
       </form>
     </section>
   )
@@ -136,14 +139,41 @@ export default function GeneBotPanel({ onClose }: { onClose: () => void }) {
 
 function Origin({ message, done }: { message: ChatMessage; done: boolean }) {
   if (!done || !message.origin) return null
-  return message.origin.kind === 'project' ? (
-    <p className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[11px] text-muted">
-      <span className="rounded-full bg-tint px-2 py-0.5 font-medium text-forest">DeepGene results</span>
-      {message.origin.sources.join(' · ')}
-    </p>
-  ) : (
+  const o = message.origin
+  if (o.kind === 'project') {
+    return (
+      <p className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-line pt-2 text-[11px] text-muted">
+        <span className="rounded-full bg-tint px-2 py-0.5 font-medium text-forest">DeepGene results</span>
+        {o.sources.join(' · ')}
+      </p>
+    )
+  }
+  if (o.kind === 'literature') {
+    return (
+      <div className="mt-2 space-y-1.5 border-t border-line pt-2 text-[11px] text-muted">
+        <p className="flex flex-wrap items-center gap-1.5">
+          <span className="rounded-full bg-tint px-2 py-0.5 font-medium text-forest">{o.quoted ? 'Quoted from sources' : 'Answer from sources'}</span>
+          {o.quoted ? 'no AI summary' : o.citations.length === 0 ? 'no sentence matched a source closely · treat with care' : 'AI summary · citations matched to sentences by GeneBot · may contain mistakes'}
+        </p>
+        {o.citations.length > 0 && (
+          <ol className="space-y-1.5">
+            {o.citations.map((c) => (
+              <li key={c.n} className="leading-snug">
+                <span className="font-mono text-forest">[{c.n}]</span>{' '}
+                <a href={c.url} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-line-strong underline-offset-2 hover:decoration-forest">{c.title}</a>
+                <span className="block pl-5 text-faint">{c.detail} · {c.license}{c.credit ? ` · ${c.credit}` : ''}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+        {!!o.unsupported && o.citations.length > 0 && <p className="text-clay">{o.unsupported} of {o.total} sentences matched no source closely and have no citation.</p>}
+      </div>
+    )
+  }
+  return (
     <p className="mt-2 border-t border-line pt-2 text-[11px] text-faint">
-      <span className="rounded-full bg-clay-tint px-2 py-0.5 font-medium text-clay">AI explanation</span> general knowledge, no sources · may contain mistakes
+      <span className="rounded-full bg-clay-tint px-2 py-0.5 font-medium text-clay">AI explanation</span>{' '}
+      {o.noEvidence ? 'no matching sources found · general knowledge, may contain mistakes' : 'general knowledge, no sources · may contain mistakes'}
     </p>
   )
 }

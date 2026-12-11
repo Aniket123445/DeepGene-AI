@@ -3,7 +3,10 @@ import type { ChatMessage } from './llm/types'
 import { checkWebGPU } from './llm/support'
 import { WebLLMProvider } from './llm/webllm'
 import { projectAnswer } from './facts'
-import { buildMessages } from './prompt'
+import { buildMessages, buildRagMessages } from './prompt'
+import { citeBySimilarity, sentences, toCitation } from './rag/citations'
+import { embedSentences } from './rag/embedder'
+import { retrieve, type Retrieval } from './rag/retrieve'
 import { routeQuestion } from './router'
 
 export type BotStatus =
@@ -50,19 +53,54 @@ export function useGeneBot() {
   // A question asked before the model finished loading: answered as soon as it is ready.
   const [waiting, setWaiting] = useState(false)
   const abort = useRef<AbortController | null>(null)
-  const pending = useRef<ChatMessage[] | null>(null)
+  const pending = useRef<{ history: ChatMessage[]; found: Promise<Retrieval | null> } | null>(null)
 
   // The conversation stays only in this browser tab and is gone when it closes.
   useEffect(() => { sessionStorage.setItem(STORE, JSON.stringify(messages)) }, [messages])
 
-  const answer = useCallback(async (history: ChatMessage[]) => {
-    if (!provider) return
-    setMessages([...history, { role: 'assistant', content: '', origin: { kind: 'model' } }])
+  const update = (patch: Partial<ChatMessage>) =>
+    setMessages((m) => [...m.slice(0, -1), { ...m.at(-1)!, ...patch }])
+
+  /**
+   * Science questions: search the library, then answer from the passages with checked
+   * citations. If nothing in the library is close enough, give a clearly labelled general
+   * answer instead. Without WebGPU (quick mode), show the best passages as quotes.
+   */
+  const answer = useCallback(async (history: ChatMessage[], found: Promise<Retrieval | null>) => {
     setStatus({ kind: 'thinking' })
+    const retrieval = await found
     abort.current = new AbortController()
+    if (!provider) {
+      // Quick mode: no AI on this device, so quote the sources directly.
+      if (retrieval?.enough) {
+        const hits = retrieval.hits.slice(0, 2)
+        const citations = hits.map((h, i) => toCitation(h, i + 1))
+        update({
+          content: ['No AI model on this device, so here is what GeneBot\'s sources say:', '',
+            ...citations.map((c) => `**${c.title}:** "${c.quote}" [${c.n}]`)].join('\n\n'),
+          origin: { kind: 'literature', citations, removed: 0, quoted: true },
+        })
+      } else {
+        update({ content: "I couldn't find this in GeneBot's sources, and this device can't run the AI model for a general answer.", origin: { kind: 'model', noEvidence: true } })
+      }
+      setStatus(lastStatus)
+      return
+    }
+    const grounded = retrieval?.enough === true
+    const messages = grounded ? buildRagMessages(history, retrieval!.hits) : buildMessages(history)
+    update({ content: '', origin: grounded ? { kind: 'literature', citations: [], removed: 0 } : { kind: 'model', noEvidence: retrieval !== null } })
     try {
-      for await (const piece of provider.generate(buildMessages(history), { signal: abort.current.signal })) {
-        setMessages((m) => [...m.slice(0, -1), { ...m.at(-1)!, content: m.at(-1)!.content + piece }])
+      let text = ''
+      for await (const piece of provider.generate(messages, { signal: abort.current.signal })) {
+        text += piece
+        update({ content: text })
+      }
+      if (grounded) {
+        const r = retrieval!
+        const clean = text.replace(/\[(?:S|Source\s*)?\d+(?:\s*[,;]\s*S?\d+)*\]/gi, '')
+        const vecs = await embedSentences(sentences(clean), r.model, r.dtype)
+        const cited = citeBySimilarity(text, r.hits, vecs)
+        update({ content: cited.text, origin: { kind: 'literature', citations: cited.citations, removed: 0, unsupported: cited.unsupported, total: cited.total } })
       }
       setStatus({ kind: 'ready' })
     } catch (e) {
@@ -77,11 +115,11 @@ export function useGeneBot() {
       setStatus(next)
       const queued = pending.current
       if (!queued) return
-      if (next.kind === 'ready') {
+      if (next.kind === 'ready' || next.kind === 'unsupported') {
         pending.current = null
         setWaiting(false)
-        void answer(queued)
-      } else if (next.kind === 'unsupported' || next.kind === 'error') {
+        void answer(queued.history, queued.found)
+      } else if (next.kind === 'error') {
         pending.current = null
         setWaiting(false)
         setMessages((m) => m.slice(0, -1))
@@ -103,9 +141,11 @@ export function useGeneBot() {
       setMessages([...history, { role: 'assistant', content: answerText, origin: { kind: 'project', sources } }])
       return
     }
-    if (provider) { void answer(history); return }
+    // Search starts at once, in parallel with the AI model still loading.
+    const found = retrieve(question, messages).catch(() => null)
     setMessages([...history, { role: 'assistant', content: '' }])
-    pending.current = history
+    if (provider || status.kind === 'unsupported') { void answer(history, found); return }
+    pending.current = { history, found }
     setWaiting(true)
   }, [messages, status.kind, waiting, answer])
 

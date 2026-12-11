@@ -87,6 +87,6 @@ describe('GeneBot widget', () => {
     expect(screen.queryByRole('button', { name: 'Start GeneBot' })).toBeNull()
     expect(screen.getByText(/Hi, I'm GeneBot/)).toBeInTheDocument()
     // jsdom has no WebGPU, so GeneBot explains why instead of failing silently.
-    expect(await screen.findByRole('alert')).toHaveTextContent('GeneBot needs WebGPU')
+    expect(await screen.findByRole('alert')).toHaveTextContent('Quick mode')
   })
 })
