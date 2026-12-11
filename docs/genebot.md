@@ -76,7 +76,15 @@ in the manual workflow **GeneBot corpus**; output is the `genebot-corpus` artifa
 
 Outputs: `papers.jsonl`, `chunks.jsonl`, `stats.json`, `SOURCES.md` (every paper with its licence).
 
-**Known limits.** Research reviews cover current science well but explain basics ("DNA vs RNA")
-less directly than textbooks; open textbooks (e.g. NCBI Bookshelf titles with reusable licences)
-are a possible later addition. Keyword searches still let a few specialised papers through;
+**Sources (after review).** Nine paper topics (12 papers each), plus:
+- *Introduction to Epigenetics* (Springer, CC BY 4.0, NCBI Bookshelf open-access subset): how gene expression is regulated.
+- *Help Me Understand Genetics* (MedlinePlus, NLM): public-domain beginner pages on DNA, genes,
+  proteins, mutations and inheritance, credited "Source: MedlinePlus, National Library of Medicine".
+
+Searches for basics in research papers found only specialised studies, and editorials and
+conference introductions crept in, so those topics were replaced by the two sources above and
+article types without explanatory text are excluded. *Understanding Genetics* (Genetic Alliance)
+looked suitable, but its machine-readable licence is CC BY-ND, so it is not used.
+
+**Known limits.** Keyword searches still let a few specialised papers through;
 retrieval scores in G4 will show whether that matters.

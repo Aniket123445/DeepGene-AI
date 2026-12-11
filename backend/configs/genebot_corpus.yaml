@@ -47,12 +47,10 @@ topics:
 
 # Open textbooks from the NCBI Bookshelf open-access subset, for the basics that research
 # papers take for granted. Each chapter's licence is checked like a paper's.
+# (Understanding Genetics, NBK115563, was checked and is CC BY-ND, so it is not used.)
 # (Searching research papers for "gene expression" or "DNA/RNA basics" found only specialised
 # studies, so these replace those topics.)
 books:
-  - accession: NBK115563   # Understanding Genetics (Genetic Alliance), CC BY
-    topic: genetics_basics
-    chapters: [ch1, appa, appe, appf, appg, appi, appl, appm]   # genetics 101, inheritance, testing…
   - accession: NBK585706   # Introduction to Epigenetics (Springer), CC BY 4.0
     topic: gene_regulation
 
