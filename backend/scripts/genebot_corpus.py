@@ -24,6 +24,7 @@ from deepgene.genebot.corpus import (
     book_chapters,
     chunk_paper,
     fetch,
+    medlineplus_pages,
     paper_record,
     parse_article,
     rank_by_citations,
@@ -81,6 +82,15 @@ def main() -> None:
             n += 1
         print(f"{book['accession']:<26} kept {n:>3} chapters", flush=True)
 
+    # NIH/NLM's beginner handbook (public domain) for "what is DNA / a gene" questions.
+    if mp := cfg.get("medlineplus"):
+        n = 0
+        for page in medlineplus_pages(mp["sections"]):
+            page.topics = [mp["topic"]]
+            papers[page.pmcid] = page
+            n += 1
+        print(f"{'MedlinePlus Genetics':<26} kept {n:>3} pages", flush=True)
+
     chunks = [c for p in papers.values() for c in chunk_paper(p)]
     with (out / "papers.jsonl").open("w") as f:
         for p in papers.values():
@@ -107,11 +117,13 @@ def main() -> None:
     (out / "stats.json").write_text(json.dumps(stats, indent=2))
     lines = [
         "# GeneBot sources", "",
-        "Open-access articles from PubMed Central used by GeneBot, with their licences.", "",
+        "Open-access articles (PubMed Central), open textbooks (NCBI Bookshelf) and the",
+        "MedlinePlus Genetics handbook used by GeneBot, with their licences.", "",
     ]
     for p in sorted(papers.values(), key=lambda p: (-(p.year or 0), p.title)):
         doi = f" https://doi.org/{p.doi}" if p.doi else ""
-        lines.append(f"- {p.citation()}{doi} · {p.pmcid} · {p.license}")
+        credit = f" · {p.credit}" if p.credit else ""
+        lines.append(f"- {p.citation()}{doi} · {p.pmcid} · {p.license}{credit} · {p.url}")
     (out / "SOURCES.md").write_text("\n".join(lines) + "\n")
     print(json.dumps(stats, indent=2))
 

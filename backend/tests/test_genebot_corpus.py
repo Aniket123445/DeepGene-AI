@@ -185,3 +185,39 @@ def test_search_always_excludes_editorials_and_comments(monkeypatch):
     assert corpus.search("genes[ti]", "2010:2026", True, 5, "plant[ti]") == ["1"]
     assert "editorial[pt]" in seen["term"] and "plant[ti]" in seen["term"]
     assert "review[pt]" in seen["term"]
+
+
+PAGE = """<html><nav><p>Menu</p></nav><h1 class="t">What is DNA?</h1>
+<p>To use the sharing features on this page, please enable JavaScript.</p>
+<p>DNA, or deoxyribonucleic acid, is the hereditary material in humans.</p>
+<p>The information in DNA is stored as a code made up of four chemical bases.</p>
+<h2>How is DNA copied?</h2><p>DNA can replicate, or make copies of itself.</p>
+<h2>For more information about DNA:</h2><p>NHGRI provides a fact sheet.</p>
+<h2>Topics in the Cells and DNA chapter</h2><li>What is a cell?</li>
+<p>Other chapters in Help Me Understand Genetics</p><script>var x="<p>no</p>"</script></html>"""
+
+
+def test_parses_medlineplus_article_text_only():
+    from deepgene.genebot.corpus import MEDLINEPLUS_CREDIT, parse_medlineplus_page
+
+    url = "https://medlineplus.gov/genetics/understanding/basics/dna"
+    page = parse_medlineplus_page(PAGE, url)
+    assert page.pmcid == "MPG/basics/dna" and page.title == "What is DNA?"
+    assert page.sections == [
+        ("What is DNA?", ["DNA, or deoxyribonucleic acid, is the hereditary material in humans.",
+                          "The information in DNA is stored as a code made up of four chemical "
+                          "bases."]),
+        ("How is DNA copied?", ["DNA can replicate, or make copies of itself."]),
+    ]
+    assert page.credit == MEDLINEPLUS_CREDIT and page.license.startswith("Public domain")
+    assert page.citation() == ("MedlinePlus Genetics. What is DNA?. In: Help Me Understand "
+                               "Genetics. National Library of Medicine.")
+
+
+def test_picks_handbook_pages_from_chosen_chapters_only():
+    from deepgene.genebot.corpus import handbook_urls
+
+    base = "https://medlineplus.gov/genetics/understanding/"
+    index = "".join(f"<url>{base}{p}</url>" for p in
+                    ["basics", "basics/dna", "basics/gene", "therapy/genetherapy", "basics/dna"])
+    assert handbook_urls(index, ["basics"]) == [base + "basics/dna", base + "basics/gene"]

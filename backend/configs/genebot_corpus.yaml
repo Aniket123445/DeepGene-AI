@@ -55,3 +55,11 @@ books:
     chapters: [ch1, appa, appe, appf, appg, appi, appl, appm]   # genetics 101, inheritance, testing…
   - accession: NBK585706   # Introduction to Epigenetics (Springer), CC BY 4.0
     topic: gene_regulation
+
+# MedlinePlus Genetics "Help Me Understand Genetics" (US National Library of Medicine): a
+# public-domain beginner handbook, credited as "Source: MedlinePlus, National Library of
+# Medicine". Chapters on consultation, consumer testing, therapy and traits are left out
+# (medical advice or off-topic for GeneBot).
+medlineplus:
+  topic: genetics_basics
+  sections: [basics, howgeneswork, mutationsanddisorders, inheritance, genomicresearch, precisionmedicine]

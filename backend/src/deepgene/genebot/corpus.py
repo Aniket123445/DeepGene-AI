@@ -12,6 +12,7 @@ peer-reviewed full texts, and states each article's licence in machine-readable 
 from __future__ import annotations
 
 import csv
+import html
 import io
 import json
 import re
@@ -69,11 +70,14 @@ class Paper:
     sections: list[tuple[str, list[str]]] = field(default_factory=list)
 
     book: str | None = None
+    # Attribution the source asks for, shown with every passage (e.g. MedlinePlus).
+    credit: str | None = None
 
     def citation(self) -> str:
         names = ", ".join(self.authors[:3]) + (" et al." if len(self.authors) > 3 else "")
         where = f"In: {self.book}. {self.journal}" if self.book else self.journal
-        return f"{names} ({self.year}). {self.title}. {where}."
+        year = f" ({self.year})" if self.year else ""
+        return f"{names}{year}. {self.title}. {where}."
 
 
 @dataclass
@@ -287,6 +291,82 @@ def book_chapters(accession: str, chapters: list[str] | None = None) -> Iterator
             paper = parse_book_chapter(ET.fromstring(raw.encode()), accession)
             if paper is not None and paper.sections:
                 yield paper
+
+
+# ---------------------------------------------------------------- MedlinePlus Genetics (NIH/NLM)
+
+MEDLINEPLUS_INDEX = "https://medlineplus.gov/download/TopicIndex.xml"
+MEDLINEPLUS_TERMS = "https://medlineplus.gov/about/using/usingcontent/"
+# NLM asks re-users to credit MedlinePlus with this phrase.
+MEDLINEPLUS_CREDIT = "Source: MedlinePlus, National Library of Medicine"
+_HANDBOOK = re.compile(r"https://medlineplus\.gov/genetics/understanding/([a-z]+)/[a-z]+")
+_END = re.compile(r"^(for more information|topics in|other chapters)", re.I)
+
+
+def handbook_urls(index_xml: str, sections: list[str]) -> list[str]:
+    """Help Me Understand Genetics pages in the chosen chapters, from NLM's index."""
+    urls = {m.group(0) for m in _HANDBOOK.finditer(index_xml) if m.group(1) in sections}
+    return sorted(urls)
+
+
+def parse_medlineplus_page(page: str, url: str) -> Paper | None:
+    """Turn a Help Me Understand Genetics page into a Paper.
+
+    The handbook is a US government work in the public domain (see MEDLINEPLUS_TERMS).
+    Only the article text is kept: from the title to the first "For more information",
+    "Topics in this chapter" or "Other chapters" heading (link lists and site navigation).
+    """
+    start = page.find("<h1")
+    if start < 0:
+        return None
+    body = re.sub(r"<script.*?</script>|<style.*?</style>", "", page[start:], flags=re.S)
+    title, sections, current, heading = "", [], [], ""
+    for tag, inner in re.findall(r"<(h[1-3]|p)\b[^>]*>(.*?)</\1>", body, re.S):
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", inner)))
+        if not text:
+            continue
+        if tag == "h1":
+            title = title or text
+            continue
+        if tag in ("h2", "h3"):
+            if _END.match(text):
+                break
+            if current:
+                sections.append((heading or title, current))
+            heading, current = text, []
+            continue
+        if not text.lower().startswith("to use the sharing features"):
+            current.append(text)
+    if current:
+        sections.append((heading or title, current))
+    if not title or not sections:
+        return None
+    slug = url.rstrip("/").split("/understanding/")[-1]
+    return Paper(
+        pmcid=f"MPG/{slug}",
+        title=title,
+        authors=["MedlinePlus Genetics"],
+        journal="National Library of Medicine",
+        year=None,
+        doi=None,
+        pmid=None,
+        license="Public domain (US government work)",
+        license_url=MEDLINEPLUS_TERMS,
+        url=url,
+        book="Help Me Understand Genetics",
+        credit=MEDLINEPLUS_CREDIT,
+        sections=sections,
+    )
+
+
+def medlineplus_pages(sections: list[str], pause: float = 0.5) -> Iterator[Paper]:
+    index = _get("", {}, base=MEDLINEPLUS_INDEX).decode("utf-8", errors="ignore")
+    for url in handbook_urls(index, sections):
+        page = _get("", {}, base=url).decode("utf-8", errors="ignore")
+        paper = parse_medlineplus_page(page, url)
+        if paper is not None:
+            yield paper
+        time.sleep(pause)
 
 
 # ---------------------------------------------------------------- chunking
