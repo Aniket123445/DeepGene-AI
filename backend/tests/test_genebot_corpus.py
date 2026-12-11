@@ -1,0 +1,131 @@
+"""GeneBot corpus pipeline: licence filtering, text cleaning and chunking (no network)."""
+
+import xml.etree.ElementTree as ET
+
+from deepgene.genebot.corpus import chunk_paper, clean_text, parse_article, parse_license
+
+ALI = 'xmlns:ali="http://www.niso.org/schemas/ali/1.0/"'
+XL = 'xmlns:xlink="http://www.w3.org/1999/xlink"'
+
+
+def author(surname: str, given: str) -> str:
+    return (f'<contrib contrib-type="author"><name><surname>{surname}</surname>'
+            f"<given-names>{given}</given-names></name></contrib>")
+
+
+def article(license_xml: str, body: str = "") -> ET.Element:
+    sentence = "Gene expression is the process by which information in a gene is used. "
+    body = body or (
+        f"<sec><title>Introduction</title><p>{sentence * 30}See earlier work "
+        f'<xref ref-type="bibr" rid="b1">[1]</xref>.</p></sec>'
+        f"<sec><title>References</title><p>{sentence * 10}</p></sec>"
+        f"<sec><title>Acknowledgements</title><p>We thank everyone.</p></sec>"
+    )
+    xml = f"""<article {XL}><front>
+      <journal-meta><journal-title-group><journal-title>BMC Test</journal-title>
+      </journal-title-group></journal-meta>
+      <article-meta>
+        <article-id pub-id-type="pmcid">PMC123</article-id>
+        <article-id pub-id-type="pmid">999</article-id>
+        <article-id pub-id-type="doi">10.1/x</article-id>
+        <title-group><article-title>A study of <italic>genes</italic></article-title></title-group>
+        <contrib-group>
+          {author("Smith", "Anna B")}
+          {author("Lee", "C")}
+          {author("Wu", "D")}
+          {author("Roy", "E")}
+        </contrib-group>
+        <pub-date><year>2021</year></pub-date>
+        <permissions>{license_xml}</permissions>
+        <abstract><p>Short abstract about genes.</p></abstract>
+      </article-meta></front><body>{body}</body></article>"""
+    return ET.fromstring(xml)
+
+
+CC_BY = (f"<license><ali:license_ref {ALI}>"
+         "https://creativecommons.org/licenses/by/4.0/</ali:license_ref></license>")
+
+
+def test_accepts_cc_by_and_cc0():
+    assert parse_license(ET.fromstring(f"<permissions>{CC_BY}</permissions>"))[0] == "CC BY 4.0"
+    cc0 = (f'<permissions {XL}><license '
+           'xlink:href="https://creativecommons.org/publicdomain/zero/1.0/"/></permissions>')
+    assert parse_license(ET.fromstring(cc0))[0] == "CC0"
+
+
+def test_rejects_non_commercial_no_derivatives_and_missing_licences():
+    nc = (f"<permissions><license><ali:license_ref {ALI}>"
+          "https://creativecommons.org/licenses/by-nc-nd/4.0/</ali:license_ref></license></permissions>")
+    assert parse_license(ET.fromstring(nc)) is None
+    closed = ("<permissions><copyright-statement>All rights reserved"
+              "</copyright-statement></permissions>")
+    assert parse_license(ET.fromstring(closed)) is None
+    assert parse_license(None) is None
+    assert parse_article(article("<copyright-statement>© Publisher</copyright-statement>")) is None
+
+
+def test_parses_citation_details():
+    paper = parse_article(article(CC_BY))
+    assert paper.pmcid == "PMC123" and paper.pmid == "999" and paper.doi == "10.1/x"
+    assert paper.title == "A study of genes"
+    assert paper.authors[0] == "Smith AB"
+    assert paper.year == 2021 and paper.journal == "BMC Test"
+    assert paper.citation() == "Smith AB, Lee C, Wu D et al. (2021). A study of genes. BMC Test."
+    assert paper.url == "https://pmc.ncbi.nlm.nih.gov/articles/PMC123/"
+
+
+def test_drops_references_acknowledgements_and_citation_marks():
+    paper = parse_article(article(CC_BY))
+    titles = [t for t, _ in paper.sections]
+    assert titles == ["Abstract", "Introduction"]
+    assert paper.sections[1][1][0].endswith("See earlier work.")
+
+
+def test_keeps_author_year_citations_but_drops_numeric_ones():
+    body = ('<sec><title>Intro</title><p>As <xref ref-type="bibr">Smith et al.</xref> showed '
+            'in mice <xref ref-type="bibr">[3–5]</xref>, genes matter. ' + "More text here. " * 20
+            + "</p></sec>")
+    text = parse_article(article(CC_BY, body)).sections[1][1][0]
+    assert text.startswith("As Smith et al. showed in mice, genes matter.")
+
+
+def test_ranks_by_relative_citation_ratio(monkeypatch):
+    import json
+
+    from deepgene.genebot import corpus
+
+    def fake_get(endpoint, params, retries=4, base=corpus.EUTILS):
+        if endpoint == "esummary.fcgi":
+            ids = params["id"].split(",")
+            return json.dumps({"result": {"uids": ids, **{
+                u: {"articleids": [{"idtype": "pmid", "value": f"9{u}"}]} for u in ids}}}).encode()
+        rcr = {"91": 0.5, "92": 4.0}  # paper 3 has no RCR yet
+        return json.dumps({"data": [{"pmid": int(p), "relative_citation_ratio": rcr.get(p)}
+                                    for p in params["pmids"].split(",")]}).encode()
+
+    monkeypatch.setattr(corpus, "_get", fake_get)
+    monkeypatch.setattr(corpus.time, "sleep", lambda s: None)
+    assert corpus.rank_by_citations(["1", "2", "3"]) == ["2", "1", "3"]
+
+
+def test_clean_text_removes_empty_brackets_and_spaces():
+    assert clean_text("shown  [ , ] here ( ) .") == "shown here."
+
+
+def test_chunks_stay_in_sections_with_overlap_and_size_limits():
+    paper = parse_article(article(CC_BY))
+    chunks = chunk_paper(paper, target_words=60, min_words=20)
+    assert chunks[0].section == "Abstract"
+    body = [c for c in chunks if c.section == "Introduction"]
+    assert len(body) > 3
+    assert all(c.n_words <= 60 + 15 for c in body)
+    # one sentence of overlap between neighbours
+    assert body[0].text.split(". ")[-1].rstrip(".") in body[1].text
+    assert [c.id for c in chunks] == [f"PMC123#{i}" for i in range(len(chunks))]
+
+
+def test_nested_sections_keep_their_path():
+    body = ("<sec><title>Methods</title><sec><title>RNA-seq</title><p>"
+            + "Reads were aligned. " * 30 + "</p></sec></sec>")
+    paper = parse_article(article(CC_BY, body))
+    assert ("Methods › RNA-seq") in [t for t, _ in paper.sections]

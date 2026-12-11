@@ -1,0 +1,47 @@
+# GeneBot Phase G3: collect open-access papers from PubMed Central and split them into
+# cited passages. Downloads text only (no training). Run manually from the Actions tab.
+name: GeneBot corpus
+
+on:
+  workflow_dispatch:
+    inputs:
+      papers_per_topic:
+        description: "Papers per topic (blank = value in configs/genebot_corpus.yaml)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install (only what the pipeline needs)
+        run: pip install pyyaml==6.0.3
+      - name: Unit tests for the pipeline
+        run: |
+          pip install pytest==8.4.2
+          PYTHONPATH=src:. python -m pytest tests/test_genebot_corpus.py -q -o addopts="" --noconftest
+      - name: Build corpus
+        run: |
+          LIMIT="${{ github.event.inputs.papers_per_topic }}"
+          PYTHONPATH=src python scripts/genebot_corpus.py --out ../genebot-corpus ${LIMIT:+--limit "$LIMIT"}
+      - name: Summary
+        run: |
+          {
+            echo "## GeneBot corpus"
+            echo '```json'; cat ../genebot-corpus/stats.json; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: genebot-corpus
+          path: genebot-corpus/
+          retention-days: 90

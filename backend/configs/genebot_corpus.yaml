@@ -1,0 +1,54 @@
+# GeneBot scientific corpus (Phase G3).
+# Each topic is a PubMed Central search. Only open-access articles whose licence allows
+# reuse (CC BY, CC BY-SA, CC0) are kept; everything else is skipped and counted.
+# Topics follow GeneBot's question categories (see docs/genebot.md).
+
+papers_per_topic: 12
+# Search hits per topic that are ranked by citation impact (NIH iCite) before fetching.
+candidates: 200
+# Off-topic areas that keyword searches drift into (plants, microbes, animals, unrelated tools).
+exclude: 'plant[ti] OR plants[ti] OR drought[ti] OR crop[ti] OR crops[ti] OR arabidopsis[ti] OR bacteria[ti] OR bacterial[ti] OR mycobacterium[ti] OR tuberculosis[ti] OR virus[ti] OR viral[ti] OR covid-19[ti] OR sars-cov-2[ti] OR yeast[ti] OR veterinary[ti] OR canine[ti] OR bovine[ti] OR fish[ti] OR lectin[ti] OR lectins[ti] OR hadoop[ti] OR osteoarthritis[ti]'
+years: "2010:2026"
+
+topics:
+  - id: gene_expression
+    category: genetics
+    query: '("gene expression"[ti] OR "gene regulation"[ti] OR "transcriptional regulation"[ti]) AND (human[tiab] OR mammalian[tiab] OR disease[tiab] OR cancer[tiab])'
+  - id: dna_rna_protein
+    category: genetics
+    query: '("central dogma"[ti] OR "messenger RNA"[ti] OR "mRNA translation"[ti] OR "non-coding RNA"[ti] OR "noncoding RNA"[ti] OR "RNA splicing"[ti]) AND (human[tiab] OR mammalian[tiab] OR disease[tiab])'
+  - id: transcriptomics
+    category: bioinformatics
+    query: '("RNA-seq"[ti] OR "RNA sequencing"[ti] OR transcriptomics[ti]) AND (analysis[ti] OR guide[ti] OR review[ti] OR methods[ti])'
+  - id: bioinformatics_intro
+    category: bioinformatics
+    query: '(bioinformatics[ti] OR "computational biology"[ti]) AND (introduction[ti] OR primer[ti] OR beginners[ti] OR tutorial[ti] OR "getting started"[ti] OR "quick guide"[ti])'
+    reviews_only: false
+  - id: cancer_biology
+    category: cancer
+    query: '("hallmarks of cancer"[ti] OR "cancer biology"[ti] OR "tumor heterogeneity"[ti] OR "tumour heterogeneity"[ti])'
+  - id: cancer_biomarkers
+    category: cancer
+    query: '(biomarker[ti] OR biomarkers[ti]) AND (cancer[ti] OR tumor[ti] OR tumour[ti]) AND ("gene expression"[tiab] OR transcriptom*[tiab])'
+  - id: tcga_pan_cancer
+    category: cancer
+    query: '"The Cancer Genome Atlas"[tiab] AND (pan-cancer[tiab] OR pancancer[tiab])'
+    reviews_only: false
+  - id: cancer_classification
+    category: cancer
+    query: '(classification[ti] OR "tissue of origin"[ti] OR "cancer type"[ti]) AND (cancer[ti] OR tumor[ti]) AND ("gene expression"[tiab] OR transcriptom*[tiab]) AND ("machine learning"[tiab] OR "deep learning"[tiab] OR "neural network"[tiab])'
+    reviews_only: false
+  - id: deep_learning_genomics
+    category: deep_learning
+    query: '"deep learning"[ti] AND (genomics[ti] OR "gene expression"[ti] OR transcriptom*[ti] OR omics[ti])'
+  - id: machine_learning_primer
+    category: deep_learning
+    query: '("machine learning"[ti] OR "neural networks"[ti] OR "neural network"[ti] OR "deep learning"[ti]) AND (biologists[ti] OR primer[ti] OR "introduction to"[ti] OR beginners[ti] OR tutorial[ti] OR "guide to"[ti]) AND (biology[tiab] OR genomics[tiab] OR biomedical[tiab] OR medicine[tiab] OR clinical[tiab])'
+    reviews_only: false
+  - id: explainable_ai
+    category: deep_learning
+    query: '(explainable[ti] OR interpretable[ti] OR interpretability[ti]) AND ("machine learning"[tiab] OR "deep learning"[tiab]) AND (genomic*[tiab] OR biomedic*[tiab] OR omics[tiab])'
+  - id: batch_effects
+    category: bioinformatics
+    query: '("batch effect"[ti] OR "batch effects"[ti] OR "batch correction"[ti])'
+    reviews_only: false
