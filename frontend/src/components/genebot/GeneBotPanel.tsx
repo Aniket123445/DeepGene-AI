@@ -177,6 +177,13 @@ function Origin({ message, done }: { message: ChatMessage; done: boolean }) {
       </div>
     )
   }
+  if (o.kind === 'note') {
+    return (
+      <p className="mt-2 border-t border-line pt-2 text-[11px] text-faint">
+        <span className="rounded-full bg-tint px-2 py-0.5 font-medium text-forest">GeneBot</span> fixed reply · no AI model used
+      </p>
+    )
+  }
   return (
     <p className="mt-2 border-t border-line pt-2 text-[11px] text-faint">
       <span className="rounded-full bg-clay-tint px-2 py-0.5 font-medium text-clay">AI explanation</span>{' '}

@@ -9,6 +9,7 @@ export interface ChatMessage {
     | { kind: 'project'; sources: string[] }
     /** Fixed safety reply: the AI model was not used. */
     | { kind: 'safety' }
+    | { kind: 'note' }
     /** Grounded in retrieved passages; `quoted` = shown as quotes without the AI (quick mode). */
     | { kind: 'literature'; citations: Citation[]; removed: number; quoted?: boolean; unsupported?: number; total?: number }
     /** General AI answer; `noEvidence` = the library had nothing close enough. */

@@ -4,6 +4,7 @@ import { checkWebGPU } from './llm/support'
 import { WebLLMProvider } from './llm/webllm'
 import { projectAnswer } from './facts'
 import { MEDICAL_REPLY, isPersonalMedical } from './safety'
+import { GREETING_REPLY, isGreeting } from './greeting'
 import { buildMessages, buildRagMessages } from './prompt'
 import { citeBySimilarity, sentences, toCitation } from './rag/citations'
 import { embedSentences } from './rag/embedder'
@@ -82,7 +83,7 @@ export function useGeneBot() {
           origin: { kind: 'literature', citations, removed: 0, quoted: true },
         })
       } else {
-        update({ content: "I couldn't find this in GeneBot's sources, and this device can't run the AI model for a general answer.", origin: { kind: 'model', noEvidence: true } })
+        update({ content: "I couldn't find this in GeneBot's sources, and this device can't run the AI model for a general answer.", origin: { kind: 'note' } })
       }
       setStatus(lastStatus)
       return
@@ -135,6 +136,10 @@ export function useGeneBot() {
     const question = text.trim()
     if (!question || status.kind === 'thinking' || waiting) return
     const history: ChatMessage[] = [...messages, { role: 'user', content: question }]
+    if (isGreeting(question)) {
+      setMessages([...history, { role: 'assistant', content: GREETING_REPLY, origin: { kind: 'note' } }])
+      return
+    }
     if (isPersonalMedical(question)) {
       setMessages([...history, { role: 'assistant', content: MEDICAL_REPLY, origin: { kind: 'safety' } }])
       return
