@@ -1,0 +1,23 @@
+{
+  "name": "deepgene-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node scripts/capture.mjs",
+    "audio": "bash scripts/make-audio.sh",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts DeepGeneDemo out/video-silent.mp4 --muted --concurrency=4 && bash scripts/mix.sh",
+    "thumbnail": "remotion still src/index.ts Thumbnail out/thumbnail.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2"
+  }
+}
